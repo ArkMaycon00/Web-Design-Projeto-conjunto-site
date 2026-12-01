@@ -52,16 +52,16 @@ Trabalho colaborativo realizado pelo grupo:
 
 * **Arkângelo** ([@ArkMaycon00](https://github.com/ArkMaycon00))
 
-* **Julia** ([@JuliaRafaellySdL](https://github.com/JuliaRafaellySdL)
+* **Julia** ([@JuliaRafaellySdL](https://github.com/JuliaRafaellySdL))
 
-* **Rebeka** ([@rebekafernandes-cyber](https://github.com/rebekafernandes-cyber)
+* **Rebeka** ([@rebekafernandes-cyber](https://github.com/rebekafernandes-cyber))
 
-* **Lyonara** ([@Lyonara](https://github.com/Lyonara)
+* **Lyonara** ([@Lyonara](https://github.com/Lyonara))
 
-* **Luiz** ([@RodriguesSilver](https://github.com/RodriguesSilver)
+* **Luiz** ([@RodriguesSilver](https://github.com/RodriguesSilver))
 
-* **Jadson** ([@jadson231](https://github.com/jadson231)
+* **Jadson** ([@jadson231](https://github.com/jadson231))
 
-* **Arthur** ([@Arthur-Demetrio](https://github.com/Arthur-Demetrio)
+* **Arthur** ([@Arthur-Demetrio](https://github.com/Arthur-Demetrio))
 
 Projeto acadêmico desenvolvido com foco em design centrado no ser humano e acessibilidade visual — 2026.
