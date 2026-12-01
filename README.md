@@ -1,7 +1,5 @@
 # 💜 Colo — Cuidado para quem cuida
 
-# 💜 Colo — Cuidado para quem cuida
-
 > Projeto acadêmico desenvolvido para a disciplina de **Web Design**, unindo identidade visual acolhedora, experiência do usuário (UX/UI) e desenvolvimento front-end.
 
 ---
