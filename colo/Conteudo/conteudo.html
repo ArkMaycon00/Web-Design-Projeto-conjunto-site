@@ -147,12 +147,18 @@
               stroke-linecap="round"
             />
           </svg>
-          <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="Buscar um assunto ou uma dúvida"
-          />
+
+          <div class="search-field-wrapper">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              aria-label="Buscar um assunto ou uma dúvida"
+            />
+            <div class="fake-placeholder" id="fakePlaceholder">
+              <span id="typedText"></span><span class="typing-caret">|</span>
+            </div>
+          </div>
         </div>
 
         <!-- Filtros / Categorias -->
@@ -170,129 +176,445 @@
         </div>
 
         <!-- Card em Destaque -->
-        <section class="featured-card" data-categoria="seguranca saude">
-          <img
-            class="featured-img"
-            src="../Conteudo/imagens/BebêDormindo.png"
-            alt="Sono seguro"
-          />
+        <section
+          class="featured-card"
+          data-id="introducao-alimentar"
+          data-categoria="alimentacao saude"
+          data-fase="4-12"
+        >
+          <div class="featured-media">
+            <img
+              class="featured-img"
+              src="../Conteudo/imagens/PaiComendo.png"
+              alt="Introdução alimentar"
+            />
+            <span class="media-corner-label">Alimentação</span>
+          </div>
           <div class="featured-info">
             <span class="badge-tag"
-              >✓ CONTEÚDO REVISADO &nbsp;·&nbsp; SONO E SEGURANÇA</span
+              >✓ CONTEÚDO REVISADO · MINISTÉRIO DA SAÚDE</span
             >
             <h2 class="featured-title">
-              Sono seguro: um cuidado que começa no berço
+              Introdução alimentar sem tanta pressão
             </h2>
             <p class="featured-desc">
-              Posição de dormir, ambiente e rotina: entenda as recomendações
-              para acolher o sono do bebê com mais segurança.
+              Sinais de prontidão, cortes seguros e como transformar as
+              primeiras refeições em momentos leves à mesa.
             </p>
             <span class="meta-info"
-              >Baseado em orientações da SBP · 6 min de leitura</span
+              >Baseado no Guia Alimentar · Ministério da Saúde · 8 min de
+              leitura</span
             >
             <button class="btn-primary">Ler orientação completa &nbsp;→</button>
           </div>
         </section>
 
         <!-- Cabeçalho da Seção de Artigos -->
-        <div class="section-header">
+        <div class="section-header" id="secaoMomentos">
           <h2 class="section-title">Para o seu momento</h2>
-          <button class="sort-dropdown">Ordenar: mais recentes &nbsp;⌄</button>
+          <button class="sort-dropdown" id="sortBtn" data-ordem="recentes">
+            <span id="sortText">Ordenar: mais recentes</span>
+            <svg
+              class="sort-chevron"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
         </div>
 
-        <!-- Grade de Cards -->
-        <section class="cards-grid">
-          <!-- Card 1 -->
-          <article class="article-card" data-categoria="alimentacao saude">
-            <img
-              class="card-img"
-              src="../Conteudo/imagens/PaiComendo.png"
-              alt="Introdução alimentar"
-            />
-            <span class="badge-tag">✓ REVISADO &nbsp;·&nbsp; ALIMENTAÇÃO</span>
-            <h3 class="card-title">Introdução alimentar sem tanta pressão</h3>
-            <span class="meta-info card-meta"
-              >Fonte-base: Ministério da Saúde · 8 min</span
+        <!-- Carrossel Horizontal Calmo + Setas Laterais -->
+        <div class="carousel-wrapper" id="carouselWrapper">
+          <button
+            class="carousel-side-btn carousel-side-btn--prev"
+            id="prevCard"
+            aria-label="Anterior"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             >
-            <button class="btn-secondary">Ler conteúdo &nbsp;→</button>
-          </article>
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
 
-          <!-- Card 2 -->
-          <article class="article-card" data-categoria="bem-estar">
-            <img
-              class="card-img"
-              src="../Conteudo/imagens/MãeCafé.png"
-              alt="Bem-estar parental"
-            />
-            <span class="badge-tag">✓ REVISADO &nbsp;·&nbsp; BEM-ESTAR</span>
-            <h3 class="card-title">Quem cuida também precisa de uma pausa</h3>
-            <span class="meta-info card-meta"
-              >Fonte-base: Organização Mundial da Saúde · 5 min</span
+          <section class="cards-carousel" id="cardsCarousel">
+            <!-- Card 1 (Sono Seguro agora faz parte do carrossel) -->
+            <article
+              class="article-card"
+              data-id="destaque-sono"
+              data-categoria="seguranca saude"
+              data-fase="0-3"
+              data-tempo="6"
+              data-ordem="1"
             >
-            <button class="btn-secondary">Ler conteúdo &nbsp;→</button>
-          </article>
+              <div class="card-media">
+                <img
+                  class="card-img"
+                  src="../Conteudo/imagens/BebêDormindo.png"
+                  alt="Sono seguro"
+                />
+                <span class="media-corner-label">Sono &amp; Segurança</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  Sono seguro: um cuidado que começa no berço
+                </h3>
+                <p class="card-desc">
+                  Posição de dormir, ambiente e rotina: entenda as recomendações
+                  para acolher o sono do bebê com mais segurança.
+                </p>
+                <span class="meta-info card-meta"
+                  >✓ Revisado · SBP · 6 min</span
+                >
+                <span class="card-action-link">Ler conteúdo &nbsp;›</span>
+              </div>
+            </article>
 
-          <!-- Card 3 -->
-          <article class="article-card" data-categoria="desenvolvimento">
-            <img
-              class="card-img"
-              src="../Conteudo/imagens/BebêDormindo.png"
-              alt="Desenvolvimento infantil"
-            />
-            <span class="badge-tag"
-              >✓ REVISADO &nbsp;·&nbsp; DESENVOLVIMENTO</span
+            <!-- Card 2 -->
+            <article
+              class="article-card"
+              data-id="pausa-quem-cuida"
+              data-categoria="bem-estar"
+              data-fase="gestacao 0-3"
+              data-tempo="5"
+              data-ordem="2"
             >
-            <h3 class="card-title">Cada descoberta tem o seu tempo</h3>
-            <span class="meta-info card-meta"
-              >Fonte-base: Caderneta da Criança · 7 min</span
-            >
-            <button class="btn-secondary">Ler conteúdo &nbsp;→</button>
-          </article>
-        </section>
+              <div class="card-media">
+                <img
+                  class="card-img"
+                  src="../Conteudo/imagens/MãeCafé.png"
+                  alt="Bem-estar parental"
+                />
+                <span class="media-corner-label">Bem-estar</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  Quem cuida também precisa de uma pausa
+                </h3>
+                <p class="card-desc">
+                  Estratégias simples para dividir tarefas, lidar com a culpa e
+                  recuperar o fôlego na rotina de cuidados.
+                </p>
+                <span class="meta-info card-meta"
+                  >✓ Revisado · OMS · 5 min</span
+                >
+                <span class="card-action-link">Ler conteúdo &nbsp;›</span>
+              </div>
+            </article>
 
-        <!-- =========================================
-             NOVA SEÇÃO 1: Navegar por Fase
-             ========================================= -->
+            <!-- Card 3 -->
+            <article
+              class="article-card"
+              data-id="descoberta-tempo"
+              data-categoria="desenvolvimento"
+              data-fase="4-12 1-3"
+              data-tempo="7"
+              data-ordem="3"
+            >
+              <div class="card-media">
+                <img
+                  class="card-img"
+                  src="../Conteudo/imagens/Engatinhando.png"
+                  alt="Desenvolvimento infantil"
+                />
+                <span class="media-corner-label">Desenvolvimento</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Cada descoberta tem o seu tempo</h3>
+                <p class="card-desc">
+                  Entenda as janelas de desenvolvimento motor sem comparações e
+                  saiba como estimular o bebê no dia a dia.
+                </p>
+                <span class="meta-info card-meta"
+                  >✓ Revisado · Caderneta da Criança · 7 min</span
+                >
+                <span class="card-action-link">Ler conteúdo &nbsp;›</span>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article
+              class="article-card"
+              data-id="primeiros-dentinhos"
+              data-categoria="saude"
+              data-fase="4-12 1-3"
+              data-tempo="6"
+              data-ordem="4"
+            >
+              <div class="card-media">
+                <img
+                  class="card-img"
+                  src="../Conteudo/imagens/DenteDeLeite.png"
+                  alt="Primeiros dentinhos"
+                />
+                <span class="media-corner-label">Saúde Bucal</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  Primeiros dentinhos: como aliviar o desconforto
+                </h3>
+                <p class="card-desc">
+                  O que realmente funciona para acalmar a gengiva inchada, uso
+                  seguro de mordedores e higiene bucal.
+                </p>
+                <span class="meta-info card-meta"
+                  >✓ Revisado · Odontopediatria · 6 min</span
+                >
+                <span class="card-action-link">Ler conteúdo &nbsp;›</span>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article
+              class="article-card"
+              data-id="casa-segura"
+              data-categoria="seguranca"
+              data-fase="4-12 1-3"
+              data-tempo="5"
+              data-ordem="5"
+            >
+              <div class="card-media">
+                <img
+                  class="card-img"
+                  src="../Conteudo/imagens/TomadaProteção.png"
+                  alt="Casa segura"
+                />
+                <span class="media-corner-label">Segurança</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  Casa segura: preparando o ambiente para engatinhar
+                </h3>
+                <p class="card-desc">
+                  Checklist cômodo a cômodo para proteger tomadas, quinas e
+                  objetos antes do bebê explorar a casa.
+                </p>
+                <span class="meta-info card-meta"
+                  >✓ Revisado · SBP · 5 min</span
+                >
+                <span class="card-action-link">Ler conteúdo &nbsp;›</span>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article
+              class="article-card"
+              data-id="saltos-desenvolvimento"
+              data-categoria="desenvolvimento bem-estar"
+              data-fase="0-3 4-12"
+              data-tempo="6"
+              data-ordem="6"
+            >
+              <div class="card-media">
+                <img
+                  class="card-img"
+                  src="../Conteudo/imagens/MãeColo.png"
+                  alt="Saltos de desenvolvimento"
+                />
+                <span class="media-corner-label">Acolhimento</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  Choro sem motivo aparente? Entenda os saltos
+                </h3>
+                <p class="card-desc">
+                  Por que o bebê pede mais colo em certas semanas e como
+                  atravessar essas fases com tranquilidade.
+                </p>
+                <span class="meta-info card-meta"
+                  >✓ Revisado · Caderneta da Criança · 6 min</span
+                >
+                <span class="card-action-link">Ler conteúdo &nbsp;›</span>
+              </div>
+            </article>
+          </section>
+
+          <button
+            class="carousel-side-btn carousel-side-btn--next"
+            id="nextCard"
+            aria-label="Próximo"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navegar por Fase -->
         <div class="section-header">
           <h2 class="section-title">Explore por fase</h2>
-          <span class="meta-info">Conteúdos adaptados à idade do seu bebê</span>
+          <span class="meta-info" id="faseStatusText"
+            >Clique em uma fase para filtrar os conteúdos</span
+          >
         </div>
 
         <section class="phases-grid">
-          <div class="phase-card phase-card--lilac">
-            <span class="phase-icon">🤰</span>
+          <!-- Fase 1: Gestação -->
+          <div class="phase-card phase-card--lilac" data-fase-filtro="gestacao">
+            <div class="phase-icon-box">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 28 28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14 4.5C9.5 4.5 6.5 8 6.5 12.8c0 4.5 3.3 7.7 7.5 7.7s7.5-3.2 7.5-7.7C21.5 8 18.5 4.5 14 4.5Z"
+                ></path>
+                <path
+                  d="M4.5 17.5c2.2 2.8 5.5 4.5 9.5 4.5s7.3-1.7 9.5-4.5"
+                ></path>
+                <path
+                  d="M14 10.2c-.8-1-2.3-1-3.1 0-.7.9-.6 2.2.2 3L14 15.8l2.9-2.6c.8-.8.9-2.1.2-3-.8-1-2.3-1-3.1 0Z"
+                ></path>
+              </svg>
+            </div>
             <h3 class="phase-title">Gestação</h3>
             <p class="phase-desc">Pré-natal, parto e preparação do ninho</p>
           </div>
 
-          <div class="phase-card phase-card--peach">
-            <span class="phase-icon">👶</span>
+          <!-- Fase 2: 0 a 3 meses -->
+          <div class="phase-card phase-card--peach" data-fase-filtro="0-3">
+            <div class="phase-icon-box">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 28 28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="14" cy="14" r="9.5"></circle>
+                <path
+                  d="M14 4.5c-1.6 0-2.5 1.1-2.5 2.2 0 1.1 1 1.8 2 1.6"
+                ></path>
+                <path d="M9.8 13.5c.5.7 1.4.7 1.9 0"></path>
+                <path d="M16.3 13.5c.5.7 1.4.7 1.9 0"></path>
+                <path d="M12 17.5c1 1 3 1 4 0"></path>
+              </svg>
+            </div>
             <h3 class="phase-title">0 a 3 meses</h3>
             <p class="phase-desc">Puerpério, amamentação e exterogestação</p>
           </div>
 
-          <div class="phase-card phase-card--mint">
-            <span class="phase-icon">🥄</span>
+          <!-- Fase 3: 4 a 12 meses -->
+          <div class="phase-card phase-card--mint" data-fase-filtro="4-12">
+            <div class="phase-icon-box">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 28 28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4.5 14h19a9.5 9.5 0 0 1-19 0Z"></path>
+                <path d="M10.5 23.5h7"></path>
+                <path d="M16.5 14 21 6.5"></path>
+                <circle cx="21.8" cy="5.2" r="1.7"></circle>
+              </svg>
+            </div>
             <h3 class="phase-title">4 a 12 meses</h3>
             <p class="phase-desc">Introdução alimentar, sono e engatinhar</p>
           </div>
 
-          <div class="phase-card phase-card--gold">
-            <span class="phase-icon">🧸</span>
+          <!-- Fase 4: 1 a 3 anos -->
+          <div class="phase-card phase-card--gold" data-fase-filtro="1-3">
+            <div class="phase-icon-box">
+              <svg
+                width="36"
+                height="36"
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="10.5" y="3.5" width="11" height="11" rx="2.2"></rect>
+                <text
+                  x="16"
+                  y="11.5"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  stroke="none"
+                  font-family="Fredoka, sans-serif"
+                  font-size="7.5"
+                  font-weight="600"
+                >
+                  A
+                </text>
+                <rect x="4" y="16.5" width="11" height="11" rx="2.2"></rect>
+                <text
+                  x="9.5"
+                  y="24.5"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  stroke="none"
+                  font-family="Fredoka, sans-serif"
+                  font-size="7.5"
+                  font-weight="600"
+                >
+                  B
+                </text>
+                <rect x="17" y="16.5" width="11" height="11" rx="2.2"></rect>
+                <text
+                  x="22.5"
+                  y="24.5"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  stroke="none"
+                  font-family="Fredoka, sans-serif"
+                  font-size="7.5"
+                  font-weight="600"
+                >
+                  C
+                </text>
+              </svg>
+            </div>
             <h3 class="phase-title">1 a 3 anos</h3>
             <p class="phase-desc">Primeiros passos, fala e autonomia</p>
           </div>
         </section>
 
-        <!-- =========================================
-             NOVA SEÇÃO 2: Guias Práticos e Checklists
-             ========================================= -->
+        <!-- Guias Práticos e Checklists -->
         <div class="section-header">
           <h2 class="section-title">Guias rápidos para salvar</h2>
         </div>
 
         <section class="guides-grid">
-          <div class="guide-item">
+          <div class="guide-item" data-id="guia-mala">
             <div class="guide-badge">CHECKLIST</div>
             <div class="guide-text">
               <h4>O que levar na mala da maternidade</h4>
@@ -301,7 +623,7 @@
             <span class="guide-arrow">→</span>
           </div>
 
-          <div class="guide-item">
+          <div class="guide-item" data-id="guia-alerta">
             <div class="guide-badge">GUIA DE BOLSO</div>
             <div class="guide-text">
               <h4>Sinais de alerta: quando ir ao pronto-socorro?</h4>
@@ -326,80 +648,330 @@
       </main>
     </div>
 
+    <!-- Modal de Leitura Editorial Completo -->
+    <div class="reading-modal-backdrop" id="readingModal" aria-hidden="true">
+      <div class="reading-modal-card" role="dialog" aria-modal="true">
+        <button
+          class="modal-close-btn"
+          id="closeModalBtn"
+          aria-label="Fechar leitura"
+        >
+          ×
+        </button>
+
+        <div class="modal-cover-wrapper" id="modalCoverWrapper">
+          <img src="" alt="" id="modalCoverImg" class="modal-cover-img" />
+        </div>
+
+        <div class="modal-scroll-area">
+          <span class="badge-tag" id="modalSource">✓ CONTEÚDO REVISADO</span>
+          <h2 class="modal-title" id="modalTitle">Título do Conteúdo</h2>
+          <p class="modal-intro" id="modalIntro"></p>
+
+          <h4 class="modal-subhead" id="modalPointsHeading">
+            O que realmente importa saber
+          </h4>
+          <ul class="modal-points-list" id="modalPointsList"></ul>
+
+          <div class="modal-checklist-box" id="modalChecklistBox">
+            <h4 class="modal-checklist-title" id="modalChecklistTitle">
+              Checklist prático para o dia a dia
+            </h4>
+            <div class="modal-checklist-items" id="modalChecklistItems"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn-primary" id="modalDoneBtn">
+              Concluir leitura
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
-      // 1. Animação de digitação na barra de busca
+      // 1. Banco Editorial Completo para o Modal de Leitura
+      const bibliotecaConteudos = {
+        "destaque-sono": {
+          imagem: "../Conteudo/imagens/BebêDormindo.png",
+          fonte: "CONTEÚDO REVISADO · SBP · 6 MIN DE LEITURA",
+          titulo: "Sono seguro: um cuidado que começa no berço",
+          intro:
+            "Nos primeiros meses de vida, o ambiente onde o bebê dorme faz toda a diferença para prevenir engasgos, superaquecimento e a Síndrome da Morte Súbita Infantil (SMSI). Pequenos ajustes no berço trazem segurança real para toda a família descansar melhor.",
+          pontosTitulo: "Recomendações essenciais da pediatria",
+          pontos: [
+            "Sempre de barriga para cima: a posição supina é a única recomendada para dormir, mesmo em sonecas curtas durante o dia.",
+            "Berço minimalista e livre: retire travesseiros, protetores acolchoados de grade, naninhas e bichos de pelúcia enquanto o bebê dorme.",
+            "Colchão firme e lençol ajustado: o colchão não deve afundar com o peso do bebê e o lençol precisa ter elástico bem preso.",
+            "Quarto compartilhado, não a cama: manter o berço ao lado da cama dos pais nos primeiros 6 meses facilita o acolhimento noturno com segurança.",
+          ],
+          checklistTitulo:
+            "Conferência rápida antes de colocar o bebê no berço",
+          checklist: [
+            "Bebê posicionado de barriga para cima",
+            "Superfície do berço totalmente livre de objetos soltos",
+            "Roupa adequada à temperatura do quarto (sem excesso de cobertas)",
+            "Ambiente ventilado e livre de fumaça de cigarro",
+          ],
+        },
+        "introducao-alimentar": {
+          imagem: "../Conteudo/imagens/PaiComendo.png",
+          fonte: "REVISADO · MINISTÉRIO DA SAÚDE · 8 MIN",
+          titulo: "Introdução alimentar sem tanta pressão",
+          intro:
+            "A partir dos 6 meses, o leite materno ou fórmula continua sendo a principal fonte de nutrição, enquanto os alimentos entram como descoberta de sabores, cheiros e texturas. Nas primeiras semanas, lamber, amassar e cuspir faz parte do aprendizado.",
+          pontosTitulo: "Como saber se o bebê está pronto",
+          pontos: [
+            "Senta com o mínimo de apoio e sustenta bem a cabeça e o pescoço.",
+            "Perdeu o reflexo de protrusão (não empurra automaticamente tudo para fora com a língua).",
+            "Demonstra curiosidade quando vê adultos comendo e leva objetos à boca com coordenação.",
+            "Oferta sem distrações: evite telas ou brinquedos na hora da refeição para o bebê perceber os próprios sinais de fome e saciedade.",
+          ],
+          checklistTitulo: "Boas práticas para as primeiras refeições",
+          checklist: [
+            "Oferecer frutas e legumes in natura (amassados no garfo ou em cortes seguros BLW)",
+            "Evitar açúcar, mel, ultraprocessados e excesso de sal até os 2 anos",
+            "Oferecer água potável nos intervalos ao longo do dia",
+            "Respeitar quando o bebê vira o rosto ou fecha a boca",
+          ],
+        },
+        "pausa-quem-cuida": {
+          imagem: "../Conteudo/imagens/MãeCafé.png",
+          fonte: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 5 MIN",
+          titulo: "Quem cuida também precisa de uma pausa",
+          intro:
+            "Cuidar de um bebê exige presença física e emocional quase ininterrupta. Sentir cansaço extremo, vontade de chorar ou saudade da própria rotina não significa falta de amor — é apenas o corpo pedindo espaço para se recompor.",
+          pontosTitulo: "Pequenos respiros que sustentam a rotina",
+          pontos: [
+            "Baixe a régua da casa: louça na pia e roupa por dobrar podem esperar enquanto você descansa.",
+            "Aceite e peça ajuda específica: em vez de 'preciso de ajuda', diga 'você pode segurar o bebê 20 minutos para eu tomar banho?'.",
+            "Divida turnos noturnos: mesmo quem amamenta pode combinar que o parceiro fique responsável por arrotar, trocar fraldas e ninar.",
+            "Observe sinais emocionais: tristeza persistente por mais de duas semanas merece conversa aberta com um profissional de saúde.",
+          ],
+          checklistTitulo: "Seu combinado de cuidado hoje",
+          checklist: [
+            "Tomar um copo de água ou uma bebida quente com calma",
+            "Delegar pelo menos uma tarefa doméstica do dia",
+            "Dormir ou descansar junto com o bebê em uma das sonecas",
+          ],
+        },
+        "descoberta-tempo": {
+          imagem: "../Conteudo/imagens/Engatinhando.png",
+          fonte: "REVISADO · CADERNETA DA CRIANÇA · 7 MIN",
+          titulo: "Cada descoberta tem o seu tempo",
+          intro:
+            "É natural olhar para outros bebês da mesma idade e se perguntar se está tudo bem. No entanto, o desenvolvimento motor funciona em janelas amplas de meses, e cada criança prioriza uma habilidade de cada vez.",
+          pontosTitulo: "O que realmente estimula o desenvolvimento",
+          pontos: [
+            "Chão é o melhor parque: superfícies firmes (tapete de EVA ou edredom fino) permitem que o bebê apoie mãos e joelhos sem afundar.",
+            "Brinquedos ao alcance: coloque objetos a alguns centímetros de distância para despertar a vontade de rolar ou se arrastar.",
+            "Pés livres sempre que possível: o contato direto da planta do pé com o chão melhora o equilíbrio e a percepção espacial.",
+            "Converse olhando nos olhos: narrar o que você está fazendo fortalece a linguagem muito antes das primeiras palavras.",
+          ],
+          checklistTitulo: "Estímulos simples para hoje",
+          checklist: [
+            "Deixar o bebê explorar livremente no chão seguro por alguns minutos",
+            "Evitar uso prolongado de andadores ou cadeirinhas de contenção",
+            "Anotar dúvidas para levar na próxima consulta de puericultura",
+          ],
+        },
+        "primeiros-dentinhos": {
+          imagem: "../Conteudo/imagens/DenteDeLeite.png",
+          fonte: "REVISADO · ODONTOPEDIATRIA · 6 MIN",
+          titulo: "Primeiros dentinhos: como aliviar o desconforto",
+          intro:
+            "Entre os 4 e 10 meses, a erupção dos primeiros dentes costuma deixar a gengiva inchada e sensível. O bebê saliva mais, leva tudo à boca e pode ficar mais irritado — mas febre alta acima de 38°C não é causada pelos dentes e precisa ser avaliada.",
+          pontosTitulo: "O que funciona com segurança",
+          pontos: [
+            "Mordedores resfriados na geladeira: o frio leve reduz o inchaço local sem machucar a gengiva (nunca coloque no congelador).",
+            "Massagem suave: com o dedo limpo ou uma gaze umedecida em água filtrada fria, faça movimentos circulares leves na gengiva.",
+            "Evite pomadas anestésicas: medicamentos com benzocaína ou lidocaína não são seguros para bebês.",
+            "Escovação desde o primeiro dente: use escova de cerdas macias e pasta com flúor (1000 a 1100 ppm) na quantidade equivalente a meio grão de arroz cru.",
+          ],
+          checklistTitulo: "Cuidados diários com a boca do bebê",
+          checklist: [
+            "Higienizar os dentinhos nascidos após as refeições e antes de dormir",
+            "Manter mordedores limpos e resfriados à mão",
+            "Agendar a primeira visita ao odontopediatra ao nascer o primeiro dente",
+          ],
+        },
+        "casa-segura": {
+          imagem: "../Conteudo/imagens/TomadaProteção.png",
+          fonte: "REVISADO · SBP · 5 MIN",
+          titulo: "Casa segura: preparando o ambiente para engatinhar",
+          intro:
+            "Quando o bebê começa a se arrastar ou engatinhar, a casa inteira vira um laboratório de curiosidade. A melhor forma de adaptar o espaço é literalmente se abaixar até a altura dos olhos dele e observar o que está ao alcance das mãos.",
+          pontosTitulo: "Pontos críticos em cada cômodo",
+          pontos: [
+            "Sala e quartos: instale protetores firmes em todas as tomadas baixas e esconda fios soltos de carregadores e luminárias.",
+            "Móveis e TVs: fixe cômodas, estantes e televisores na parede para evitar tombamentos caso o bebê tente se apoiar para ficar em pé.",
+            "Cozinha e lavanderia: produtos de limpeza, cápsulas de sabão e remédios devem ficar trancados ou em prateleiras altas.",
+            "Banheiro e varanda: mantenha tampas de vasos sanitários fechadas, baldes sempre vazios e redes de proteção conferidas.",
+          ],
+          checklistTitulo: "Vistoria rápida na altura do bebê",
+          checklist: [
+            "Todas as tomadas baixas protegidas",
+            "Produtos químicos e medicamentos fora do alcance",
+            "Objetos pequenos (moedas, pilhas, ímãs) recolhidos do chão",
+            "Portões de segurança instalados em escadas",
+          ],
+        },
+        "saltos-desenvolvimento": {
+          imagem: "../Conteudo/imagens/MãeColo.png",
+          fonte: "REVISADO · CADERNETA DA CRIANÇA · 6 MIN",
+          titulo: "Choro sem motivo aparente? Entenda os saltos",
+          intro:
+            "Existem semanas em que o bebê parece ter 'desaprendido' a dormir, pede colo o tempo inteiro e chora com facilidade. Isso costuma coincidir com saltos neurológicos: o cérebro está processando novas percepções (sons, distâncias, padrões) e o mundo parece intenso demais.",
+          pontosTitulo: "Como atravessar essas fases com mais calma",
+          pontos: [
+            "Colo não estraga: diante de estímulos novos demais, o contato pele a pele e o cheiro dos pais regulam os batimentos cardíacos do bebê.",
+            "Reduza estímulos antes de dormir: diminua luzes e barulhos da casa no fim da tarde.",
+            "Mantenha a previsibilidade: repetir os mesmos passos simples antes do sono (banho, luz baixa, canção suave) traz sensação de segurança.",
+            "Descarte desconfortos físicos: confira fralda, temperatura, fome ou sinais de febre antes de atribuir tudo ao salto.",
+          ],
+          checklistTitulo: "Acolhimento em dias intensos",
+          checklist: [
+            "Reduzir luzes e ruídos excessivos no ambiente",
+            "Oferecer contato físico (colo, sling ou pele a pele)",
+            "Lembrar que a fase passa em poucos dias e dá lugar a uma nova habilidade",
+          ],
+        },
+        "guia-mala": {
+          imagem: "../Conteudo/imagens/BebêDormindo.png",
+          fonte: "CHECKLIST PRÁTICO · BIBLIOTECA COLO",
+          titulo: "O que levar na mala da maternidade",
+          intro:
+            "Deixar a mala pronta por volta da 36ª semana evita correria na hora do parto. Separar as roupinhas do bebê em saquinhos individuais (um por troca) facilita muito para quem for ajudar no hospital.",
+          pontosTitulo: "Organização por categoria",
+          pontos: [
+            "Para o bebê: 6 trocas completas (body, mijão e macacão), 1 pacote de fraldas RN, 3 mantas ou cueiros, 4 fraldas de boca e saída de maternidade.",
+            "Para a mãe: 3 camisolas ou pijamas com abertura frontal para amamentar, 3 sutiãs de amamentação, calcinhas confortáveis de cintura alta e absorventes pós-parto.",
+            "Higiene e conforto: chinelo lavável para o banho, escova de dentes, hidratante labial, prendedor de cabelo e uma troca de roupa leve para a alta.",
+            "Documentos obrigatórios: RG ou CNH, cartão do plano de saúde, cartão do pré-natal e últimos exames realizados.",
+          ],
+          checklistTitulo: "Marque o que já está separado",
+          checklist: [
+            "Documentos e cartão do pré-natal na bolsa de mão",
+            "6 saquinhos com trocas completas do bebê etiquetados",
+            "Roupas confortáveis com abertura frontal para a mãe",
+            "Carregador de celular com cabo longo",
+          ],
+        },
+        "guia-alerta": {
+          imagem: "../Conteudo/imagens/MãeColo.png",
+          fonte: "GUIA DE BOLSO · SOCIEDADE BRASILEIRA DE PEDIATRIA",
+          titulo: "Sinais de alerta: quando ir ao pronto-socorro?",
+          intro:
+            "Nem toda febre ou resfriado exige corrida ao pronto-socorro, mas alguns sinais físicos indicam que o bebê precisa de avaliação médica imediata. Ter essa lista salva ajuda a agir com clareza em momentos de preocupação.",
+          pontosTitulo: "Sinais que exigem avaliação médica imediata",
+          pontos: [
+            "Idade menor que 3 meses com temperatura axilar igual ou superior a 37,8°C.",
+            "Esforço para respirar: respiração muito rápida, gemidos ou afundamento da pele entre as costelas e na base do pescoço.",
+            "Sinais de desidratação: recusa persistente de mamar, boca seca, choro sem lágrimas ou mais de 6 horas sem molhar a fralda.",
+            "Alteração de comportamento ou pele: sonolência extrema, dificuldade para acordar ou manchas arroxeadas na pele que não somem ao pressionar.",
+          ],
+          checklistTitulo: "O que observar e anotar antes de sair de casa",
+          checklist: [
+            "Horário e valor exato da última temperatura medida",
+            "Horário da última mamada e da última troca de fralda com xixi",
+            "Se houve administração de algum antitérmico (nome e dose)",
+          ],
+        },
+      };
+
+      // 2. Animação de Chat com Cursor "|" Piscando na Barra de Busca
       const input = document.getElementById("searchInput");
+      const fakePlaceholder = document.getElementById("fakePlaceholder");
+      const typedText = document.getElementById("typedText");
+
       const frases = [
         "Buscar um assunto ou uma dúvida",
         "Como acalmar o sono do bebê?",
         "Dicas para introdução alimentar...",
-        "Cuidados com a saúde mental materna",
+        "Cuidados com os primeiros dentinhos",
       ];
 
       let fraseIndex = 0;
       let letraIndex = 0;
       let apagando = false;
 
+      function atualizarEstadoPlaceholder() {
+        if (input.value.length > 0 || document.activeElement === input) {
+          fakePlaceholder.classList.add("oculto");
+        } else {
+          fakePlaceholder.classList.remove("oculto");
+        }
+      }
+
+      input.addEventListener("focus", atualizarEstadoPlaceholder);
+      input.addEventListener("blur", atualizarEstadoPlaceholder);
+      input.addEventListener("input", () => {
+        atualizarEstadoPlaceholder();
+        filtrarConteudos();
+      });
+
       function animarDigitacao() {
-        if (input.value !== "") {
-          setTimeout(animarDigitacao, 500);
+        if (input.value.length > 0 || document.activeElement === input) {
+          setTimeout(animarDigitacao, 400);
           return;
         }
 
         const fraseAtual = frases[fraseIndex];
 
         if (!apagando) {
-          input.setAttribute(
-            "placeholder",
-            fraseAtual.substring(0, letraIndex + 1) + "|",
-          );
+          typedText.textContent = fraseAtual.substring(0, letraIndex + 1);
           letraIndex++;
 
           if (letraIndex === fraseAtual.length) {
-            input.setAttribute("placeholder", fraseAtual);
             apagando = true;
-            setTimeout(animarDigitacao, 2000);
+            setTimeout(animarDigitacao, 2200);
             return;
           }
         } else {
-          input.setAttribute(
-            "placeholder",
-            fraseAtual.substring(0, letraIndex - 1) + "|",
-          );
+          typedText.textContent = fraseAtual.substring(0, letraIndex - 1);
           letraIndex--;
 
           if (letraIndex === 0) {
             apagando = false;
             fraseIndex = (fraseIndex + 1) % frases.length;
+            setTimeout(animarDigitacao, 500);
+            return;
           }
         }
 
-        setTimeout(animarDigitacao, apagando ? 25 : 45);
+        setTimeout(animarDigitacao, apagando ? 32 : 58);
       }
 
       animarDigitacao();
 
-      // 2. Filtros por categoria + busca ao vivo
+      // 3. Filtros por Categoria, Fase e Busca ao Vivo
       const botoesFiltro = document.querySelectorAll(".filter-pills .pill");
+      const cardsFase = document.querySelectorAll(".phase-card");
+      const faseStatusText = document.getElementById("faseStatusText");
       const todosOsCards = document.querySelectorAll(
         ".article-card, .featured-card",
       );
+
       let categoriaAtiva = "todos";
+      let faseAtiva = "todas";
 
       function filtrarConteudos() {
         const termoBusca = input.value.toLowerCase().trim();
 
         todosOsCards.forEach((card) => {
           const categoriasDoCard = card.getAttribute("data-categoria") || "";
+          const fasesDoCard = card.getAttribute("data-fase") || "";
           const textoDoCard = card.innerText.toLowerCase();
 
           const bateCategoria =
             categoriaAtiva === "todos" ||
             categoriasDoCard.includes(categoriaAtiva);
+          const bateFase =
+            faseAtiva === "todas" || fasesDoCard.includes(faseAtiva);
           const bateBusca =
             termoBusca === "" || textoDoCard.includes(termoBusca);
 
-          if (bateCategoria && bateBusca) {
+          if (bateCategoria && bateFase && bateBusca) {
             card.classList.remove("card-oculto");
             card.classList.add("card-visivel");
           } else {
@@ -407,6 +979,9 @@
             card.classList.add("card-oculto");
           }
         });
+
+        carousel.scrollLeft = 0;
+        requestAnimationFrame(atualizarVisibilidadeSetas);
       }
 
       botoesFiltro.forEach((botao) => {
@@ -419,7 +994,277 @@
         });
       });
 
-      input.addEventListener("input", filtrarConteudos);
+      cardsFase.forEach((cardFase) => {
+        cardFase.addEventListener("click", () => {
+          const faseClicada = cardFase.getAttribute("data-fase-filtro");
+
+          if (faseAtiva === faseClicada) {
+            faseAtiva = "todas";
+            cardsFase.forEach((c) => c.classList.remove("phase-active"));
+            faseStatusText.textContent =
+              "Clique em uma fase para filtrar os conteúdos";
+          } else {
+            faseAtiva = faseClicada;
+            cardsFase.forEach((c) => c.classList.remove("phase-active"));
+            cardFase.classList.add("phase-active");
+            faseStatusText.textContent = `Filtrando por: ${cardFase.querySelector(".phase-title").textContent} (clique novamente para limpar)`;
+          }
+
+          filtrarConteudos();
+          document
+            .getElementById("secaoMomentos")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // 4. Ordenação real dos artigos com seta SVG alinhada
+      const sortBtn = document.getElementById("sortBtn");
+      const sortText = document.getElementById("sortText");
+      const carousel = document.getElementById("cardsCarousel");
+
+      sortBtn.addEventListener("click", () => {
+        const cardsArray = Array.from(
+          carousel.querySelectorAll(".article-card"),
+        );
+        const ordemAtual = sortBtn.getAttribute("data-ordem");
+
+        if (ordemAtual === "recentes") {
+          cardsArray.sort(
+            (a, b) =>
+              Number(a.getAttribute("data-tempo")) -
+              Number(b.getAttribute("data-tempo")),
+          );
+          sortBtn.setAttribute("data-ordem", "rapidos");
+          sortBtn.classList.add("invertido");
+          sortText.textContent = "Ordenar: leitura mais rápida";
+        } else {
+          cardsArray.sort(
+            (a, b) =>
+              Number(a.getAttribute("data-ordem")) -
+              Number(b.getAttribute("data-ordem")),
+          );
+          sortBtn.setAttribute("data-ordem", "recentes");
+          sortBtn.classList.remove("invertido");
+          sortText.textContent = "Ordenar: mais recentes";
+        }
+
+        cardsArray.forEach((card) => carousel.appendChild(card));
+        carousel.scrollLeft = 0;
+        atualizarVisibilidadeSetas();
+      });
+
+      // 5. Carrossel Fluído + Setas Laterais
+      const wrapper = document.getElementById("carouselWrapper");
+      const prevBtn = document.getElementById("prevCard");
+      const nextBtn = document.getElementById("nextCard");
+      let animacaoId = null;
+
+      function atualizarVisibilidadeSetas() {
+        const tolerancia = 4;
+        const scrollAtual = carousel.scrollLeft;
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+
+        if (scrollAtual <= tolerancia) {
+          prevBtn.classList.add("seta-oculta");
+        } else {
+          prevBtn.classList.remove("seta-oculta");
+        }
+
+        if (maxScroll <= tolerancia || scrollAtual >= maxScroll - tolerancia) {
+          nextBtn.classList.add("seta-oculta");
+          wrapper.classList.remove("tem-mais-direita");
+        } else {
+          nextBtn.classList.remove("seta-oculta");
+          wrapper.classList.add("tem-mais-direita");
+        }
+      }
+
+      carousel.addEventListener("scroll", atualizarVisibilidadeSetas, {
+        passive: true,
+      });
+      window.addEventListener("resize", atualizarVisibilidadeSetas);
+      atualizarVisibilidadeSetas();
+
+      function rolarSuave(distancia, duracao = 650) {
+        if (animacaoId) cancelAnimationFrame(animacaoId);
+
+        const inicio = carousel.scrollLeft;
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+        const destino = Math.max(0, Math.min(inicio + distancia, maxScroll));
+        const delta = destino - inicio;
+        let tempoInicial = null;
+
+        function easeOutQuint(t) {
+          return 1 - Math.pow(1 - t, 5);
+        }
+
+        function passo(timestamp) {
+          if (!tempoInicial) tempoInicial = timestamp;
+          const decorrido = timestamp - tempoInicial;
+          const progresso = Math.min(decorrido / duracao, 1);
+
+          carousel.scrollLeft = inicio + delta * easeOutQuint(progresso);
+
+          if (progresso < 1) {
+            animacaoId = requestAnimationFrame(passo);
+          } else {
+            animacaoId = null;
+            atualizarVisibilidadeSetas();
+          }
+        }
+
+        animacaoId = requestAnimationFrame(passo);
+      }
+
+      function obterPassoCards() {
+        const cardVisivel = carousel.querySelector(
+          ".article-card:not(.card-oculto)",
+        );
+        if (!cardVisivel) return 600;
+        const gap = 24;
+        return (cardVisivel.offsetWidth + gap) * 2;
+      }
+
+      nextBtn.addEventListener("click", () => rolarSuave(obterPassoCards()));
+      prevBtn.addEventListener("click", () => rolarSuave(-obterPassoCards()));
+
+      let isDown = false;
+      let arrastou = false;
+      let startX;
+      let scrollStart;
+
+      carousel.addEventListener("mousedown", (e) => {
+        isDown = true;
+        arrastou = false;
+        if (animacaoId) cancelAnimationFrame(animacaoId);
+        carousel.classList.add("arrastando");
+        startX = e.pageX - carousel.offsetLeft;
+        scrollStart = carousel.scrollLeft;
+      });
+
+      function finalizarArraste() {
+        if (!isDown) return;
+        isDown = false;
+        carousel.classList.remove("arrastando");
+        atualizarVisibilidadeSetas();
+      }
+
+      carousel.addEventListener("mouseleave", finalizarArraste);
+      carousel.addEventListener("mouseup", finalizarArraste);
+
+      carousel.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - carousel.offsetLeft;
+        const walk = (x - startX) * 1.25;
+        if (Math.abs(walk) > 6) arrastou = true;
+        carousel.scrollLeft = scrollStart - walk;
+      });
+
+      // 6. Modal de Leitura Editorial Completo com Checklist Salvo (localStorage)
+      const modal = document.getElementById("readingModal");
+      const modalCoverImg = document.getElementById("modalCoverImg");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalSource = document.getElementById("modalSource");
+      const modalIntro = document.getElementById("modalIntro");
+      const modalPointsHeading = document.getElementById("modalPointsHeading");
+      const modalPointsList = document.getElementById("modalPointsList");
+      const modalChecklistTitle = document.getElementById(
+        "modalChecklistTitle",
+      );
+      const modalChecklistItems = document.getElementById(
+        "modalChecklistItems",
+      );
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalDoneBtn = document.getElementById("modalDoneBtn");
+
+      function abrirLeituraPorId(id) {
+        const dados = bibliotecaConteudos[id];
+        if (!dados) return;
+
+        modalCoverImg.src = dados.imagem;
+        modalCoverImg.alt = dados.titulo;
+        modalSource.textContent = "✓ " + dados.fonte;
+        modalTitle.textContent = dados.titulo;
+        modalIntro.textContent = dados.intro;
+        modalPointsHeading.textContent = dados.pontosTitulo;
+
+        modalPointsList.innerHTML = "";
+        dados.pontos.forEach((ponto) => {
+          const li = document.createElement("li");
+          li.textContent = ponto;
+          modalPointsList.appendChild(li);
+        });
+
+        modalChecklistTitle.textContent = dados.checklistTitulo;
+        modalChecklistItems.innerHTML = "";
+
+        // Recupera os itens já marcados anteriormente no navegador
+        const chaveStorage = "colo_checklist_" + id;
+        const itensSalvos =
+          JSON.parse(localStorage.getItem(chaveStorage)) || {};
+
+        dados.checklist.forEach((itemTexto, index) => {
+          const label = document.createElement("label");
+          label.className = "checklist-row";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = Boolean(itensSalvos[index]);
+
+          checkbox.addEventListener("change", () => {
+            itensSalvos[index] = checkbox.checked;
+            localStorage.setItem(chaveStorage, JSON.stringify(itensSalvos));
+          });
+
+          const span = document.createElement("span");
+          span.textContent = itemTexto;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          modalChecklistItems.appendChild(label);
+        });
+
+        modal.querySelector(".modal-scroll-area").scrollTop = 0;
+        modal.classList.add("aberto");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function fecharLeitura() {
+        modal.classList.remove("aberto");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".article-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          if (!arrastou) abrirLeituraPorId(card.getAttribute("data-id"));
+        });
+      });
+
+      document
+        .querySelector(".featured-card")
+        .addEventListener("click", function () {
+          abrirLeituraPorId(this.getAttribute("data-id"));
+        });
+
+      document.querySelectorAll(".guide-item").forEach((guia) => {
+        guia.addEventListener("click", () =>
+          abrirLeituraPorId(guia.getAttribute("data-id")),
+        );
+      });
+
+      closeModalBtn.addEventListener("click", fecharLeitura);
+      modalDoneBtn.addEventListener("click", fecharLeitura);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) fecharLeitura();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("aberto")) {
+          fecharLeitura();
+        }
+      });
     </script>
   </body>
 </html>
