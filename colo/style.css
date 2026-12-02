@@ -40,10 +40,6 @@ body {
 }
 
 .page-wrapper {
-  width: 100%;
-  max-width: 1440px;
-  min-height: 100vh;
-  margin: 0 auto;
   background: var(--creme-fundo);
   box-shadow: 0 0 60px rgba(109, 57, 138, 0.04);
   display: flex;
