@@ -1671,3 +1671,262 @@ body {
     padding: 8px 22px 24px 22px;
   }
 }
+/* =========================================
+   8. comunidade
+   ========================================= */
+    
+    /* ---- Barra lateral de tópicos ---- */
+    .com-side {
+      padding: 24px 18px; border-right: 3px solid #111;
+      background: rgba(255,255,255,.12);
+    }
+    .com-side h2 {
+      font-family: "Fredoka", sans-serif; font-size: 22px; color: #1b1024;
+      margin-bottom: 14px;
+    }
+    .topic-list { list-style: none; display: flex; flex-direction: column right; gap: 6px; padding: 0; margin: 0; }
+    .topic-btn {
+      width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 14px; border: 0; border-radius: 12px; cursor: pointer;
+      background: transparent; color: #1b1024; font: 600 14px "Inter", sans-serif;
+      transition: background .2s, transform .15s;
+    }
+    .topic-btn:hover { background: rgba(255,255,255,.35); }
+    .topic-btn.active { background: #fff; color: var(--c-roxo); box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+    .topic-count {
+      font-size: 11px; font-weight: 700; min-width: 22px; text-align: center;
+      padding: 2px 7px; border-radius: 100px; background: rgba(0,0,0,.12);
+    }
+    .topic-btn.active .topic-count { background: var(--c-painel-claro); color: var(--c-roxo-escuro); }
+    .side-sep { height: 2px; background: rgba(0,0,0,.2); margin: 14px 4px; border-radius: 2px; }
+    .side-rule {
+      margin-top: 18px; font-size: 12px; line-height: 1.6; color: #2b1640;
+      background: rgba(255,255,255,.4); padding: 12px 14px; border-radius: 12px;
+    }
+
+    /* ---- Feed ---- */
+    .com-feed { padding: 24px 28px 32px; min-width: 0; }
+    .feed-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .feed-title { font-family: "Fredoka", sans-serif; font-size: 28px; color: #1b1024; }
+    .sort-select {
+      border: 0; border-radius: 100px; padding: 8px 14px; font: 600 13px "Inter", sans-serif;
+      background: #fff; color: var(--c-roxo); cursor: pointer;
+    }
+
+    /* Criar postagem */
+    .composer {
+      background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    }
+    .composer-open {
+      width: 100%; text-align: left; border: 1px solid #e3d6ee; background: #faf6fd; color: var(--c-suave);
+      padding: 12px 16px; border-radius: 100px; font: 500 14px "Inter", sans-serif; cursor: pointer;
+    }
+    .composer-open:hover { border-color: var(--c-roxo); }
+    .composer-form { display: none; flex-direction: column; gap: 10px; }
+    .composer.open .composer-form { display: flex; }
+    .composer.open .composer-open { display: none; }
+    .composer-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .composer input, .composer select, .composer textarea {
+      font: 500 14px "Inter", sans-serif; color: var(--c-texto);
+      border: 1px solid #e3d6ee; border-radius: 12px; padding: 10px 12px; background: #fff;
+    }
+    .composer input { flex: 1; min-width: 140px; }
+    .composer textarea { resize: vertical; min-height: 90px; width: 100%; }
+    .composer input:focus, .composer select:focus, .composer textarea:focus,
+    .topic-btn:focus-visible, .act:focus-visible, .vote:focus-visible {
+      outline: 2px solid var(--c-roxo); outline-offset: 2px;
+    }
+    .composer-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn {
+      border: 0; border-radius: 100px; padding: 10px 20px; cursor: pointer;
+      font: 700 13px "Inter", sans-serif; transition: transform .15s, background .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--c-roxo); color: #fff; }
+    .btn-primary:hover { background: var(--c-roxo-escuro); }
+    .btn-ghost { background: #efe6f7; color: var(--c-roxo); }
+
+    /* Postagens */
+    .posts { display: flex; flex-direction: column; gap: 14px; }
+    .post {
+      display: grid; grid-template-columns: 52px 1fr; background: #fff; border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.12); overflow: hidden; scroll-margin-top: 20px;
+    }
+    .post.highlight { animation: pulse 1.6s ease 2; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 4px var(--c-dourado), 0 4px 14px rgba(0,0,0,.12); } }
+    .votes {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 14px 0; background: #f6effb;
+    }
+    .vote {
+      border: 0; background: transparent; cursor: pointer; width: 34px; height: 34px;
+      border-radius: 10px; display: grid; place-items: center; color: var(--c-suave);
+      
+    }
+    .vote:hover { background: #e9dbf5; color: var(--c-roxo); }
+    .vote.on { color: #d6336c; }
+    .vote.up.on   { color: #e8590c; background: #ffe8d9; }
+    .vote.down.on { color: #5b6cff; background: #e5e8ff; }
+    .vote.on svg  { stroke-width: 3; }
+    .vote-count.up   { color: #e8590c; }
+    .vote-count.down { color: #5b6cff; }
+    .vote svg { width: 20px; height: 20px; }
+    .vote-count { font-weight: 800; font-size: 14px; color: var(--c-roxo-escuro); }
+    .post-body { padding: 14px 18px 10px; min-width: 0; }
+    .post-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--c-suave); margin-bottom: 8px; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--c-roxo); color: #fff; font-weight: 800; font-size: 13px; flex: none;
+    }
+    .nick { font-weight: 700; color: var(--c-texto); font-size: 13px; }
+    .tag {
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px;
+      background: #efe6f7; color: var(--c-roxo); border: 1px solid #dcc9ee;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800;
+      padding: 3px 10px 3px 7px; border-radius: 100px; color: #5a3b00;
+      background: linear-gradient(135deg, #ffe08a, #f5a623);
+    }
+    .badge svg { width: 14px; height: 14px; }
+    .post-title { font-family: "Fredoka", sans-serif; font-size: 20px; color: var(--c-roxo); margin-bottom: 6px; }
+    .post-text { font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-wrap: break-word; }
+    .post-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 8px; border-top: 1px solid #f0e8f6; }
+    .act {
+      display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer;
+      padding: 7px 12px; border-radius: 100px; background: transparent;
+      font: 600 12.5px "Inter", sans-serif; color: var(--c-suave);
+    }
+    .act:hover { background: #f1e8f8; color: var(--c-roxo); }
+    .act.saved { color: var(--c-roxo); background: #efe6f7; }
+    .act svg { width: 17px; height: 17px; }
+    .progress { margin-left: auto; align-self: center; font-size: 11px; color: var(--c-suave); }
+
+    /* Comentários */
+    .comments { display: none; padding: 4px 0 8px; }
+    .post.show-comments .comments { display: block; }
+    .comment { display: flex; gap: 10px; padding: 8px 0; font-size: 13px; line-height: 1.6; }
+    .comment .avatar { width: 26px; height: 26px; font-size: 11px; background: var(--c-painel); }
+    .comment-form { display: flex; gap: 8px; margin-top: 8px; }
+    .comment-form input {
+      flex: 1; min-width: 0; border: 1px solid #e3d6ee; border-radius: 100px; padding: 9px 14px;
+      font: 500 13px "Inter", sans-serif;
+    }
+
+    .empty { background: rgba(255,255,255,.85); border-radius: 18px; padding: 36px 20px; text-align: center; color: var(--c-suave); font-size: 14px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0;
+      background: #1b1024; color: #fff; padding: 12px 22px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      transition: all .3s; pointer-events: none; z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 800px) {
+      .com-shell { grid-template-columns: 1fr; border-radius: 26px; }
+      .com-side { border-right: 0; border-bottom: 3px solid #111; padding: 18px 14px; }
+      .topic-list { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+      .topic-btn { white-space: nowrap; width: auto; }
+      .side-rule { display: none; }
+      .com-feed { padding: 18px 14px 26px; }
+      .post { grid-template-columns: 44px 1fr; }
+      .progress { display: none; }
+    }
+  /* =========================================
+   9. inicio
+   ========================================= */
+    /* Estilos exclusivos da página inicial: não alteram Perfil ou Conteúdos. */
+    .home-main {
+      width: 100%;
+      overflow: hidden;
+      background: var(--creme-fundo);
+      color: var(--texto-escuro);
+    }
+    .home-hero {
+      min-height: 510px;
+      display: flex;
+      align-items: center;
+      padding: 64px max(7vw, 40px);
+      background:
+        linear-gradient(90deg, rgba(250,246,240,.99) 0%, rgba(250,246,240,.96) 38%, rgba(250,246,240,.48) 62%, rgba(250,246,240,.05) 100%),
+        url("Conteudo/imagens/FamiliaFeliz.png") center right / cover no-repeat;
+    }
+    .home-hero-content { max-width: 530px; position: relative; z-index: 1; }
+    .home-eyebrow {
+      display: inline-block; margin-bottom: 18px; color: var(--roxo-principal);
+      font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
+    }
+    .home-title {
+      color: var(--roxo-principal); font-family: "Fredoka", sans-serif;
+      font-size: clamp(42px, 5vw, 66px); line-height: 1.04; font-weight: 600;
+      letter-spacing: -.8px; margin-bottom: 22px;
+    }
+    .home-title span { color: var(--dourado-marca); }
+    .home-description {
+      max-width: 420px; color: var(--texto-suave); font-size: 16px;
+      line-height: 1.8; margin-bottom: 28px;
+    }
+    .home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .home-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 22px; border-radius: 100px;
+      text-decoration: none; font-size: 14px; font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .home-btn:hover { transform: translateY(-2px); }
+    .home-btn-primary {
+      color: white; background: var(--roxo-principal);
+      box-shadow: 0 7px 18px rgba(109,57,138,.18);
+    }
+    .home-btn-primary:hover { background: var(--roxo-escuro); }
+    .home-btn-secondary {
+      color: var(--roxo-principal); border: 1px solid rgba(109,57,138,.35);
+      background: rgba(255,255,255,.68);
+    }
+    .home-note { margin-top: 15px; color: var(--texto-suave); font-size: 12px; }
+    .home-features { max-width: 1160px; margin: 0 auto; padding: 76px 32px 88px; }
+    .home-section-title {
+      color: var(--roxo-principal); font-family: "Fredoka", sans-serif;
+      font-size: clamp(28px, 3vw, 38px); text-align: center; margin-bottom: 12px;
+    }
+    .home-section-description {
+      color: var(--texto-suave); text-align: center; font-size: 15px;
+      line-height: 1.7; margin: 0 auto 38px; max-width: 600px;
+    }
+    .home-feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .home-feature-card {
+      padding: 32px 25px; text-align: center; border: 1px solid var(--borda-sutil);
+      border-radius: 20px; background: rgba(255,255,255,.78);
+      box-shadow: var(--sombra-card); transition: transform .25s, box-shadow .25s;
+    }
+    .home-feature-card:hover { transform: translateY(-5px); box-shadow: var(--sombra-hover); }
+    .home-feature-icon {
+      width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 18px;
+      display: grid; place-items: center; color: var(--roxo-principal);
+      background: var(--lilas-suave); font-size: 25px;
+    }
+    .home-feature-card h3 {
+      color: var(--roxo-principal); font-family: "Fredoka", sans-serif;
+      font-size: 21px; margin-bottom: 10px;
+    }
+    .home-feature-card p { color: var(--texto-suave); font-size: 14px; line-height: 1.7; }
+    @media (max-width: 760px) {
+      .home-hero {
+        min-height: 590px; align-items: flex-end; padding: 260px 24px 42px;
+        background:
+          linear-gradient(0deg, rgba(250,246,240,1) 0%, rgba(250,246,240,.96) 38%, rgba(250,246,240,.12) 100%),
+          url("Conteudo/imagens/FamiliaFeliz.png") 58% top / auto 360px no-repeat,
+          var(--creme-fundo);
+      }
+      .home-description { font-size: 14px; }
+      .home-features { padding: 54px 20px 64px; }
+      .home-feature-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 420px) {
+      .home-hero { padding-left: 20px; padding-right: 20px; }
+      .home-title { font-size: 42px; }
+      .home-actions { align-items: stretch; flex-direction: column; }
+      .home-btn { width: 100%; }
+    }
+  
