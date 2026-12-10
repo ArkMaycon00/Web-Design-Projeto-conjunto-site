@@ -1,712 +1,372 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Comunidade • Colo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../style.css" />
-  </head>
-  <body>
-    <div class="page-wrapper">
-      <header class="navbar">
-        <a
-          class="logo-group"
-          href="../Início/Inicio.html"
-          aria-label="Colo - início"
-        >
-          <img src="../LogoHorizontal.png" alt="Logo Colo" class="logo-img" />
-          <span class="logo-subtitle">Cuidado para<br />quem cuida</span>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunidade • Colo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+
+  
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="navbar">
+      <a class="logo-group" href="../index.html" aria-label="Colo - início">
+        <img src="../LogoHorizontal.png" alt="Logo Colo" class="logo-img">
+        <span class="logo-subtitle">Cuidado para<br>quem cuida</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="../index.html" class="nav-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg><span>Início</span>
         </a>
-
-        <nav class="nav-links" aria-label="Navegação principal">
-          <a href="../Início/Inicio.html" class="nav-item">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-              <polyline points="9 22 9 12 15 12 15 22"></polyline></svg
-            ><span>Início</span>
-          </a>
-          <a href="comunidade.html" class="nav-item active" aria-current="page">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
-              ></path></svg
-            ><span>Comunidade</span>
-          </a>
-          <a
-            href="#"
-            class="nav-item"
-            aria-label="Grupos (página ainda não disponível)"
-          >
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg
-            ><span>Grupos</span>
-          </a>
-          <a href="../Conteudo/conteudo.html" class="nav-item">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg
-            ><span>Conteúdos</span>
-          </a>
-        </nav>
-
-        <a href="../MeuPerfil/Perfil.html" class="btn-profile">
-          <img src="../MeuPerfil/Marina40x40.png" alt="" class="nav-avatar" />
-          <span>Meu perfil</span>
+        <a href="comunidade.html" class="nav-item active" aria-current="page">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg><span>Comunidade</span>
         </a>
-      </header>
+        <a href="#" class="nav-item" aria-label="Grupos (página ainda não disponível)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg><span>Grupos</span>
+        </a>
+        <a href="../Conteudo/conteudo.html" class="nav-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg><span>Conteúdos</span>
+        </a>
+      </nav>
 
-      <main class="com-main">
-        <div class="com-shell">
-          <aside class="com-side" aria-label="Tópicos">
-            <h2>Tópicos</h2>
-            <ul class="topic-list" id="topicList"></ul>
-            <div class="side-sep"></div>
-            <ul class="topic-list">
-              <li>
-                <button class="topic-btn" id="savedBtn" type="button">
-                  ★ Salvos <span class="topic-count" id="savedCount">0</span>
-                </button>
-              </li>
-            </ul>
-            <p class="side-rule">
-              <strong>Selo de verificado:</strong> toda postagem que chegar a 50
-              curtidas ganha o selo de verificado. 💛
-            </p>
-          </aside>
+      <a href="../MeuPerfil/Perfil.html" class="btn-profile">
+        <img src="../MeuPerfil/Marina40x40.png" alt="" class="nav-avatar">
+        <span>Meu perfil</span>
+      </a>
+    </header>
 
-          <section class="com-feed" aria-live="polite">
-            <div class="feed-head">
-              <h1 class="feed-title" id="feedTitle">Todos os tópicos</h1>
-              <select
-                class="sort-select"
-                id="sortSelect"
-                aria-label="Ordenar postagens"
-              >
-                <option value="recent">Mais recentes</option>
-                <option value="top">Mais curtidas</option>
-              </select>
-            </div>
+    <main class="com-main">
+      <div class="com-shell">
+        <aside class="com-side" aria-label="Tópicos">
+          <h2>Tópicos</h2>
+          <ul class="topic-list" id="topicList"></ul>
+          <div class="side-sep"></div>
+          <ul class="topic-list">
+            <li><button class="topic-btn" id="savedBtn" type="button">★ Salvos <span class="topic-count" id="savedCount">0</span></button></li>
+          </ul>
+          <p class="side-rule">
+            <strong>Selo de verificado:</strong> toda postagem que chegar a 50 curtidas ganha o selo de verificado. 💛
+          </p>
+        </aside>
 
-            <div class="composer" id="composer">
-              <button class="composer-open" id="composerOpen" type="button">
-                Compartilhe algo com a comunidade…
-              </button>
-              <form class="composer-form" id="composerForm">
-                <div class="composer-row">
-                  <input
-                    id="fNick"
-                    type="text"
-                    maxlength="24"
-                    placeholder="Seu apelido (opcional)"
-                    aria-label="Apelido"
-                  />
-                  <select id="fTopic" aria-label="Tópico" required></select>
-                </div>
-                <input
-                  id="fTitle"
-                  type="text"
-                  maxlength="90"
-                  placeholder="Título"
-                  aria-label="Título"
-                  required
-                />
-                <textarea
-                  id="fText"
-                  maxlength="1200"
-                  placeholder="Escreva sua mensagem…"
-                  aria-label="Mensagem"
-                  required
-                ></textarea>
-                <div class="composer-actions">
-                  <button
-                    type="button"
-                    class="btn btn-ghost"
-                    id="composerCancel"
-                  >
-                    Cancelar
-                  </button>
-                  <button type="submit" class="btn btn-primary">
-                    Publicar
-                  </button>
-                </div>
-              </form>
-            </div>
+        <section class="com-feed" aria-live="polite">
+          <div class="feed-head">
+            <h1 class="feed-title" id="feedTitle">Todos os tópicos</h1>
+            <select class="sort-select" id="sortSelect" aria-label="Ordenar postagens">
+              <option value="recent">Mais recentes</option>
+              <option value="top">Mais curtidas</option>
+            </select>
+          </div>
 
-            <div class="posts" id="posts"></div>
-          </section>
-        </div>
-      </main>
-    </div>
-    <div class="toast" id="toast" role="status"></div>
+          <div class="composer" id="composer">
+            <button class="composer-open" id="composerOpen" type="button">Compartilhe algo com a comunidade…</button>
+            <form class="composer-form" id="composerForm">
+              <div class="composer-row">
+                <input id="fNick" type="text" maxlength="24" placeholder="Seu apelido (opcional)" aria-label="Apelido">
+                <select id="fTopic" aria-label="Tópico" required></select>
+              </div>
+              <input id="fTitle" type="text" maxlength="90" placeholder="Título" aria-label="Título" required>
+              <textarea id="fText" maxlength="1200" placeholder="Escreva sua mensagem…" aria-label="Mensagem" required></textarea>
+              <div class="composer-actions">
+                <button type="button" class="btn btn-ghost" id="composerCancel">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Publicar</button>
+              </div>
+            </form>
+          </div>
 
-    <script>
-      (function () {
-        var TOPICS = [
-          "Alimentação",
-          "Sono",
-          "Saúde",
-          "Desenvolvimento",
-          "Rotina",
-          "Autocuidado",
-          "Vivências",
-        ];
-        var VERIFY_AT = 50;
-        var KEY = "colo_comunidade_v1";
+          <div class="posts" id="posts"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
 
-        var ICONS = {
-          up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
-          down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
-          heart:
-            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 2.9 4.5 6.4 4.5c2 0 3.7 1.1 4.6 2.8h2c.9-1.7 2.6-2.8 4.6-2.8 3.5 0 5.6 3.7 4 7.3C19.5 16.4 12 21 12 21z"/></svg>',
-          chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>',
-          save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
-          share:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
-          check:
-            '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 2.2 3.4-.2 1.1 3.2 2.9 1.8-1 3.3 1 3.3-2.9 1.8-1.1 3.2-3.4-.2L12 23l-2.6-2.2-3.4.2-1.1-3.2-2.9-1.8 1-3.3-1-3.3 2.9-1.8L6 3l3.4.2z"/><path d="M8 12.2l2.8 2.8L16 9.8" fill="none" stroke="#5a3b00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        };
+   <script>
+  (function () {
+    var TOPICS = ["Cumê", "Soninho", "Remedios, tratamentos e saúde", "tô crescendo", "vivendo e aprendendo", "tempinho pra mim", "me dá uma luz aqui", "cuidados", "papo de creche, escola ou berçario"];
+    var VERIFY_AT = 50;
+    var KEY = "colo_comunidade_v1";
 
-        var now = Date.now(),
-          H = 3600000,
-          D = 24 * H;
-        var SEED = {
-          posts: [
-            {
-              id: "p1",
-              nick: "Mariana",
-              topic: "Sono",
-              title: "Bebê de 4 meses acordando toda hora",
-              text: "Um abraço virtual bem apertado! Vc sabe que vai passar mas nada que a gente fale vai diminuir o que vc está passando! Tudo vai se ajeitar, tempo ao tempo! E vc está fazendo o melhor que pode! E vc está podendo muito!",
-              likes: 49,
-              verified: false,
-              date: now - 4 * H,
-              comments: [
-                { nick: "Carla", text: "Passei por isso, melhora sim. Força!" },
-              ],
-            },
-            {
-              id: "p2",
-              nick: "Joana",
-              topic: "Alimentação",
-              title: "Introdução alimentar: por onde começar?",
-              text: "Meu filho vai fazer 6 meses e estou perdida. Alguém tem dicas de primeiras frutas e como lidar com a recusa?",
-              likes: 12,
-              verified: false,
-              date: now - 9 * H,
-              comments: [],
-            },
-            {
-              id: "p3",
-              nick: "Rafaela",
-              topic: "Vivências",
-              title:
-                "Para as mães: se pudesse voltar no tempo, faria algo diferente?",
-              text: "Queria ouvir de vocês: o que faria diferente nos primeiros meses?",
-              likes: 58,
-              verified: true,
-              date: now - 2 * D,
-              comments: [
-                {
-                  nick: "Bia",
-                  text: "Teria pedido mais ajuda logo no começo.",
-                },
-              ],
-            },
-            {
-              id: "p4",
-              nick: "Lúcia",
-              topic: "Autocuidado",
-              title: "Cinco minutos só para mim",
-              text: "Hoje consegui tomar um banho sem pressa e foi o melhor momento do dia. Cuidar de quem cuida também importa. 💜",
-              likes: 23,
-              verified: false,
-              date: now - 26 * H,
-              comments: [],
-            },
-          ],
-          liked: [],
-          saved: [],
-        };
+    var ICONS = {
+      up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+      down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+      heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 2.9 4.5 6.4 4.5c2 0 3.7 1.1 4.6 2.8h2c.9-1.7 2.6-2.8 4.6-2.8 3.5 0 5.6 3.7 4 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+      chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>',
+      save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+      share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 2.2 3.4-.2 1.1 3.2 2.9 1.8-1 3.3 1 3.3-2.9 1.8-1.1 3.2-3.4-.2L12 23l-2.6-2.2-3.4.2-1.1-3.2-2.9-1.8 1-3.3-1-3.3 2.9-1.8L6 3l3.4.2z"/><path d="M8 12.2l2.8 2.8L16 9.8" fill="none" stroke="#5a3b00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
 
-        var state;
-        try {
-          state = JSON.parse(localStorage.getItem(KEY));
-        } catch (e) {
-          state = null;
-        }
-        if (!state || !state.posts) state = SEED;
-        if (!state.votes) {
-          state.votes = {};
-          (state.liked || []).forEach(function (id) {
-            state.votes[id] = 1;
-          });
-        }
-        function persist() {
-          try {
-            localStorage.setItem(KEY, JSON.stringify(state));
-          } catch (e) {}
-        }
+    var now = Date.now(), H = 3600000, D = 24 * H;
+    var SEED = {
+      posts: [
+        { id: "p1", nick: "Mariana", topic: "Soninho", title: "Bebê de 4 meses acordando toda hora",
+          text: "Um abraço virtual bem apertado! Vc sabe que vai passar mas nada que a gente fale vai diminuir o que vc está passando! Tudo vai se ajeitar, tempo ao tempo! E vc está fazendo o melhor que pode! E vc está podendo muito!",
+          likes: 49, verified: false, date: now - 4 * H, comments: [{ nick: "Carla", text: "Passei por isso, melhora sim. Força!" }] },
+        { id: "p2", nick: "Joana", topic: "Cumê", title: "Introdução alimentar: por onde começar?",
+          text: "Meu filho vai fazer 6 meses e estou perdida. Alguém tem dicas de primeiras frutas e como lidar com a recusa?",
+          likes: 12, verified: false, date: now - 9 * H, comments: [] },
+        { id: "p3", nick: "Rafaela", topic: "Vivendo e aprendendo", title: "Para as mães: se pudesse voltar no tempo, faria algo diferente?",
+          text: "Queria ouvir de vocês: o que faria diferente nos primeiros meses?",
+          likes: 58, verified: true, date: now - 2 * D, comments: [{ nick: "Bia", text: "Teria pedido mais ajuda logo no começo." }] },
+        { id: "p4", nick: "Lúcia", topic: "Tempinho pra mim", title: "Cinco minutos só para mim",
+          text: "Hoje consegui tomar um banho sem pressa e foi o melhor momento do dia. Cuidar de quem cuida também importa. 💜",
+          likes: 23, verified: false, date: now - 26 * H, comments: [] }
+      ],
+      liked: [], saved: []
+    };
 
-        var currentTopic = "all"; // "all" | topic | "saved"
-        var sortMode = "recent";
+    var state;
+    try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; }
+    if (!state || !state.posts) state = SEED;
+    if (!state.votes) {
+      state.votes = {};
+      (state.liked || []).forEach(function (id) { state.votes[id] = 1; });
+    }
+    function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
-        var $ = function (id) {
-          return document.getElementById(id);
-        };
-        var postsEl = $("posts"),
-          topicListEl = $("topicList");
+    var currentTopic = "all";   // "all" | topic | "saved"
+    var sortMode = "recent";
 
-        function el(tag, cls, html) {
-          var n = document.createElement(tag);
-          if (cls) n.className = cls;
-          if (html != null) n.innerHTML = html;
-          return n;
-        }
-        function toast(msg) {
-          var t = $("toast");
-          t.textContent = msg;
-          t.classList.add("show");
-          clearTimeout(toast._t);
-          toast._t = setTimeout(function () {
-            t.classList.remove("show");
-          }, 2200);
-        }
-        function ago(ts) {
-          var m = Math.floor((Date.now() - ts) / 60000);
-          if (m < 1) return "agora";
-          if (m < 60) return m + " min atrás";
-          var h = Math.floor(m / 60);
-          if (h < 24) return h + "h atrás";
-          var d = Math.floor(h / 24);
-          return d + (d === 1 ? " dia atrás" : " dias atrás");
-        }
+    var $ = function (id) { return document.getElementById(id); };
+    var postsEl = $("posts"), topicListEl = $("topicList");
 
-        /* ---------- Tópicos ---------- */
-        function topicButton(label, key, count) {
-          var li = el("li");
-          var b = el(
-            "button",
-            "topic-btn" + (currentTopic === key ? " active" : ""),
-          );
-          b.type = "button";
-          b.appendChild(document.createTextNode(label));
-          b.appendChild(el("span", "topic-count", String(count)));
-          b.addEventListener("click", function () {
-            currentTopic = key;
-            render();
-          });
-          li.appendChild(b);
-          return li;
-        }
-        function renderTopics() {
-          topicListEl.innerHTML = "";
-          topicListEl.appendChild(
-            topicButton("Todos", "all", state.posts.length),
-          );
-          TOPICS.forEach(function (t) {
-            var c = state.posts.filter(function (p) {
-              return p.topic === t;
-            }).length;
-            topicListEl.appendChild(topicButton(t, t, c));
-          });
-          $("savedCount").textContent = state.saved.length;
-          $("savedBtn").classList.toggle("active", currentTopic === "saved");
-        }
+    function el(tag, cls, html) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (html != null) n.innerHTML = html;
+      return n;
+    }
+    function toast(msg) {
+      var t = $("toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+    }
+    function ago(ts) {
+      var m = Math.floor((Date.now() - ts) / 60000);
+      if (m < 1) return "agora";
+      if (m < 60) return m + " min atrás";
+      var h = Math.floor(m / 60);
+      if (h < 24) return h + "h atrás";
+      var d = Math.floor(h / 24);
+      return d + (d === 1 ? " dia atrás" : " dias atrás");
+    }
 
-        /* ---------- Postagens ---------- */
-        function isSaved(id) {
-          return state.saved.indexOf(id) > -1;
-        }
-        function myVote(id) {
-          return state.votes[id] || 0;
-        }
+    /* ---------- Tópicos ---------- */
+    function topicButton(label, key, count) {
+      var li = el("li");
+      var b = el("button", "topic-btn" + (currentTopic === key ? " active" : ""));
+      b.type = "button";
+      b.appendChild(document.createTextNode(label));
+      b.appendChild(el("span", "topic-count", String(count)));
+      b.addEventListener("click", function () { currentTopic = key; render(); });
+      li.appendChild(b);
+      return li;
+    }
+    function renderTopics() {
+      topicListEl.innerHTML = "";
+      topicListEl.appendChild(topicButton("Todos", "all", state.posts.length));
+      TOPICS.forEach(function (t) {
+        var c = state.posts.filter(function (p) { return p.topic === t; }).length;
+        topicListEl.appendChild(topicButton(t, t, c));
+      });
+      $("savedCount").textContent = state.saved.length;
+      $("savedBtn").classList.toggle("active", currentTopic === "saved");
+    }
 
-        function setVote(p, v) {
-          // v = 1 (curtir) ou -1 (descurtir)
-          var atual = myVote(p.id);
-          var novo = atual === v ? 0 : v; // clicar de novo cancela o voto
-          p.likes += novo - atual;
-          if (novo === 0) delete state.votes[p.id];
-          else state.votes[p.id] = novo;
-          if (p.likes >= VERIFY_AT && !p.verified) {
-            p.verified = true;
-            toast("🎉 Essa postagem ganhou o selo de verificado!");
-          }
-          persist();
-          render();
-        }
-        function toggleSave(p) {
-          var i = state.saved.indexOf(p.id);
-          if (i > -1) {
-            state.saved.splice(i, 1);
-            toast("Removida dos salvos");
-          } else {
-            state.saved.push(p.id);
-            toast("Postagem salva!");
-          }
-          persist();
-          render();
-        }
-        function shareLink(p) {
-          var url = location.href.split("#")[0] + "#" + p.id;
-          if (navigator.share) {
-            navigator
-              .share({
-                title: p.title,
-                text: "Veja essa postagem na comunidade Colo",
-                url: url,
-              })
-              .catch(function () {});
-            return;
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).then(
-              function () {
-                toast("Link copiado!");
-              },
-              function () {
-                fallbackCopy(url);
-              },
-            );
-          } else fallbackCopy(url);
-        }
-        function fallbackCopy(url) {
-          var t = document.createElement("textarea");
-          t.value = url;
-          document.body.appendChild(t);
-          t.select();
-          try {
-            document.execCommand("copy");
-            toast("Link copiado!");
-          } catch (e) {
-            toast(url);
-          }
-          document.body.removeChild(t);
-        }
+    /* ---------- Postagens ---------- */
+    function isSaved(id) { return state.saved.indexOf(id) > -1; }
+    function myVote(id) { return state.votes[id] || 0; }
 
-        function buildPost(p) {
-          var art = el("article", "post");
-          art.id = p.id;
+    function setVote(p, v) {            // v = 1 (curtir) ou -1 (descurtir)
+      var atual = myVote(p.id);
+      var novo = (atual === v) ? 0 : v; // clicar de novo cancela o voto
+      p.likes += novo - atual;
+      if (novo === 0) delete state.votes[p.id]; else state.votes[p.id] = novo;
+      if (p.likes >= VERIFY_AT && !p.verified) {
+        p.verified = true;
+        toast("🎉 Essa postagem ganhou o selo de verificado!");
+      }
+      persist(); render();
+    }
+    function toggleSave(p) {
+      var i = state.saved.indexOf(p.id);
+      if (i > -1) { state.saved.splice(i, 1); toast("Removida dos salvos"); }
+      else { state.saved.push(p.id); toast("Postagem salva!"); }
+      persist(); render();
+    }
+    function shareLink(p) {
+      var url = location.href.split("#")[0] + "#" + p.id;
+      if (navigator.share) {
+        navigator.share({ title: p.title, text: "Veja essa postagem na comunidade Colo", url: url }).catch(function () {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { toast("Link copiado!"); }, function () { fallbackCopy(url); });
+      } else fallbackCopy(url);
+    }
+    function fallbackCopy(url) {
+      var t = document.createElement("textarea"); t.value = url; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); toast("Link copiado!"); } catch (e) { toast(url); }
+      document.body.removeChild(t);
+    }
 
-          var votes = el("div", "votes");
-          var v = myVote(p.id);
+    function buildPost(p) {
+      var art = el("article", "post"); art.id = p.id;
 
-          var up = el("button", "vote up" + (v === 1 ? " on" : ""), ICONS.up);
-          up.type = "button";
-          up.setAttribute("aria-label", "Curtir");
-          up.setAttribute("aria-pressed", v === 1);
-          up.addEventListener("click", function () {
-            setVote(p, 1);
-          });
+      var votes = el("div", "votes");
+      var v = myVote(p.id);
 
-          var count = el(
-            "span",
-            "vote-count" + (v === 1 ? " up" : v === -1 ? " down" : ""),
-            String(p.likes),
-          );
+      var up = el("button", "vote up" + (v === 1 ? " on" : ""), ICONS.up);
+      up.type = "button";
+      up.setAttribute("aria-label", "Curtir");
+      up.setAttribute("aria-pressed", v === 1);
+      up.addEventListener("click", function () { setVote(p, 1); });
 
-          var down = el(
-            "button",
-            "vote down" + (v === -1 ? " on" : ""),
-            ICONS.down,
-          );
-          down.type = "button";
-          down.setAttribute("aria-label", "Descurtir");
-          down.setAttribute("aria-pressed", v === -1);
-          down.addEventListener("click", function () {
-            setVote(p, -1);
-          });
+      var count = el("span", "vote-count" + (v === 1 ? " up" : v === -1 ? " down" : ""), String(p.likes));
 
-          votes.appendChild(up);
-          votes.appendChild(count);
-          votes.appendChild(down);
-          art.appendChild(votes);
+      var down = el("button", "vote down" + (v === -1 ? " on" : ""), ICONS.down);
+      down.type = "button";
+      down.setAttribute("aria-label", "Descurtir");
+      down.setAttribute("aria-pressed", v === -1);
+      down.addEventListener("click", function () { setVote(p, -1); });
 
-          var body = el("div", "post-body");
-          var meta = el("div", "post-meta");
-          var av = el("span", "avatar");
-          av.textContent = (p.nick || "A").charAt(0).toUpperCase();
-          var nick = el("span", "nick");
-          nick.textContent = p.nick || "Anônimo";
-          var tag = el("span", "tag");
-          tag.textContent = p.topic;
-          meta.appendChild(av);
-          meta.appendChild(nick);
-          meta.appendChild(document.createTextNode("• " + ago(p.date)));
-          meta.appendChild(tag);
-          if (p.verified) {
-            var bd = el("span", "badge", ICONS.check + "Verificado");
-            bd.title = "Postagem com " + VERIFY_AT + " curtidas ou mais";
-            meta.appendChild(bd);
-          }
-          body.appendChild(meta);
+      votes.appendChild(up);
+      votes.appendChild(count);
+      votes.appendChild(down);
+      art.appendChild(votes);
 
-          var title = el("h3", "post-title");
-          title.textContent = p.title;
-          body.appendChild(title);
-          var text = el("p", "post-text");
-          text.textContent = p.text;
-          body.appendChild(text);
+      var body = el("div", "post-body");
+      var meta = el("div", "post-meta");
+      var av = el("span", "avatar"); av.textContent = (p.nick || "A").charAt(0).toUpperCase();
+      var nick = el("span", "nick"); nick.textContent = p.nick || "Anônimo";
+      var tag = el("span", "tag"); tag.textContent = p.topic;
+      meta.appendChild(av); meta.appendChild(nick);
+      meta.appendChild(document.createTextNode("• " + ago(p.date)));
+      meta.appendChild(tag);
+      if (p.verified) {
+        var bd = el("span", "badge", ICONS.check + "Verificado");
+        bd.title = "Postagem com " + VERIFY_AT + " curtidas ou mais";
+        meta.appendChild(bd);
+      }
+      body.appendChild(meta);
 
-          var bar = el("div", "post-bar");
-          var cb = el(
-            "button",
-            "act",
-            ICONS.chat +
-              "<span>" +
-              p.comments.length +
-              " comentário" +
-              (p.comments.length === 1 ? "" : "s") +
-              "</span>",
-          );
-          cb.type = "button";
-          cb.addEventListener("click", function () {
-            art.classList.toggle("show-comments");
-          });
-          var sb = el(
-            "button",
-            "act" + (isSaved(p.id) ? " saved" : ""),
-            ICONS.save +
-              "<span>" +
-              (isSaved(p.id) ? "Salva" : "Salvar") +
-              "</span>",
-          );
-          sb.type = "button";
-          sb.setAttribute("aria-pressed", isSaved(p.id));
-          sb.addEventListener("click", function () {
-            toggleSave(p);
-          });
-          var shb = el(
-            "button",
-            "act",
-            ICONS.share + "<span>Compartilhar</span>",
-          );
-          shb.type = "button";
-          shb.addEventListener("click", function () {
-            shareLink(p);
-          });
-          bar.appendChild(cb);
-          bar.appendChild(sb);
-          bar.appendChild(shb);
-          if (!p.verified) {
-            bar.appendChild(
-              el(
-                "span",
-                "progress",
-                p.likes + "/" + VERIFY_AT + " para o selo",
-              ),
-            );
-          }
-          body.appendChild(bar);
+      var title = el("h3", "post-title"); title.textContent = p.title; body.appendChild(title);
+      var text = el("p", "post-text"); text.textContent = p.text; body.appendChild(text);
 
-          var com = el("div", "comments");
-          p.comments.forEach(function (c) {
-            var row = el("div", "comment");
-            var a = el("span", "avatar");
-            a.textContent = (c.nick || "A").charAt(0).toUpperCase();
-            var t = el("div");
-            var n = el("strong");
-            n.textContent = c.nick || "Anônimo";
-            t.appendChild(n);
-            t.appendChild(document.createElement("br"));
-            t.appendChild(document.createTextNode(c.text));
-            row.appendChild(a);
-            row.appendChild(t);
-            com.appendChild(row);
-          });
-          var form = el("form", "comment-form");
-          var inp = el("input");
-          inp.type = "text";
-          inp.maxLength = 400;
-          inp.placeholder = "Escreva um comentário…";
-          inp.setAttribute("aria-label", "Comentário");
-          var send = el("button", "btn btn-primary");
-          send.type = "submit";
-          send.textContent = "Enviar";
-          form.appendChild(inp);
-          form.appendChild(send);
-          form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var v = inp.value.trim();
-            if (!v) return;
-            p.comments.push({
-              nick: $("fNick").value.trim() || "Anônimo",
-              text: v,
-            });
-            persist();
-            render();
-            var again = document.getElementById(p.id);
-            if (again) again.classList.add("show-comments");
-          });
-          com.appendChild(form);
-          body.appendChild(com);
+      var bar = el("div", "post-bar");
+      var cb = el("button", "act", ICONS.chat + "<span>" + p.comments.length + " comentário" + (p.comments.length === 1 ? "" : "s") + "</span>");
+      cb.type = "button";
+      cb.addEventListener("click", function () { art.classList.toggle("show-comments"); });
+      var sb = el("button", "act" + (isSaved(p.id) ? " saved" : ""), ICONS.save + "<span>" + (isSaved(p.id) ? "Salva" : "Salvar") + "</span>");
+      sb.type = "button"; sb.setAttribute("aria-pressed", isSaved(p.id));
+      sb.addEventListener("click", function () { toggleSave(p); });
+      var shb = el("button", "act", ICONS.share + "<span>Compartilhar</span>");
+      shb.type = "button";
+      shb.addEventListener("click", function () { shareLink(p); });
+      bar.appendChild(cb); bar.appendChild(sb); bar.appendChild(shb);
+      if (!p.verified) {
+        bar.appendChild(el("span", "progress", p.likes + "/" + VERIFY_AT + " para o selo"));
+      }
+      body.appendChild(bar);
 
-          art.appendChild(body);
-          return art;
-        }
+      var com = el("div", "comments");
+      p.comments.forEach(function (c) {
+        var row = el("div", "comment");
+        var a = el("span", "avatar"); a.textContent = (c.nick || "A").charAt(0).toUpperCase();
+        var t = el("div"); var n = el("strong"); n.textContent = c.nick || "Anônimo";
+        t.appendChild(n); t.appendChild(document.createElement("br"));
+        t.appendChild(document.createTextNode(c.text));
+        row.appendChild(a); row.appendChild(t); com.appendChild(row);
+      });
+      var form = el("form", "comment-form");
+      var inp = el("input"); inp.type = "text"; inp.maxLength = 400;
+      inp.placeholder = "Escreva um comentário…"; inp.setAttribute("aria-label", "Comentário");
+      var send = el("button", "btn btn-primary"); send.type = "submit"; send.textContent = "Enviar";
+      form.appendChild(inp); form.appendChild(send);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = inp.value.trim(); if (!v) return;
+        p.comments.push({ nick: $("fNick").value.trim() || "Anônimo", text: v });
+        persist(); render();
+        var again = document.getElementById(p.id);
+        if (again) again.classList.add("show-comments");
+      });
+      com.appendChild(form);
+      body.appendChild(com);
 
-        function render() {
-          renderTopics();
-          var list = state.posts.slice();
-          if (currentTopic === "saved")
-            list = list.filter(function (p) {
-              return isSaved(p.id);
-            });
-          else if (currentTopic !== "all")
-            list = list.filter(function (p) {
-              return p.topic === currentTopic;
-            });
-          list.sort(function (a, b) {
-            return sortMode === "top" ? b.likes - a.likes : b.date - a.date;
-          });
+      art.appendChild(body);
+      return art;
+    }
 
-          $("feedTitle").textContent =
-            currentTopic === "all"
-              ? "Todos os tópicos"
-              : currentTopic === "saved"
-                ? "Postagens salvas"
-                : currentTopic;
-          postsEl.innerHTML = "";
-          if (!list.length) {
-            postsEl.appendChild(
-              el(
-                "div",
-                "empty",
-                currentTopic === "saved"
-                  ? "Você ainda não salvou nenhuma postagem. Toque em “Salvar” para guardar as que mais te ajudarem."
-                  : "Ainda não há postagens neste tópico. Que tal ser a primeira pessoa a compartilhar? 💜",
-              ),
-            );
-            return;
-          }
-          list.forEach(function (p) {
-            postsEl.appendChild(buildPost(p));
-          });
-        }
+    function render() {
+      renderTopics();
+      var list = state.posts.slice();
+      if (currentTopic === "saved") list = list.filter(function (p) { return isSaved(p.id); });
+      else if (currentTopic !== "all") list = list.filter(function (p) { return p.topic === currentTopic; });
+      list.sort(function (a, b) { return sortMode === "top" ? b.likes - a.likes : b.date - a.date; });
 
-        /* ---------- Criar postagem ---------- */
-        TOPICS.forEach(function (t) {
-          var o = document.createElement("option");
-          o.value = t;
-          o.textContent = t;
-          $("fTopic").appendChild(o);
-        });
-        function closeComposer() {
-          $("composer").classList.remove("open");
-          $("composerForm").reset();
-        }
-        $("composerOpen").addEventListener("click", function () {
-          $("composer").classList.add("open");
-          if (TOPICS.indexOf(currentTopic) > -1)
-            $("fTopic").value = currentTopic;
-          $("fTitle").focus();
-        });
-        $("composerCancel").addEventListener("click", closeComposer);
-        $("composerForm").addEventListener("submit", function (e) {
-          e.preventDefault();
-          var title = $("fTitle").value.trim(),
-            text = $("fText").value.trim();
-          if (!title || !text) return;
-          var p = {
-            id: "p" + Date.now(),
-            nick: $("fNick").value.trim() || "Anônimo",
-            topic: $("fTopic").value,
-            title: title,
-            text: text,
-            likes: 0,
-            verified: false,
-            date: Date.now(),
-            comments: [],
-          };
-          state.posts.unshift(p);
-          persist();
-          currentTopic = p.topic;
-          sortMode = "recent";
-          $("sortSelect").value = "recent";
-          closeComposer();
-          render();
-          toast("Postagem publicada!");
-        });
+      $("feedTitle").textContent = currentTopic === "all" ? "Todos os tópicos" : currentTopic === "saved" ? "Postagens salvas" : currentTopic;
+      postsEl.innerHTML = "";
+      if (!list.length) {
+        postsEl.appendChild(el("div", "empty", currentTopic === "saved"
+          ? "Você ainda não salvou nenhuma postagem. Toque em “Salvar” para guardar as que mais te ajudarem."
+          : "Ainda não há postagens neste tópico. Que tal ser a primeira pessoa a compartilhar? 💜"));
+        return;
+      }
+      list.forEach(function (p) { postsEl.appendChild(buildPost(p)); });
+    }
 
-        $("sortSelect").addEventListener("change", function (e) {
-          sortMode = e.target.value;
-          render();
-        });
-        $("savedBtn").addEventListener("click", function () {
-          currentTopic = "saved";
-          render();
-        });
+    /* ---------- Criar postagem ---------- */
+    TOPICS.forEach(function (t) {
+      var o = document.createElement("option"); o.value = t; o.textContent = t; $("fTopic").appendChild(o);
+    });
+    function closeComposer() { $("composer").classList.remove("open"); $("composerForm").reset(); }
+    $("composerOpen").addEventListener("click", function () {
+      $("composer").classList.add("open");
+      if (TOPICS.indexOf(currentTopic) > -1) $("fTopic").value = currentTopic;
+      $("fTitle").focus();
+    });
+    $("composerCancel").addEventListener("click", closeComposer);
+    $("composerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var title = $("fTitle").value.trim(), text = $("fText").value.trim();
+      if (!title || !text) return;
+      var p = { id: "p" + Date.now(), nick: $("fNick").value.trim() || "Anônimo", topic: $("fTopic").value,
+                title: title, text: text, likes: 0, verified: false, date: Date.now(), comments: [] };
+      state.posts.unshift(p); persist();
+      currentTopic = p.topic; sortMode = "recent"; $("sortSelect").value = "recent";
+      closeComposer(); render(); toast("Postagem publicada!");
+    });
 
-        /* ---------- Link direto para uma postagem ---------- */
-        function openFromHash() {
-          var id = location.hash.slice(1);
-          if (!id) return;
-          var p = state.posts.filter(function (x) {
-            return x.id === id;
-          })[0];
-          if (!p) return;
-          currentTopic = "all";
-          render();
-          var node = document.getElementById(id);
-          if (node) {
-            node.scrollIntoView({ behavior: "smooth", block: "center" });
-            node.classList.add("highlight");
-          }
-        }
-        window.addEventListener("hashchange", openFromHash);
+    $("sortSelect").addEventListener("change", function (e) { sortMode = e.target.value; render(); });
+    $("savedBtn").addEventListener("click", function () { currentTopic = "saved"; render(); });
 
-        render();
-        openFromHash();
-      })();
-    </script>
-  </body>
+    /* ---------- Link direto para uma postagem ---------- */
+    function openFromHash() {
+      var id = location.hash.slice(1); if (!id) return;
+      var p = state.posts.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+      currentTopic = "all"; render();
+      var node = document.getElementById(id);
+      if (node) { node.scrollIntoView({ behavior: "smooth", block: "center" }); node.classList.add("highlight"); }
+    }
+    window.addEventListener("hashchange", openFromHash);
+
+    render();
+    openFromHash();
+  })();
+  </script>
+</body>
 </html>
