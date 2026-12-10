@@ -73,10 +73,14 @@ body {
   z-index: 100;
 }
 
-.logo-group {
+.logo-group,
+.logo-group:visited,
+.logo-group:hover {
   display: flex;
   align-items: center;
   gap: 14px;
+  text-decoration: none;
+  color: inherit;
 }
 
 .logo-img {
@@ -707,6 +711,34 @@ body {
     transparent 100%
   );
   pointer-events: none;
+}
+
+.card-media--placeholder {
+  background: linear-gradient(135deg, #f3edf7 0%, #fcece4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card-media--placeholder::after {
+  display: none;
+}
+
+.card-img-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(109, 57, 138, 0.28);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--roxo-principal);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .card-img {
@@ -1684,6 +1716,25 @@ body {
 /* =========================================
    8. COMUNIDADE
    ========================================= */
+.com-main {
+  width: 100%;
+  padding: 36px 80px 72px;
+  background: var(--creme-fundo);
+  flex: 1;
+}
+
+.com-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  background: linear-gradient(135deg, var(--c-painel-claro), var(--c-painel));
+  border: 3px solid #111;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(109, 57, 138, 0.1);
+}
 
 /* ---- Barra lateral de tópicos ---- */
 .com-side {
@@ -2149,7 +2200,16 @@ body {
   transform: translate(-50%, 0);
 }
 
+@media (max-width: 1024px) {
+  .com-main {
+    padding: 28px 32px 56px;
+  }
+}
+
 @media (max-width: 800px) {
+  .com-main {
+    padding: 20px 16px 48px;
+  }
   .com-shell {
     grid-template-columns: 1fr;
     border-radius: 26px;
@@ -2216,21 +2276,24 @@ body {
 /* Hero */
 .hero {
   position: relative;
-  min-height: 640px;
+  min-height: 700px;
   display: flex;
   align-items: center;
   overflow: hidden;
+  background: var(--creme-fundo);
 }
 
 .hero-bg {
   position: absolute;
   inset: 0;
+  pointer-events: none;
 }
 
 .hero-img {
-  width: 72%;
+  width: 76%;
   height: 100%;
   object-fit: cover;
+  object-position: right 25%;
   margin-left: auto;
   display: block;
 }
@@ -2238,14 +2301,16 @@ body {
 .hero-grad {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(250, 246, 240, 0) 75%, #faf6f0 100%),
+    linear-gradient(180deg, rgba(250, 246, 240, 0) 84%, #faf6f0 100%),
     linear-gradient(
       90deg,
       #faf6f0 0%,
-      #faf6f0 32%,
-      rgba(250, 246, 240, 0.85) 48%,
-      rgba(250, 246, 240, 0.05) 100%
+      #faf6f0 27%,
+      rgba(250, 246, 240, 0.85) 36%,
+      rgba(250, 246, 240, 0.2) 45%,
+      rgba(250, 246, 240, 0) 52%
     );
 }
 
@@ -2253,9 +2318,7 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 56px 80px 96px;
+  padding: 60px 80px 140px;
 }
 
 .hero-content {
@@ -2302,9 +2365,7 @@ body {
 
 /* Container padrão das seções da Home */
 .home-section {
-  max-width: 1280px;
   width: 100%;
-  margin: 0 auto;
   padding: 64px 80px 32px;
   display: flex;
   flex-direction: column;
@@ -2315,7 +2376,7 @@ body {
 .checkin-wrap {
   position: relative;
   z-index: 2;
-  margin-top: -48px;
+  margin-top: -28px;
   padding-top: 0;
 }
 
@@ -2423,27 +2484,13 @@ body {
   font-size: 15px;
 }
 
-/* Fases e Cards reaproveitando .phase-card e .article-card */
+/* Fases e Cards */
 .phase-card--row {
   flex-direction: row;
   padding: 22px 24px;
 }
 
-.home-guides-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.home-cards-grid {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
 .home-card {
-  min-width: 0;
   min-height: 0;
   cursor: default;
 }
@@ -2453,21 +2500,6 @@ body {
   top: 12px;
   right: 12px;
   z-index: 2;
-}
-
-.home-next-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1px solid var(--borda-sutil);
-  box-shadow: var(--sombra-card);
-  color: var(--roxo-principal);
-  font-size: 20px;
-  text-decoration: none;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
 }
 
 /* Compromisso */
@@ -2513,8 +2545,7 @@ body {
 }
 
 .closing-inner {
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2618,15 +2649,170 @@ body {
     padding: 28px 20px;
   }
   .checkin-grid,
-  .home-cards-grid,
   .commitment-grid {
     grid-template-columns: 1fr;
-  }
-  .home-next-btn {
-    display: none;
   }
   .saved-bar {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* =========================================
+   10. COMPLEMENTOS: CARROSSEL CHECK-IN, BLOQUEIO E DIRETRIZES
+   ========================================= */
+.checkin-card .carousel-wrapper.tem-mais-direita::after {
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.88));
+}
+
+.checkin-card .carousel-side-btn--prev {
+  left: -20px;
+}
+
+.checkin-card .carousel-side-btn--next {
+  right: -20px;
+}
+
+.article-card--locked {
+  position: relative;
+}
+
+.card-lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: rgba(34, 20, 46, 0.58);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: background-color 0.25s ease;
+}
+
+.article-card--locked:hover .card-lock-overlay {
+  background: rgba(34, 20, 46, 0.68);
+}
+
+.lock-icon-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6d398a 0%, #864ca6 100%);
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 26px rgba(24, 12, 34, 0.35);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.article-card--locked:hover .lock-icon-badge {
+  transform: scale(1.07);
+}
+
+.lock-pill-text {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--roxo-principal);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 100px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  letter-spacing: 0.2px;
+}
+
+/* Modal de Diretrizes (sem imagem) */
+.reading-modal-card--no-cover .modal-scroll-area {
+  padding-top: 36px;
+}
+
+.diretrizes-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.diretriz-item {
+  width: 100%;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(109, 57, 138, 0.12);
+  box-shadow: 0 4px 12px rgba(109, 57, 138, 0.04);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.diretriz-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--lilas-suave);
+  color: var(--roxo-principal);
+  font-family: "Fredoka", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.diretriz-content h4 {
+  color: var(--roxo-principal);
+  font-family: "Fredoka", sans-serif;
+  font-size: 16.5px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.diretriz-content p {
+  color: var(--texto-escuro);
+  font-size: 13.5px;
+  line-height: 20px;
+  opacity: 0.88;
+}
+
+/* Modal de Aviso de Cadastro */
+.auth-notice-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--lilas-suave);
+  color: var(--roxo-principal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.auth-notice-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.auth-notice-actions .btn-primary,
+.auth-notice-actions .btn-outline {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .checkin-card .carousel-side-btn {
+    display: none;
   }
 }

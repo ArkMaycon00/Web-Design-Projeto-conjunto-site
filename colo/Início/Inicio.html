@@ -130,7 +130,7 @@
           </div>
         </section>
 
-        <!-- 2. CHECK-IN EMOCIONAL -->
+        <!-- 2. CHECK-IN EMOCIONAL (CARROSSEL NO ESTILO DE CONTEÚDOS + TRAJETÓRIA BLOQUEADA A PARTIR DO 3º CARD) -->
         <section
           class="home-section checkin-wrap"
           aria-labelledby="checkinHeading"
@@ -162,84 +162,57 @@
               </p>
             </div>
 
-            <div class="checkin-grid">
-              <!-- Card 1 -->
-              <article class="checkin-item">
-                <img
-                  src="imagens/CheckinLeitura.jpg"
-                  alt="Mãe fazendo pausa com livro"
-                  class="checkin-item-img"
-                />
-                <div class="checkin-item-top">
-                  <span class="badge-tag" id="tTag1">LEITURA DE 3 MIN</span>
-                  <button
-                    type="button"
-                    class="bookmark-btn saved"
-                    aria-label="Salvar guia"
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24">
-                      <path
-                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
-                        stroke-width="1.8"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
-                <h3 class="card-title" id="tTitle1">
-                  Você não precisa dar conta de tudo
-                </h3>
-                <p class="card-desc" id="tDesc1">
-                  Tem dias em que até o básico parece muito. Reconhecer o
-                  cansaço também é cuidado. Você pode começar por uma pequena
-                  pausa sem culpa.
-                </p>
-                <button type="button" class="card-action-link" data-preview="0">
-                  Ler prévia &nbsp;→
-                </button>
-              </article>
+            <!-- Carrossel Horizontal de Trajetória Emocional -->
+            <div class="carousel-wrapper" id="checkinCarouselWrapper">
+              <button
+                type="button"
+                class="carousel-side-btn carousel-side-btn--prev seta-oculta"
+                id="prevCheckinCard"
+                aria-label="Anterior"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
 
-              <!-- Card 2 -->
-              <article class="checkin-item">
-                <img
-                  src="imagens/CheckinPausa.jpg"
-                  alt="Pai tomando chá enquanto bebê dorme"
-                  class="checkin-item-img"
-                />
-                <div class="checkin-item-top">
-                  <span class="badge-tag" id="tTag2">LEITURA DE 3 MIN</span>
-                  <button
-                    type="button"
-                    class="bookmark-btn saved"
-                    aria-label="Salvar guia"
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24">
-                      <path
-                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
-                        stroke-width="1.8"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
-                <h3 class="card-title" id="tTitle2">
-                  Uma pausa para quem cuida
-                </h3>
-                <p class="card-desc" id="tDesc2">
-                  Antes da próxima tarefa, volte para você. Solte os ombros e
-                  perceba sua respiração. Alguns minutos de silêncio já abrem um
-                  respiro real.
-                </p>
-                <button type="button" class="card-action-link" data-preview="1">
-                  Ler prévia &nbsp;→
-                </button>
-              </article>
+              <div class="cards-carousel" id="checkinCarousel">
+                <!-- Renderizado dinamicamente via JavaScript -->
+              </div>
+
+              <button
+                type="button"
+                class="carousel-side-btn carousel-side-btn--next"
+                id="nextCheckinCard"
+                aria-label="Próximo"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
             </div>
 
             <div class="trilha-banner">
               <p>
-                Preparamos uma trilha leve para o seu momento. Cadastre-se
-                gratuitamente para acompanhar seu ritmo sem cobranças.
+                Preparamos uma trajetória leve para o seu momento. Cadastre-se
+                gratuitamente para desbloquear todos os passos sem cobranças.
               </p>
               <button type="button" class="btn-primary open-auth-btn">
                 Criar conta gratuita
@@ -248,7 +221,7 @@
           </div>
         </section>
 
-        <!-- 3. GUIAS E CHECKLISTS POR FASE (reutilizando .phases-grid e .article-card) -->
+        <!-- 3. GUIAS E CHECKLISTS POR FASE -->
         <section class="home-section">
           <div class="header-text">
             <span class="eyebrow">NO SEU TEMPO, DO SEU JEITO</span>
@@ -261,7 +234,8 @@
           <div class="phases-grid">
             <button
               type="button"
-              class="phase-card phase-card--lilac phase-card--row phase-active"
+              class="phase-card phase-card--lilac phase-card--row"
+              data-fase-filtro="gestacao"
             >
               <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
                 <path
@@ -278,6 +252,7 @@
             <button
               type="button"
               class="phase-card phase-card--peach phase-card--row"
+              data-fase-filtro="0-3"
             >
               <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
                 <path
@@ -301,6 +276,7 @@
             <button
               type="button"
               class="phase-card phase-card--mint phase-card--row"
+              data-fase-filtro="4-12"
             >
               <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
                 <path
@@ -317,6 +293,7 @@
             <button
               type="button"
               class="phase-card phase-card--gold phase-card--row"
+              data-fase-filtro="1-3"
             >
               <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
                 <path
@@ -360,15 +337,42 @@
             </button>
           </div>
 
-          <div class="home-guides-row">
-            <div class="home-cards-grid">
-              <article class="article-card home-card">
+          <!-- Carrossel Horizontal de Guias -->
+          <div class="carousel-wrapper" id="guidesCarouselWrapper">
+            <button
+              type="button"
+              class="carousel-side-btn carousel-side-btn--prev seta-oculta"
+              id="prevGuideCard"
+              aria-label="Anterior"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div class="cards-carousel" id="guidesCarousel">
+              <!-- Card 1 -->
+              <article
+                class="article-card home-card"
+                data-fase="gestacao"
+                data-guide-id="fase-enxoval"
+              >
                 <div class="card-media">
                   <img
                     src="imagens/FaseGestacao.jpg"
                     alt="Pai organizando roupinhas do bebê"
                     class="card-img"
                   />
+                  <span class="media-corner-label">Gestação</span>
                   <button
                     type="button"
                     class="bookmark-btn card-float-save"
@@ -384,27 +388,37 @@
                   </button>
                 </div>
                 <div class="card-body">
-                  <span class="badge-tag">GESTAÇÃO · CHECKLIST · 10 ITENS</span>
                   <h3 class="card-title">Mala e enxoval sem exageros</h3>
                   <p class="card-desc">
                     Lista enxuta com o que você realmente precisa ter pronto
                     para receber o bebê com calma e segurança.
                   </p>
-                  <a
-                    href="../Conteudo/conteudo.html"
-                    class="btn-outline card-meta"
-                    >Ver checklist &nbsp;→</a
+                  <span class="meta-info card-meta"
+                    >✓ Revisado · Caderneta da Criança · 10 itens</span
                   >
+                  <button
+                    type="button"
+                    class="btn-outline"
+                    data-open-guide="fase-enxoval"
+                  >
+                    Ver checklist &nbsp;→
+                  </button>
                 </div>
               </article>
 
-              <article class="article-card home-card">
+              <!-- Card 2 -->
+              <article
+                class="article-card home-card"
+                data-fase="0-3"
+                data-guide-id="fase-choro"
+              >
                 <div class="card-media">
                   <img
                     src="imagens/FaseRecemNascido.jpg"
                     alt="Pai embalando recém-nascido no colo"
                     class="card-img"
                   />
+                  <span class="media-corner-label">0 a 3 meses</span>
                   <button
                     type="button"
                     class="bookmark-btn card-float-save"
@@ -420,29 +434,37 @@
                   </button>
                 </div>
                 <div class="card-body">
-                  <span class="badge-tag"
-                    >0 A 3 MESES · GUIA RÁPIDO · 3 MIN</span
-                  >
                   <h3 class="card-title">Choro no fim da tarde: como agir</h3>
                   <p class="card-desc">
                     Entenda os picos de choro das primeiras semanas e veja
                     passos simples para acalmar o bebê sem culpa.
                   </p>
-                  <a
-                    href="../Conteudo/conteudo.html"
-                    class="btn-outline card-meta"
-                    >Ler prévia &nbsp;→</a
+                  <span class="meta-info card-meta"
+                    >✓ Revisado · SBP · 3 min</span
                   >
+                  <button
+                    type="button"
+                    class="btn-outline"
+                    data-open-guide="fase-choro"
+                  >
+                    Ler prévia &nbsp;→
+                  </button>
                 </div>
               </article>
 
-              <article class="article-card home-card">
+              <!-- Card 3 -->
+              <article
+                class="article-card home-card"
+                data-fase="4-12"
+                data-guide-id="fase-rotina"
+              >
                 <div class="card-media">
                   <img
                     src="imagens/FaseRotina.jpg"
                     alt="Mãe sentada no tapete com bebê"
                     class="card-img"
                   />
+                  <span class="media-corner-label">4 a 12 meses</span>
                   <button
                     type="button"
                     class="bookmark-btn card-float-save"
@@ -458,29 +480,231 @@
                   </button>
                 </div>
                 <div class="card-body">
-                  <span class="badge-tag"
-                    >4 A 12 MESES · GUIA PRÁTICO · 3 MIN</span
-                  >
                   <h3 class="card-title">Rotina leve cuidando sozinho</h3>
                   <p class="card-desc">
                     Estratégias reais para organizar sono, refeições e pequenas
                     pausas para você respirar no dia a dia.
                   </p>
-                  <a
-                    href="../Conteudo/conteudo.html"
-                    class="btn-outline card-meta"
-                    >Ler prévia &nbsp;→</a
+                  <span class="meta-info card-meta"
+                    >✓ Revisado · OMS · 3 min</span
                   >
+                  <button
+                    type="button"
+                    class="btn-outline"
+                    data-open-guide="fase-rotina"
+                  >
+                    Ler prévia &nbsp;→
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article
+                class="article-card home-card"
+                data-fase="1-3"
+                data-guide-id="fase-autonomia"
+              >
+                <div class="card-media">
+                  <img
+                    src="../Conteudo/imagens/Engatinhando.png"
+                    alt="Mãe acompanhando bebê explorando o ambiente"
+                    class="card-img"
+                  />
+                  <span class="media-corner-label">1 a 3 anos</span>
+                  <button
+                    type="button"
+                    class="bookmark-btn card-float-save"
+                    aria-label="Salvar guia"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">Primeiros passos e autonomia</h3>
+                  <p class="card-desc">
+                    Como preparar o ambiente e incentivar a curiosidade da
+                    criança com segurança e sem excesso de cobranças.
+                  </p>
+                  <span class="meta-info card-meta"
+                    >✓ Revisado · Ministério da Saúde · 4 min</span
+                  >
+                  <button
+                    type="button"
+                    class="btn-outline"
+                    data-open-guide="fase-autonomia"
+                  >
+                    Ler prévia &nbsp;→
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 5 -->
+              <article
+                class="article-card home-card"
+                data-fase="gestacao"
+                data-guide-id="fase-rede-apoio"
+              >
+                <div class="card-media">
+                  <img
+                    src="../Conteudo/imagens/FamíliaColo.png"
+                    alt="Família reunida no sofá"
+                    class="card-img"
+                  />
+                  <span class="media-corner-label">Gestação</span>
+                  <button
+                    type="button"
+                    class="bookmark-btn card-float-save"
+                    aria-label="Salvar guia"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">
+                    Rede de apoio para os primeiros dias
+                  </h3>
+                  <p class="card-desc">
+                    Combine tarefas práticas com familiares e amigos antes do
+                    nascimento para garantir descanso no puerpério.
+                  </p>
+                  <span class="meta-info card-meta"
+                    >✓ Revisado · OMS · 5 min</span
+                  >
+                  <button
+                    type="button"
+                    class="btn-outline"
+                    data-open-guide="fase-rede-apoio"
+                  >
+                    Ler prévia &nbsp;→
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 6 -->
+              <article
+                class="article-card home-card"
+                data-fase="0-3"
+                data-guide-id="fase-sono-seguro"
+              >
+                <div class="card-media">
+                  <img
+                    src="../Conteudo/imagens/BebêDormindo.png"
+                    alt="Bebê dormindo no berço seguro"
+                    class="card-img"
+                  />
+                  <span class="media-corner-label">0 a 3 meses</span>
+                  <button
+                    type="button"
+                    class="bookmark-btn card-float-save"
+                    aria-label="Salvar checklist"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">Sinais de sono e berço seguro</h3>
+                  <p class="card-desc">
+                    Checklist rápido de ambiente, temperatura e posição para
+                    acolher as sonecas com tranquilidade.
+                  </p>
+                  <span class="meta-info card-meta"
+                    >✓ Revisado · SBP · 8 itens</span
+                  >
+                  <button
+                    type="button"
+                    class="btn-outline"
+                    data-open-guide="fase-sono-seguro"
+                  >
+                    Ver checklist &nbsp;→
+                  </button>
+                </div>
+              </article>
+
+              <!-- Card 7 -->
+              <article
+                class="article-card home-card"
+                data-fase="1-3"
+                data-guide-id="fase-emocoes"
+              >
+                <div class="card-media">
+                  <img
+                    src="../Conteudo/imagens/MãeColo.png"
+                    alt="Mãe acolhendo criança no colo"
+                    class="card-img"
+                  />
+                  <span class="media-corner-label">1 a 3 anos</span>
+                  <button
+                    type="button"
+                    class="bookmark-btn card-float-save"
+                    aria-label="Salvar guia"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">Emoções intensas: como acolher</h3>
+                  <p class="card-desc">
+                    Passos simples para manter a calma, validar o que a criança
+                    sente e colocar limites com afeto.
+                  </p>
+                  <span class="meta-info card-meta"
+                    >✓ Revisado · Sociedade Brasileira de Psicologia · 4
+                    min</span
+                  >
+                  <button
+                    type="button"
+                    class="btn-outline"
+                    data-open-guide="fase-emocoes"
+                  >
+                    Ler prévia &nbsp;→
+                  </button>
                 </div>
               </article>
             </div>
 
-            <a
-              href="../Conteudo/conteudo.html"
-              class="home-next-btn"
-              aria-label="Ver mais guias"
-              >→</a
+            <button
+              type="button"
+              class="carousel-side-btn carousel-side-btn--next"
+              id="nextGuideCard"
+              aria-label="Próximo"
             >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
           </div>
         </section>
 
@@ -494,12 +718,9 @@
               julgamentos, discriminação ou desinformação.
             </p>
             <div style="margin-top: 8px">
-              <a
-                href="../Conteudo/conteudo.html"
-                class="btn-primary"
-                style="display: inline-block; text-decoration: none"
-                >Conhecer nossas diretrizes &nbsp;→</a
-              >
+              <button type="button" class="btn-primary" id="btnDiretrizes">
+                Conhecer nossas diretrizes &nbsp;→
+              </button>
             </div>
           </div>
 
@@ -563,50 +784,348 @@
       </footer>
     </div>
 
-    <!-- MODAL REUTILIZANDO .reading-modal-backdrop / .reading-modal-card DO style.css -->
-    <div class="reading-modal-backdrop" id="coloModal" aria-hidden="true">
-      <div class="reading-modal-card" style="max-width: 480px">
-        <button type="button" class="modal-close-btn" id="closeColoModal">
+    <!-- MODAL 1: LEITURA EDITORIAL COMPLETA (MESMO ESTILO DE CONTEÚDOS, COM E SEM CHECKLIST) -->
+    <div class="reading-modal-backdrop" id="readingModal" aria-hidden="true">
+      <div class="reading-modal-card" role="dialog" aria-modal="true">
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="closeReadingModal"
+          aria-label="Fechar leitura"
+        >
           ×
         </button>
-        <div class="modal-scroll-area" style="padding-top: 32px">
-          <span class="badge-tag" id="modalTag">ACESSO GRATUITO</span>
-          <h3 class="modal-title" id="modalTitle">
-            Entre para guardar sua trilha
-          </h3>
-          <p class="modal-intro" id="modalBody">
-            Salve seus checklists por fase e guarde leituras favoritas em
-            qualquer dispositivo.
-          </p>
-          <form class="auth-form" id="authForm">
-            <input type="text" placeholder="Seu nome ou apelido" required />
-            <input type="email" placeholder="Seu melhor e-mail" required />
-            <button type="submit" class="btn-primary" style="width: 100%">
-              Entrar &nbsp;→
+
+        <div class="modal-cover-wrapper" id="readingCoverWrapper">
+          <img src="" alt="" id="readingCoverImg" class="modal-cover-img" />
+        </div>
+
+        <div class="modal-scroll-area">
+          <span class="badge-tag" id="readingSource">✓ CONTEÚDO REVISADO</span>
+          <h2 class="modal-title" id="readingTitle">Título do Conteúdo</h2>
+          <p class="modal-intro" id="readingIntro"></p>
+
+          <h4 class="modal-subhead" id="readingPointsHeading">
+            O que realmente importa saber
+          </h4>
+          <ul class="modal-points-list" id="readingPointsList"></ul>
+
+          <div class="modal-checklist-box" id="readingChecklistBox">
+            <h4 class="modal-checklist-title" id="readingChecklistTitle">
+              Checklist prático
+            </h4>
+            <div class="modal-checklist-items" id="readingChecklistItems"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-primary" id="readingDoneBtn">
+              Concluir leitura
             </button>
-          </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: DIRETRIZES DA COLO (SEM IMAGEM, APENAS DIRETRIZES) -->
+    <div class="reading-modal-backdrop" id="diretrizesModal" aria-hidden="true">
+      <div
+        class="reading-modal-card reading-modal-card--no-cover"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="diretrizesModalTitle"
+      >
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="closeDiretrizesModal"
+          aria-label="Fechar diretrizes"
+        >
+          ×
+        </button>
+
+        <div class="modal-scroll-area">
+          <span class="badge-tag">NOSSO COMPROMISSO · DIRETRIZES COLO</span>
+          <h2 class="modal-title" id="diretrizesModalTitle">
+            Diretrizes de acolhimento, segurança e informação
+          </h2>
+          <p class="modal-intro">
+            A Colo foi construída para ser um espaço seguro, respeitoso e livre
+            de julgamentos. Estas diretrizes orientam todas as interações e
+            conteúdos da plataforma:
+          </p>
+
+          <div class="diretrizes-list">
+            <div class="diretriz-item">
+              <span class="diretriz-num">1</span>
+              <div class="diretriz-content">
+                <h4>Acolhimento sem julgamentos</h4>
+                <p>
+                  Cada família vive uma realidade única. Críticas hostis, culpa
+                  induzida ou comparações ofensivas sobre parto, amamentação,
+                  sono ou rotina não são permitidas.
+                </p>
+              </div>
+            </div>
+
+            <div class="diretriz-item">
+              <span class="diretriz-num">2</span>
+              <div class="diretriz-content">
+                <h4>Zero tolerância à discriminação e ao assédio</h4>
+                <p>
+                  Discursos de ódio, preconceito, racismo, capacitismo,
+                  LGBTfobia ou qualquer forma de ataque pessoal resultam na
+                  remoção imediata do conteúdo e suspensão da conta.
+                </p>
+              </div>
+            </div>
+
+            <div class="diretriz-item">
+              <span class="diretriz-num">3</span>
+              <div class="diretriz-content">
+                <h4>Compromisso contra a desinformação</h4>
+                <p>
+                  Os guias da biblioteca são revisados com base em órgãos
+                  reconhecidos (OMS, SBP e Ministério da Saúde). Na comunidade,
+                  relatos pessoais são bem-vindos, mas prescrições médicas sem
+                  respaldo ou práticas de risco são removidas.
+                </p>
+              </div>
+            </div>
+
+            <div class="diretriz-item">
+              <span class="diretriz-num">4</span>
+              <div class="diretriz-content">
+                <h4>Privacidade e proteção das crianças</h4>
+                <p>
+                  Dados sensíveis, localização exata e informações que exponham
+                  crianças sem segurança são protegidos e não devem ser
+                  publicados em espaços abertos.
+                </p>
+              </div>
+            </div>
+
+            <div class="diretriz-item">
+              <span class="diretriz-num">5</span>
+              <div class="diretriz-content">
+                <h4>Moderação ativa e controle na sua mão</h4>
+                <p>
+                  Você pode denunciar publicações ou bloquear perfis a qualquer
+                  momento. Nossa equipe analisa cada sinalização com agilidade e
+                  cuidado.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-primary" id="diretrizesDoneBtn">
+              Entendi e concordo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 3: AVISO DE CADASTRO PARA DESBLOQUEAR TRAJETÓRIA (SUBSTITUI MINI-LOGIN) -->
+    <div class="reading-modal-backdrop" id="coloModal" aria-hidden="true">
+      <div
+        class="reading-modal-card reading-modal-card--no-cover"
+        style="max-width: 480px"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="authNoticeTitle"
+      >
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="closeColoModal"
+          aria-label="Fechar aviso"
+        >
+          ×
+        </button>
+
+        <div class="modal-scroll-area">
+          <div class="auth-notice-icon" aria-hidden="true">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+
+          <span class="badge-tag" id="authNoticeTag"
+            >TRAJETÓRIA COLO · ACESSO GRATUITO</span
+          >
+          <h3 class="modal-title" id="authNoticeTitle">
+            Para salvar sua trajetória e acessar nosso conteúdo completo,
+            cadastre-se.
+          </h3>
+          <p class="modal-intro" id="authNoticeBody">
+            Com sua conta gratuita, você desbloqueia todas as leituras da sua
+            trilha emocional, acompanha checklists por fase e mantém seus guias
+            favoritos salvos em qualquer dispositivo.
+          </p>
+
+          <div class="auth-notice-actions">
+            <a href="cadastro.html" class="btn-primary">
+              Criar conta gratuita &nbsp;→
+            </a>
+            <button type="button" class="btn-outline" id="dismissAuthModalBtn">
+              Continuar explorando
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
     <script>
       (function () {
+        // SVG do cadeado branco para os cards bloqueados (3º card em diante)
+        const LOCK_SVG = `
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2.5" ry="2.5"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        `;
+
+        // Banco de conteúdos do Check-in Emocional (2 primeiros desbloqueados; 3º em diante bloqueados na trajetória)
         const moods = {
           exausto: {
             empathy:
               "Respire fundo. Separamos leituras leves de 3 minutos para acolher seu momento.",
             cards: [
               {
-                tag: "LEITURA DE 3 MIN",
+                id: "exausto-1",
+                categoria: "Acolhimento",
+                imagem: "imagens/CheckinLeitura.jpg",
+                alt: "Mãe fazendo pausa com livro",
+                validacao: "✓ Revisado · OMS · 3 min",
+                fonteModal: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 3 MIN",
                 title: "Você não precisa dar conta de tudo",
                 desc: "Tem dias em que até o básico parece muito. Reconhecer o cansaço também é cuidado. Você pode começar por uma pequena pausa sem culpa.",
-                full: "Quando o cansaço acumula, o cérebro entra em modo de alerta. Validar a própria exaustão e reduzir exigências não essenciais protege a saúde emocional de quem cuida.",
+                intro:
+                  "Quando o sono é interrompido por semanas seguidas e as demandas não param, o cérebro entra em modo de sobrevivência. Sentir que você não consegue abraçar todas as tarefas da casa e do cuidado não é falha pessoal — é um sinal fisiológico de sobrecarga.",
+                pontosTitulo: "Como aliviar o peso ainda hoje",
+                pontos: [
+                  "Diferencie o essencial do adiável: alimentar, higienizar e acolher o bebê são prioridades; a casa impecável pode esperar.",
+                  "Abandone a comparação silenciosa: redes sociais mostram recortes editados e não a madrugada real de outras famílias.",
+                  "Valide o próprio limite: dizer 'hoje estou no meu limite' é o primeiro passo para reorganizar a rotina com compaixão.",
+                  "Observe sinais persistentes: exaustão acompanhada de tristeza profunda por mais de duas semanas merece apoio profissional.",
+                ],
+                checklist: null, // Sem checklist
               },
               {
-                tag: "LEITURA DE 3 MIN",
+                id: "exausto-2",
+                categoria: "Autocuidado",
+                imagem: "imagens/CheckinPausa.jpg",
+                alt: "Pai tomando chá enquanto bebê dorme",
+                validacao: "✓ Revisado · SBP · 3 min",
+                fonteModal:
+                  "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 3 MIN",
                 title: "Uma pausa para quem cuida",
                 desc: "Antes da próxima tarefa, volte para você. Solte os ombros e perceba sua respiração. Alguns minutos de silêncio já abrem um respiro real.",
-                full: "Micropausas intencionais ao longo do dia — beber um copo de água devagar, apoiar os pés no chão e fazer 4 respirações profundas — ajudam a baixar a tensão mesmo em rotinas intensas.",
+                intro:
+                  "Quem cuida costuma deixar as próprias necessidades básicas — beber água, comer sentado, respirar fundo — para o fim da fila. Pequenas pausas conscientes de 3 minutos ajudam a reduzir a tensão muscular e acalmar o sistema nervoso.",
+                pontosTitulo: "Micropausas que cabem na rotina real",
+                pontos: [
+                  "Ancore a pausa em algo que já acontece: enquanto o bebê dorme ou mama, apoie bem as costas e solte os ombros.",
+                  "Respire em ritmo lento: inspire pelo nariz contando até 4 e solte o ar pela boca contando até 6.",
+                  "Hidrate-se antes de começar outra tarefa: deixe uma garrafa de água sempre nos pontos onde você mais fica com o bebê.",
+                ],
+                checklistTitulo: "Seu respiro de 3 minutos agora",
+                checklist: [
+                  "Beber um copo de água devagar",
+                  "Soltar a tensão dos ombros e destravar o maxilar",
+                  "Fazer 4 respirações profundas e lentas",
+                  "Deixar o celular de lado durante os próximos 5 minutos",
+                ],
+              },
+              {
+                id: "exausto-3",
+                categoria: "Saúde Emocional",
+                imagem: "../Conteudo/imagens/MãeCafé.png",
+                alt: "Mãe olhando pela janela com xícara na mão",
+                validacao: "✓ Revisado · Ministério da Saúde · 4 min",
+                fonteModal: "REVISADO · MINISTÉRIO DA SAÚDE · 4 MIN",
+                title: "Culpa materna e paterna: como acolher sem se punir",
+                desc: "Sentir vontade de descansar ou ter um tempo só seu não diminui o seu amor. Entenda como lidar com a autocobrança.",
+                intro:
+                  "A culpa costuma aparecer sempre que existe distância entre a expectativa idealizada de cuidado e o que é humanamente possível fazer no dia.",
+                pontosTitulo: "Caminhos para reduzir a autocobrança",
+                pontos: [
+                  "Troque o 'eu deveria' pelo 'hoje eu consigo'.",
+                  "Lembre-se de que um cuidador descansado oferece presença mais calma.",
+                ],
+                checklist: null,
+              },
+              {
+                id: "exausto-4",
+                categoria: "Descanso",
+                imagem: "../Conteudo/imagens/BebêDormindo.png",
+                alt: "Bebê dormindo tranquilamente no berço",
+                validacao:
+                  "✓ Revisado · Sociedade Brasileira de Psicologia · 3 min",
+                fonteModal:
+                  "REVISADO · SOCIEDADE BRASILEIRA DE PSICOLOGIA · 3 MIN",
+                title: "Microdescansos possíveis em dias de sono picado",
+                desc: "Quando dormir horas seguidas não é realidade, pequenas janelas de recuperação ajudam o corpo a atravessar o dia.",
+                intro:
+                  "Mesmo quando não é possível pegar no sono profundo, fechar os olhos em ambiente silencioso por 15 minutos reduz a fadiga mental.",
+                pontosTitulo: "Estratégias de recuperação rápida",
+                pontos: [
+                  "Priorize deitar na primeira soneca do dia em vez de arrumar a casa.",
+                  "Reduza luzes fortes à noite para facilitar o retorno ao sono após despertares.",
+                ],
+                checklistTitulo: "Ajustes para descansar melhor hoje",
+                checklist: [
+                  "Deitar por 15 minutos durante uma soneca do bebê",
+                  "Reduzir telas 30 minutos antes de dormir",
+                ],
+              },
+              {
+                id: "exausto-5",
+                categoria: "Rede de Apoio",
+                imagem: "../Conteudo/imagens/FamíliaColo.png",
+                alt: "Família acolhendo o bebê junta no sofá",
+                validacao: "✓ Revisado · Caderneta da Criança · 4 min",
+                fonteModal: "REVISADO · CADERNETA DA CRIANÇA · 4 MIN",
+                title: "Como pedir ajuda prática sem sentir que incomoda",
+                desc: "Pedidos claros e objetivos facilitam que familiares e amigos realmente aliviem a sua carga mental.",
+                intro:
+                  "Muitas pessoas ao redor querem ajudar, mas não sabem exatamente o que fazer. Pedidos específicos transformam boas intenções em alívio real.",
+                pontosTitulo: "Exemplos de pedidos objetivos",
+                pontos: [
+                  "Peça uma refeição pronta ou ajuda para lavar a louça do almoço.",
+                  "Combine um turno de 30 minutos para você tomar banho e descansar sem interrupções.",
+                ],
+                checklist: null,
+              },
+              {
+                id: "exausto-6",
+                categoria: "Bem-estar",
+                imagem: "../Conteudo/imagens/MãeColo.png",
+                alt: "Mãe abraçando o bebê perto da janela",
+                validacao: "✓ Revisado · Fiocruz · 4 min",
+                fonteModal: "REVISADO · FIOCRUZ · 4 MIN",
+                title:
+                  "Sobrecarga sensorial: quando o barulho e o toque cansam",
+                desc: "O excesso de estímulos ao longo do dia esgota o sistema nervoso. Veja sinais de alerta e formas suaves de descomprimir.",
+                intro:
+                  "Choro, contato físico contínuo, televisão ligada e notificações somam estímulos constantes que deixam o corpo em alerta.",
+                pontosTitulo: "Como baixar o volume do ambiente",
+                pontos: [
+                  "Desligue ruídos de fundo desnecessários por alguns períodos do dia.",
+                  "Peça revezamento quando sentir irritabilidade física pelo excesso de estímulos.",
+                ],
+                checklist: null,
               },
             ],
           },
@@ -615,16 +1134,104 @@
               "Dúvidas fazem parte de cuidar. Reunimos orientações claras e revisadas para trazer segurança.",
             cards: [
               {
-                tag: "LEITURA DE 3 MIN",
+                id: "duvidas-1",
+                categoria: "Segurança",
+                imagem: "../Conteudo/imagens/MãeColo.png",
+                alt: "Mãe acolhendo o bebê no colo",
+                validacao: "✓ Revisado · SBP · 3 min",
+                fonteModal:
+                  "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 3 MIN",
                 title: "Como filtrar palpites e confiar no seu olhar",
                 desc: "Cada bebê tem um ritmo próprio. Saber distinguir sinais reais de alerta de opiniões externas reduz a ansiedade no dia a dia.",
-                full: "Acompanhar fontes revisadas e anotar suas dúvidas para a consulta traz clareza e autonomia para decidir no seu tempo.",
+                intro:
+                  "Quando um bebê nasce, surgem opiniões de todos os lados. Ter critérios claros ajuda você a acolher conselhos úteis e descartar o que só gera insegurança.",
+                pontosTitulo: "Critérios para ganhar segurança nas decisões",
+                pontos: [
+                  "Anote dúvidas ao longo da semana para levá-las organizadas à consulta de puericultura.",
+                  "Confie na sua observação diária: você é quem melhor conhece o comportamento habitual do seu bebê.",
+                  "Busque materiais baseados em consensos médicos e evite diagnósticos baseados em comentários isolados.",
+                ],
+                checklist: null, // Sem checklist
               },
               {
-                tag: "LEITURA DE 4 MIN",
+                id: "duvidas-2",
+                categoria: "Cuidados Diários",
+                imagem: "../Conteudo/imagens/BebêDormindo.png",
+                alt: "Bebê descansando tranquilamente",
+                validacao: "✓ Revisado · Caderneta da Criança · 4 min",
+                fonteModal: "REVISADO · CADERNETA DA CRIANÇA · 4 MIN",
                 title: "Sinais do bebê: fome, sono ou desconforto?",
                 desc: "Aprenda a observar os pequenos gestos antes do choro intenso e responda com mais tranquilidade às necessidades do bebê.",
-                full: "Bocejos, levar as mãos à boca e virar o rosto são sinais precoces. Identificá-los cedo torna o acolhimento mais rápido e calmo.",
+                intro:
+                  "O choro costuma ser o último sinal de comunicação do bebê. Antes dele, o corpo dá pistas sutis de fome, cansaço ou necessidade de aconchego.",
+                pontosTitulo: "O que observar antes do choro intenso",
+                pontos: [
+                  "Sinais precoces de fome: procurar o peito com a cabeça, abrir a boca e levar as mãos ao rosto.",
+                  "Sinais precoces de sono: olhar parado, esfregar os olhos ou orelhas, bocejos e perda de interesse por brinquedos.",
+                  "Sinais de desconforto: arquear as costas, encolher as pernas ou ficar agitado logo após mamar.",
+                ],
+                checklistTitulo: "Conferência rápida quando o bebê chorar",
+                checklist: [
+                  "Verificar se está na janela habitual de fome",
+                  "Conferir fralda e temperatura da roupinha",
+                  "Observar sinais de sono e reduzir estímulos do quarto",
+                  "Oferecer colo vertical para ajudar a arrotar ou acolher",
+                ],
+              },
+              {
+                id: "duvidas-3",
+                categoria: "Saúde",
+                imagem: "../Conteudo/imagens/PaiComendo.png",
+                alt: "Pai acompanhando refeição do bebê",
+                validacao: "✓ Revisado · Ministério da Saúde · 4 min",
+                fonteModal: "REVISADO · MINISTÉRIO DA SAÚDE · 4 MIN",
+                title: "Quando observar em casa e quando falar com o pediatra",
+                desc: "Um guia sereno para diferenciar situações esperadas do desenvolvimento daquelas que pedem avaliação médica.",
+                intro:
+                  "Ter clareza sobre sinais de alerta evita tanto idas desnecessárias ao pronto-socorro quanto atrasos quando uma avaliação é importante.",
+                pontosTitulo: "Pontos de atenção",
+                pontos: [
+                  "Observe o estado geral do bebê nos intervalos entre febres ou desconfortos.",
+                  "Mantenha o contato do pediatra ou da unidade de saúde sempre salvo em acesso rápido.",
+                ],
+                checklist: null,
+              },
+              {
+                id: "duvidas-4",
+                categoria: "Desenvolvimento",
+                imagem: "../Conteudo/imagens/Engatinhando.png",
+                alt: "Bebê explorando o tapete",
+                validacao: "✓ Revisado · OMS · 4 min",
+                fonteModal: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 4 MIN",
+                title: "Marcos de desenvolvimento sem comparações",
+                desc: "Entenda por que cada criança conquista habilidades em janelas amplas e como acompanhar com tranquilidade.",
+                intro:
+                  "Comparar bebês da mesma idade gera ansiedade desnecessária. Cada criança tem um ritmo único de maturação motora e social.",
+                pontosTitulo: "Como acompanhar com leveza",
+                pontos: [
+                  "Use a Caderneta da Criança como referência oficial de acompanhamento.",
+                  "Valorize pequenas conquistas diárias de interação e movimento.",
+                ],
+                checklist: null,
+              },
+              {
+                id: "duvidas-5",
+                categoria: "Alimentação",
+                imagem: "../Conteudo/imagens/DenteDeLeite.png",
+                alt: "Bebê sorrindo com mordedor",
+                validacao: "✓ Revisado · SBP · 3 min",
+                fonteModal:
+                  "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 3 MIN",
+                title: "Mitos comuns nos primeiros meses do bebê",
+                desc: "Esclarecemos dúvidas frequentes sobre soluço, frio nas mãozinhas, choro e rotina de sono.",
+                intro:
+                  "Mãos e pés frios ou soluços após mamar são comuns em recém-nascidos e geralmente não indicam frio ou dor.",
+                pontosTitulo: "Fatos comprovados",
+                pontos: [
+                  "Verifique a temperatura do bebê tocando o tronco ou a nuca, nunca apenas as mãos.",
+                  "Soluços fazem parte da maturação do diafragma e passam espontaneamente.",
+                ],
+                checklist: null,
               },
             ],
           },
@@ -633,23 +1240,430 @@
               "Um passo de cada vez. Veja como organizar o essencial sem cobrar perfeição.",
             cards: [
               {
-                tag: "LEITURA DE 3 MIN",
+                id: "org-1",
+                categoria: "Rotina",
+                imagem: "imagens/FaseRotina.jpg",
+                alt: "Mãe e bebê em ambiente organizado",
+                validacao: "✓ Revisado · OMS · 3 min",
+                fonteModal: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 3 MIN",
                 title: "O mínimo viável para um dia tranquilo",
                 desc: "Escolha apenas 3 prioridades reais para hoje. Deixar o restante para depois não é falha — é gestão de energia.",
-                full: "Listas intermináveis geram frustração. Focar no essencial — alimentação, descanso possível e segurança — devolve a sensação de controle.",
+                intro:
+                  "Listas gigantescas aumentam a sensação de atraso. Trabalhar com o conceito de mínimo viável protege sua energia nos dias mais intensos.",
+                pontosTitulo: "Como montar seu dia sem sobrecarga",
+                pontos: [
+                  "Defina no máximo 3 tarefas indispensáveis para o dia.",
+                  "Agrupe pequenas tarefas domésticas em blocos curtos de 10 minutos.",
+                  "Considere como conquista tudo o que você conseguiu fazer além do cuidado básico com o bebê.",
+                ],
+                checklist: null, // Sem checklist
               },
               {
-                tag: "LEITURA DE 4 MIN",
+                id: "org-2",
+                categoria: "Preparação",
+                imagem: "imagens/FaseGestacao.jpg",
+                alt: "Pai organizando roupinhas e itens do bebê",
+                validacao: "✓ Revisado · SBP · 4 min",
+                fonteModal:
+                  "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 4 MIN",
                 title: "Preparando a noite antes de escurecer",
                 desc: "Deixar fraldas, troca de roupa e água separados antes do anoitecer evita decisões cansativas de madrugada.",
-                full: "Pequenos rituais de preparação no fim da tarde reduzem o desgaste mental das madrugadas, especialmente para quem cuida sozinho.",
+                intro:
+                  "De madrugada, com sono, até procurar uma fralda limpa exige esforço. Cinco minutos de preparação no fim da tarde poupam desgaste.",
+                pontosTitulo: "O que facilita os despertares noturnos",
+                pontos: [
+                  "Monte uma pequena estação de troca próxima à cama com fraldas, algodão e troca extra.",
+                  "Use apenas uma luz indireta e baixa durante a madrugada para não despertar totalmente o bebê nem você.",
+                ],
+                checklistTitulo: "Checklist rápido antes de dormir",
+                checklist: [
+                  "Separar 3 fraldas, lenços/algodão e pomada ao alcance da mão",
+                  "Deixar uma troca de roupa extra do bebê já aberta",
+                  "Encher sua garrafa de água e deixar ao lado da cama",
+                  "Preparar luz baixa para os atendimentos da madrugada",
+                ],
+              },
+              {
+                id: "org-3",
+                categoria: "Casa & Rotina",
+                imagem: "../Conteudo/imagens/TomadaProteção.png",
+                alt: "Ambiente doméstico preparado com segurança",
+                validacao: "✓ Revisado · Ministério da Saúde · 4 min",
+                fonteModal: "REVISADO · MINISTÉRIO DA SAÚDE · 4 MIN",
+                title: "Pontos de apoio pela casa: menos idas e vindas",
+                desc: "Organize pequenos cestos nos cômodos mais usados para ter tudo à mão sem precisar cruzar a casa toda hora.",
+                intro:
+                  "Centralizar itens básicos em dois pontos estratégicos da casa economiza passos e tempo ao longo do dia.",
+                pontosTitulo: "Como organizar",
+                pontos: [
+                  "Tenha um cesto leve na sala e outro no quarto com fraldas, pano de boca e álcool em gel.",
+                ],
+                checklist: null,
+              },
+              {
+                id: "org-4",
+                categoria: "Alimentação",
+                imagem: "../Conteudo/imagens/PaiComendo.png",
+                alt: "Refeição prática em família",
+                validacao: "✓ Revisado · Ministério da Saúde · 4 min",
+                fonteModal: "REVISADO · MINISTÉRIO DA SAÚDE · 4 MIN",
+                title: "Cardápio simples da semana para quem cuida",
+                desc: "Ideias práticas de preparo em lote para garantir comida nutritiva sem passar horas na cozinha.",
+                intro:
+                  "Cozinhar porções maiores de base (arroz, feijão, legumes assados e proteínas) garante refeições rápidas em dias corridos.",
+                pontosTitulo: "Praticidade sem abrir mão da nutrição",
+                pontos: [
+                  "Congele porções individuais para descongelar apenas o necessário no almoço.",
+                ],
+                checklist: null,
+              },
+              {
+                id: "org-5",
+                categoria: "Parceria",
+                imagem: "../Conteudo/imagens/FamíliaColo.png",
+                alt: "Casal organizando a rotina do bebê",
+                validacao: "✓ Revisado · Caderneta da Criança · 3 min",
+                fonteModal: "REVISADO · CADERNETA DA CRIANÇA · 3 MIN",
+                title: "Divisão visível de tarefas na rotina da casa",
+                desc: "Combinar responsabilidades fixas evita que uma única pessoa precise lembrar e gerenciar tudo.",
+                intro:
+                  "Quando cada pessoa assume uma frente clara (banho, esterilização, compras ou turnos noturnos), a carga mental diminui.",
+                pontosTitulo: "Passos para combinar",
+                pontos: ["Revisem juntos a divisão a cada nova fase do bebê."],
+                checklist: null,
               },
             ],
           },
         };
 
-        let currentMood = "exausto";
+        // Conteúdo editorial exclusivo para os 7 cards de "Guias e checklists por fase"
+        const guiasPorFaseConteudos = {
+          "fase-enxoval": {
+            imagem: "imagens/FaseGestacao.jpg",
+            fonte: "REVISADO · CADERNETA DA CRIANÇA · CHECKLIST",
+            titulo: "Mala e enxoval sem exageros",
+            intro:
+              "Nos primeiros meses, o bebê cresce rápido e precisa principalmente de conforto térmico, praticidade nas trocas e segurança. Uma lista enxuta evita gastos desnecessários e facilita a organização da casa.",
+            pontosTitulo: "O que realmente faz diferença nas primeiras semanas",
+            pontos: [
+              "Prefira tecidos naturais como algodão e suedine, que deixam a pele respirar e não irritam.",
+              "Bodies com abertura envelope ou botões frontais facilitam vestir o recém-nascido sem desconforto.",
+              "Evite comprar grandes estoques de fraldas RN, pois muitos bebês passam rapidamente para o tamanho P.",
+            ],
+            checklistTitulo: "Checklist enxuto para deixar pronto",
+            checklist: [
+              "6 bodies e 6 mijões (culotes) em algodão macio",
+              "4 macacões confortáveis com zíper ou botões frontais",
+              "6 fraldas de boca e 3 cueiros ou mantas leves",
+              "1 pacote de fraldas RN e 2 pacotes tamanho P",
+              "Itens básicos de higiene: algodão, sabonete neutro e álcool 70%",
+            ],
+          },
+          "fase-choro": {
+            imagem: "imagens/FaseRecemNascido.jpg",
+            fonte: "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 3 MIN",
+            titulo: "Choro no fim da tarde: como agir",
+            intro:
+              "Entre 2 semanas e 3 meses de vida, muitos bebês apresentam períodos de choro mais intenso no fim da tarde ou início da noite. Isso está ligado à imaturidade do sistema nervoso após um dia cheio de estímulos.",
+            pontosTitulo: "Como acolher o bebê nesses momentos",
+            pontos: [
+              "Diminua luzes e barulhos da casa antes mesmo de o choro começar.",
+              "Ofereça contato próximo: colo vertical, movimento suave ou ruído branco constante.",
+              "Revezem o acolhimento entre os cuidadores se o choro prolongado gerar tensão.",
+            ],
+            checklist: null, // Sem checklist
+          },
+          "fase-rotina": {
+            imagem: "imagens/FaseRotina.jpg",
+            fonte: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 3 MIN",
+            titulo: "Rotina leve cuidando sozinho",
+            intro:
+              "Cuidar de um bebê sozinho durante boa parte do dia exige previsibilidade flexível — uma sequência tranquila de eventos em vez de horários rígidos no relógio.",
+            pontosTitulo: "Pilares para atravessar o dia com mais leveza",
+            pontos: [
+              "Crie um espaço seguro no chão onde o bebê possa brincar enquanto você toma café ou prepara algo rápido.",
+              "Mantenha itens de higiene e água ao alcance nos cômodos principais.",
+              "Permita-se simplificar refeições e tarefas domésticas nos dias em que o bebê estiver mais demandante.",
+            ],
+            checklist: null, // Sem checklist
+          },
+          "fase-autonomia": {
+            imagem: "../Conteudo/imagens/Engatinhando.png",
+            fonte: "REVISADO · MINISTÉRIO DA SAÚDE · 4 MIN",
+            titulo: "Primeiros passos e autonomia",
+            intro:
+              "Entre 1 e 3 anos, a criança descobre que pode explorar o mundo com as próprias pernas e escolhas. Preparar o ambiente reduz a necessidade de dizer 'não' o tempo inteiro.",
+            pontosTitulo: "Como incentivar com segurança",
+            pontos: [
+              "Deixe alguns brinquedos e livros em prateleiras baixas ao alcance da criança.",
+              "Ofereça escolhas simples do dia a dia, como escolher entre duas opções de roupa ou fruta.",
+              "Mantenha tomadas protegidas, quinas amortecidas e objetos perigosos fora de alcance.",
+            ],
+            checklist: null, // Sem checklist
+          },
+          "fase-rede-apoio": {
+            imagem: "../Conteudo/imagens/FamíliaColo.png",
+            fonte: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 5 MIN",
+            titulo: "Rede de apoio para os primeiros dias",
+            intro:
+              "Organizar a rede de apoio ainda na gestação evita sobrecarga no puerpério e garante que quem cuida também tenha espaço para descansar e se recuperar.",
+            pontosTitulo: "Como estruturar combinados antes do parto",
+            pontos: [
+              "Defina quem ficará responsável por refeições, compras e cuidados com a casa na primeira semana.",
+              "Alinhe horários curtos e combinados para visitas, priorizando o descanso do bebê e dos pais.",
+            ],
+            checklistTitulo: "Combinados práticos para alinhar agora",
+            checklist: [
+              "Listar 3 pessoas de confiança para apoio prático na primeira semana",
+              "Deixar algumas refeições saudáveis congeladas com antecedência",
+              "Combinar regras gentis de visitas com familiares próximos",
+            ],
+          },
+          "fase-sono-seguro": {
+            imagem: "../Conteudo/imagens/BebêDormindo.png",
+            fonte: "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · CHECKLIST",
+            titulo: "Sinais de sono e berço seguro",
+            intro:
+              "Observar a janela de sono do bebê evita que ele fique exausto demais, enquanto um berço preparado segundo as recomendações pediátricas garante tranquilidade para toda a família.",
+            pontosTitulo: "Regras de ouro do sono seguro",
+            pontos: [
+              "Coloque o bebê sempre de barriga para cima para dormir.",
+              "Mantenha o berço livre de travesseiros, mantas soltas, protetores de grade e pelúcias.",
+            ],
+            checklistTitulo: "Conferência rápida antes de dormir",
+            checklist: [
+              "Bebê posicionado de barriga para cima",
+              "Colchão firme com lençol de elástico bem ajustado",
+              "Berço totalmente livre de objetos soltos",
+              "Quarto arejado e com temperatura agradável",
+            ],
+          },
+          "fase-emocoes": {
+            imagem: "../Conteudo/imagens/MãeColo.png",
+            fonte: "REVISADO · SOCIEDADE BRASILEIRA DE PSICOLOGIA · 4 MIN",
+            titulo: "Emoções intensas: como acolher",
+            intro:
+              "Birras e choros intensos entre 1 e 3 anos não são manipulação: o cérebro da criança ainda está desenvolvendo a capacidade de regular frustrações.",
+            pontosTitulo: "Como agir durante uma crise emocional",
+            pontos: [
+              "Abaixe-se na altura da criança e mantenha um tom de voz calmo e firme.",
+              "Nomeie o sentimento ('eu sei que você ficou bravo porque acabou a brincadeira') antes de explicar o limite.",
+              "Garanta a segurança física sem ceder a pedidos que coloquem a criança em risco.",
+            ],
+            checklist: null, // Sem checklist
+          },
+        };
 
+        let currentMood = "exausto";
+        const savedCheckinIds = new Set(["exausto-1", "exausto-2"]);
+
+        const checkinWrapper = document.getElementById(
+          "checkinCarouselWrapper",
+        );
+        const checkinCarousel = document.getElementById("checkinCarousel");
+        const prevCheckinBtn = document.getElementById("prevCheckinCard");
+        const nextCheckinBtn = document.getElementById("nextCheckinCard");
+
+        function updateSavedCounter() {
+          const guideSavedCount = document.querySelectorAll(
+            "#guidesCarousel .bookmark-btn.saved",
+          ).length;
+          const total = savedCheckinIds.size + guideSavedCount;
+          document.getElementById("floatingSavedText").innerHTML =
+            total === 1
+              ? "Você guardou <strong>1 guia</strong> nesta visita. Crie sua conta gratuita para mantê-lo salvo em qualquer dispositivo."
+              : `Você guardou <strong>${total} guias</strong> nesta visita. Crie sua conta gratuita para mantê-los salvos em qualquer dispositivo.`;
+        }
+
+        function renderCheckinCards() {
+          const moodData = moods[currentMood];
+          document.getElementById("checkinEmpathy").textContent =
+            moodData.empathy;
+          checkinCarousel.innerHTML = "";
+
+          moodData.cards.forEach((item, index) => {
+            const isLocked = index >= 2; // 3º card e demais cards depois dele ficam bloqueados
+            const isSaved = savedCheckinIds.has(item.id);
+
+            const article = document.createElement("article");
+            article.className =
+              "article-card checkin-article-card card-visivel" +
+              (isLocked ? " article-card--locked" : "");
+
+            article.innerHTML = `
+              <div class="card-media">
+                <img class="card-img" src="${item.imagem}" alt="${item.alt}" />
+                <span class="media-corner-label">${item.categoria}</span>
+                ${
+                  !isLocked
+                    ? `<button type="button" class="bookmark-btn card-float-save ${isSaved ? "saved" : ""}" aria-label="Salvar guia">
+                        <svg width="18" height="18" viewBox="0 0 24 24">
+                          <path d="M6 3.5H18V21L12 17L6 21V3.5Z" stroke-width="1.8" stroke-linejoin="round" />
+                        </svg>
+                      </button>`
+                    : ""
+                }
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${item.title}</h3>
+                <p class="card-desc">${item.desc}</p>
+                <span class="meta-info card-meta">${item.validacao}</span>
+                <span class="card-action-link">${isLocked ? "Desbloquear trajetória ›" : "Ler prévia ›"}</span>
+              </div>
+              ${
+                isLocked
+                  ? `<div class="card-lock-overlay" role="button" tabindex="0" aria-label="Cadastre-se para desbloquear este conteúdo da sua trajetória">
+                      <span class="lock-icon-badge">${LOCK_SVG}</span>
+                      <span class="lock-pill-text">Cadastre-se para desbloquear</span>
+                    </div>`
+                  : ""
+              }
+            `;
+
+            if (!isLocked) {
+              const bookmarkBtn = article.querySelector(".bookmark-btn");
+              bookmarkBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (savedCheckinIds.has(item.id)) {
+                  savedCheckinIds.delete(item.id);
+                  bookmarkBtn.classList.remove("saved");
+                } else {
+                  savedCheckinIds.add(item.id);
+                  bookmarkBtn.classList.add("saved");
+                }
+                updateSavedCounter();
+              });
+
+              article.addEventListener("click", () => {
+                if (!checkinArrastou) {
+                  abrirModalLeitura(item);
+                }
+              });
+            } else {
+              article.addEventListener("click", () => {
+                if (!checkinArrastou) {
+                  abrirModalCadastro(true);
+                }
+              });
+            }
+
+            checkinCarousel.appendChild(article);
+          });
+
+          checkinCarousel.scrollLeft = 0;
+          requestAnimationFrame(atualizarSetasCheckin);
+        }
+
+        // Controle do Carrossel do Check-in Emocional
+        let animacaoCheckinId = null;
+
+        function atualizarSetasCheckin() {
+          const tolerancia = 4;
+          const scrollAtual = checkinCarousel.scrollLeft;
+          const maxScroll =
+            checkinCarousel.scrollWidth - checkinCarousel.clientWidth;
+
+          if (scrollAtual <= tolerancia) {
+            prevCheckinBtn.classList.add("seta-oculta");
+          } else {
+            prevCheckinBtn.classList.remove("seta-oculta");
+          }
+
+          if (
+            maxScroll <= tolerancia ||
+            scrollAtual >= maxScroll - tolerancia
+          ) {
+            nextCheckinBtn.classList.add("seta-oculta");
+            checkinWrapper.classList.remove("tem-mais-direita");
+          } else {
+            nextCheckinBtn.classList.remove("seta-oculta");
+            checkinWrapper.classList.add("tem-mais-direita");
+          }
+        }
+
+        function rolarCheckinSuave(distancia, duracao = 650) {
+          if (animacaoCheckinId) cancelAnimationFrame(animacaoCheckinId);
+
+          const inicio = checkinCarousel.scrollLeft;
+          const maxScroll =
+            checkinCarousel.scrollWidth - checkinCarousel.clientWidth;
+          const destino = Math.max(0, Math.min(inicio + distancia, maxScroll));
+          const delta = destino - inicio;
+          let tempoInicial = null;
+
+          function easeOutQuint(t) {
+            return 1 - Math.pow(1 - t, 5);
+          }
+
+          function passo(timestamp) {
+            if (!tempoInicial) tempoInicial = timestamp;
+            const decorrido = timestamp - tempoInicial;
+            const progresso = Math.min(decorrido / duracao, 1);
+
+            checkinCarousel.scrollLeft =
+              inicio + delta * easeOutQuint(progresso);
+
+            if (progresso < 1) {
+              animacaoCheckinId = requestAnimationFrame(passo);
+            } else {
+              animacaoCheckinId = null;
+              atualizarSetasCheckin();
+            }
+          }
+
+          animacaoCheckinId = requestAnimationFrame(passo);
+        }
+
+        function obterPassoCheckin() {
+          const card = checkinCarousel.querySelector(".article-card");
+          if (!card) return 600;
+          return (card.offsetWidth + 24) * 2;
+        }
+
+        nextCheckinBtn.addEventListener("click", () =>
+          rolarCheckinSuave(obterPassoCheckin()),
+        );
+        prevCheckinBtn.addEventListener("click", () =>
+          rolarCheckinSuave(-obterPassoCheckin()),
+        );
+        checkinCarousel.addEventListener("scroll", atualizarSetasCheckin, {
+          passive: true,
+        });
+        window.addEventListener("resize", atualizarSetasCheckin);
+
+        let checkinDown = false;
+        let checkinArrastou = false;
+        let checkinStartX = 0;
+        let checkinScrollStart = 0;
+
+        checkinCarousel.addEventListener("mousedown", (e) => {
+          checkinDown = true;
+          checkinArrastou = false;
+          if (animacaoCheckinId) cancelAnimationFrame(animacaoCheckinId);
+          checkinCarousel.classList.add("arrastando");
+          checkinStartX = e.pageX - checkinCarousel.offsetLeft;
+          checkinScrollStart = checkinCarousel.scrollLeft;
+        });
+
+        function finalizarArrasteCheckin() {
+          if (!checkinDown) return;
+          checkinDown = false;
+          checkinCarousel.classList.remove("arrastando");
+          atualizarSetasCheckin();
+        }
+
+        checkinCarousel.addEventListener("mouseleave", finalizarArrasteCheckin);
+        checkinCarousel.addEventListener("mouseup", finalizarArrasteCheckin);
+        checkinCarousel.addEventListener("mousemove", (e) => {
+          if (!checkinDown) return;
+          e.preventDefault();
+          const x = e.pageX - checkinCarousel.offsetLeft;
+          const walk = (x - checkinStartX) * 1.25;
+          if (Math.abs(walk) > 6) checkinArrastou = true;
+          checkinCarousel.scrollLeft = checkinScrollStart - walk;
+        });
+
+        // Troca de tópico no Check-in
         document.querySelectorAll(".checkin-pills .pill").forEach((pill) => {
           pill.addEventListener("click", () => {
             document
@@ -657,69 +1671,370 @@
               .forEach((p) => p.classList.remove("active"));
             pill.classList.add("active");
             currentMood = pill.dataset.mood;
-            const d = moods[currentMood];
-            document.getElementById("checkinEmpathy").textContent = d.empathy;
-            [0, 1].forEach((i) => {
-              document.getElementById(`tTag${i + 1}`).textContent =
-                d.cards[i].tag;
-              document.getElementById(`tTitle${i + 1}`).textContent =
-                d.cards[i].title;
-              document.getElementById(`tDesc${i + 1}`).textContent =
-                d.cards[i].desc;
+            renderCheckinCards();
+          });
+        });
+
+        // Salvar guias na seção "Guias e checklists por fase"
+        document
+          .querySelectorAll("#guidesCarousel .bookmark-btn")
+          .forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              btn.classList.toggle("saved");
+              updateSavedCounter();
             });
           });
+
+        // Carrossel horizontal dos guias por fase + filtro opcional
+        const guidesWrapper = document.getElementById("guidesCarouselWrapper");
+        const guidesCarousel = document.getElementById("guidesCarousel");
+        const prevGuideBtn = document.getElementById("prevGuideCard");
+        const nextGuideBtn = document.getElementById("nextGuideCard");
+        const phaseButtons = document.querySelectorAll(
+          ".phases-grid .phase-card",
+        );
+        const guideCards = guidesCarousel.querySelectorAll(".article-card");
+        let faseSelecionada = "todas";
+        let animacaoGuiaId = null;
+
+        function atualizarSetasGuias() {
+          const tolerancia = 4;
+          const scrollAtual = guidesCarousel.scrollLeft;
+          const maxScroll =
+            guidesCarousel.scrollWidth - guidesCarousel.clientWidth;
+
+          if (scrollAtual <= tolerancia) {
+            prevGuideBtn.classList.add("seta-oculta");
+          } else {
+            prevGuideBtn.classList.remove("seta-oculta");
+          }
+
+          if (
+            maxScroll <= tolerancia ||
+            scrollAtual >= maxScroll - tolerancia
+          ) {
+            nextGuideBtn.classList.add("seta-oculta");
+            guidesWrapper.classList.remove("tem-mais-direita");
+          } else {
+            nextGuideBtn.classList.remove("seta-oculta");
+            guidesWrapper.classList.add("tem-mais-direita");
+          }
+        }
+
+        function rolarGuiasSuave(distancia, duracao = 650) {
+          if (animacaoGuiaId) cancelAnimationFrame(animacaoGuiaId);
+
+          const inicio = guidesCarousel.scrollLeft;
+          const maxScroll =
+            guidesCarousel.scrollWidth - guidesCarousel.clientWidth;
+          const destino = Math.max(0, Math.min(inicio + distancia, maxScroll));
+          const delta = destino - inicio;
+          let tempoInicial = null;
+
+          function easeOutQuint(t) {
+            return 1 - Math.pow(1 - t, 5);
+          }
+
+          function passo(timestamp) {
+            if (!tempoInicial) tempoInicial = timestamp;
+            const decorrido = timestamp - tempoInicial;
+            const progresso = Math.min(decorrido / duracao, 1);
+
+            guidesCarousel.scrollLeft =
+              inicio + delta * easeOutQuint(progresso);
+
+            if (progresso < 1) {
+              animacaoGuiaId = requestAnimationFrame(passo);
+            } else {
+              animacaoGuiaId = null;
+              atualizarSetasGuias();
+            }
+          }
+
+          animacaoGuiaId = requestAnimationFrame(passo);
+        }
+
+        function obterPassoGuias() {
+          const cardVisivel = guidesCarousel.querySelector(
+            ".article-card:not(.card-oculto)",
+          );
+          if (!cardVisivel) return 600;
+          const gap = 24;
+          return (cardVisivel.offsetWidth + gap) * 2;
+        }
+
+        nextGuideBtn.addEventListener("click", () =>
+          rolarGuiasSuave(obterPassoGuias()),
+        );
+        prevGuideBtn.addEventListener("click", () =>
+          rolarGuiasSuave(-obterPassoGuias()),
+        );
+        guidesCarousel.addEventListener("scroll", atualizarSetasGuias, {
+          passive: true,
+        });
+        window.addEventListener("resize", atualizarSetasGuias);
+        atualizarSetasGuias();
+
+        let isDown = false;
+        let guidesArrastou = false;
+        let startX = 0;
+        let scrollStart = 0;
+
+        guidesCarousel.addEventListener("mousedown", (e) => {
+          isDown = true;
+          guidesArrastou = false;
+          if (animacaoGuiaId) cancelAnimationFrame(animacaoGuiaId);
+          guidesCarousel.classList.add("arrastando");
+          startX = e.pageX - guidesCarousel.offsetLeft;
+          scrollStart = guidesCarousel.scrollLeft;
         });
 
-        document.querySelectorAll(".bookmark-btn").forEach((btn) => {
+        function finalizarArrasteGuias() {
+          if (!isDown) return;
+          isDown = false;
+          guidesCarousel.classList.remove("arrastando");
+          atualizarSetasGuias();
+        }
+
+        guidesCarousel.addEventListener("mouseleave", finalizarArrasteGuias);
+        guidesCarousel.addEventListener("mouseup", finalizarArrasteGuias);
+        guidesCarousel.addEventListener("mousemove", (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - guidesCarousel.offsetLeft;
+          const walk = (x - startX) * 1.25;
+          if (Math.abs(walk) > 6) guidesArrastou = true;
+          guidesCarousel.scrollLeft = scrollStart - walk;
+        });
+
+        phaseButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
-            btn.classList.toggle("saved");
-            const total = document.querySelectorAll(
-              ".bookmark-btn.saved",
-            ).length;
-            document.getElementById("floatingSavedText").innerHTML =
-              total === 1
-                ? "Você guardou <strong>1 guia</strong> nesta visita. Crie sua conta gratuita para mantê-lo salvo em qualquer dispositivo."
-                : `Você guardou <strong>${total} guias</strong> nesta visita. Crie sua conta gratuita para mantê-los salvos em qualquer dispositivo.`;
+            const fase = btn.getAttribute("data-fase-filtro");
+            if (faseSelecionada === fase) {
+              faseSelecionada = "todas";
+              phaseButtons.forEach((b) => b.classList.remove("phase-active"));
+            } else {
+              faseSelecionada = fase;
+              phaseButtons.forEach((b) => b.classList.remove("phase-active"));
+              btn.classList.add("phase-active");
+            }
+
+            guideCards.forEach((card) => {
+              const faseCard = card.getAttribute("data-fase") || "";
+              if (
+                faseSelecionada === "todas" ||
+                faseCard.includes(faseSelecionada)
+              ) {
+                card.classList.remove("card-oculto");
+                card.classList.add("card-visivel");
+              } else {
+                card.classList.remove("card-visivel");
+                card.classList.add("card-oculto");
+              }
+            });
+
+            guidesCarousel.scrollLeft = 0;
+            requestAnimationFrame(atualizarSetasGuias);
           });
         });
 
-        const modal = document.getElementById("coloModal");
-        const authForm = document.getElementById("authForm");
+        // =========================================
+        // MODAL 1: LEITURA EDITORIAL (COM OU SEM CHECKLIST)
+        // =========================================
+        const readingModal = document.getElementById("readingModal");
+        const readingCoverImg = document.getElementById("readingCoverImg");
+        const readingSource = document.getElementById("readingSource");
+        const readingTitle = document.getElementById("readingTitle");
+        const readingIntro = document.getElementById("readingIntro");
+        const readingPointsHeading = document.getElementById(
+          "readingPointsHeading",
+        );
+        const readingPointsList = document.getElementById("readingPointsList");
+        const readingChecklistBox = document.getElementById(
+          "readingChecklistBox",
+        );
+        const readingChecklistTitle = document.getElementById(
+          "readingChecklistTitle",
+        );
+        const readingChecklistItems = document.getElementById(
+          "readingChecklistItems",
+        );
+
+        function abrirModalLeitura(dados) {
+          if (!dados) return;
+
+          readingCoverImg.src = dados.imagem;
+          readingCoverImg.alt = dados.title || dados.titulo || "";
+          readingSource.textContent = "✓ " + dados.fonteModal;
+          readingTitle.textContent = dados.title || dados.titulo;
+          readingIntro.textContent = dados.intro;
+          readingPointsHeading.textContent =
+            dados.pontosTitulo || "O que realmente importa saber";
+
+          readingPointsList.innerHTML = "";
+          (dados.pontos || []).forEach((ponto) => {
+            const li = document.createElement("li");
+            li.textContent = ponto;
+            readingPointsList.appendChild(li);
+          });
+
+          // Exibe o checklist apenas nos cards que possuem checklist
+          if (dados.checklist && dados.checklist.length > 0) {
+            readingChecklistBox.style.display = "flex";
+            readingChecklistTitle.textContent =
+              dados.checklistTitulo || "Checklist prático para o dia a dia";
+            readingChecklistItems.innerHTML = "";
+
+            const chaveStorage = "colo_inicio_checklist_" + dados.id;
+            const itensSalvos =
+              JSON.parse(localStorage.getItem(chaveStorage)) || {};
+
+            dados.checklist.forEach((itemTexto, index) => {
+              const label = document.createElement("label");
+              label.className = "checklist-row";
+
+              const checkbox = document.createElement("input");
+              checkbox.type = "checkbox";
+              checkbox.checked = Boolean(itensSalvos[index]);
+
+              checkbox.addEventListener("change", () => {
+                itensSalvos[index] = checkbox.checked;
+                localStorage.setItem(chaveStorage, JSON.stringify(itensSalvos));
+              });
+
+              const span = document.createElement("span");
+              span.textContent = itemTexto;
+
+              label.appendChild(checkbox);
+              label.appendChild(span);
+              readingChecklistItems.appendChild(label);
+            });
+          } else {
+            readingChecklistBox.style.display = "none";
+            readingChecklistItems.innerHTML = "";
+          }
+
+          readingModal.querySelector(".modal-scroll-area").scrollTop = 0;
+          readingModal.classList.add("aberto");
+          readingModal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        }
+
+        function fecharModalLeitura() {
+          readingModal.classList.remove("aberto");
+          readingModal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        }
+
+        document
+          .getElementById("closeReadingModal")
+          .addEventListener("click", fecharModalLeitura);
+        document
+          .getElementById("readingDoneBtn")
+          .addEventListener("click", fecharModalLeitura);
+        readingModal.addEventListener("click", (e) => {
+          if (e.target === readingModal) fecharModalLeitura();
+        });
+
+        // Abertura dos guias da seção "Guias e checklists por fase"
+        document.querySelectorAll("[data-open-guide]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const guideId = btn.getAttribute("data-open-guide");
+            const dados = guiasPorFaseConteudos[guideId];
+            if (dados) {
+              abrirModalLeitura({ id: guideId, ...dados });
+            }
+          });
+        });
+
+        // =========================================
+        // MODAL 2: DIRETRIZES (SEM IMAGEM)
+        // =========================================
+        const diretrizesModal = document.getElementById("diretrizesModal");
+
+        function abrirModalDiretrizes() {
+          diretrizesModal.querySelector(".modal-scroll-area").scrollTop = 0;
+          diretrizesModal.classList.add("aberto");
+          diretrizesModal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        }
+
+        function fecharModalDiretrizes() {
+          diretrizesModal.classList.remove("aberto");
+          diretrizesModal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        }
+
+        document
+          .getElementById("btnDiretrizes")
+          .addEventListener("click", abrirModalDiretrizes);
+        document
+          .getElementById("closeDiretrizesModal")
+          .addEventListener("click", fecharModalDiretrizes);
+        document
+          .getElementById("diretrizesDoneBtn")
+          .addEventListener("click", fecharModalDiretrizes);
+        diretrizesModal.addEventListener("click", (e) => {
+          if (e.target === diretrizesModal) fecharModalDiretrizes();
+        });
+
+        // =========================================
+        // MODAL 3: AVISO DE CADASTRO (SUBSTITUI MINI-LOGIN)
+        // =========================================
+        const authModal = document.getElementById("coloModal");
+
+        function abrirModalCadastro(fromLockedCard = false) {
+          document.getElementById("authNoticeTag").textContent = fromLockedCard
+            ? "CONTEÚDO DA TRAJETÓRIA · CADASTRO GRATUITO"
+            : "TRAJETÓRIA COLO · ACESSO GRATUITO";
+          document.getElementById("authNoticeTitle").textContent =
+            "Para salvar sua trajetória e acessar nosso conteúdo completo, cadastre-se.";
+          document.getElementById("authNoticeBody").textContent = fromLockedCard
+            ? "Este passo faz parte da trajetória criada para o seu momento. Crie sua conta gratuita para desbloquear todas as leituras e salvar seu progresso."
+            : "Com sua conta gratuita, você desbloqueia todas as leituras da sua trilha emocional, acompanha checklists por fase e mantém seus guias favoritos salvos em qualquer dispositivo.";
+
+          authModal.classList.add("aberto");
+          authModal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        }
+
+        function fecharModalCadastro() {
+          authModal.classList.remove("aberto");
+          authModal.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        }
 
         document
           .querySelectorAll(".open-auth-btn, #btnEntrarNav")
           .forEach((btn) => {
-            btn.addEventListener("click", () => {
-              document.getElementById("modalTag").textContent =
-                "ACESSO GRATUITO";
-              document.getElementById("modalTitle").textContent =
-                "Entre para guardar sua trilha";
-              document.getElementById("modalBody").textContent =
-                "Salve seus checklists por fase e guarde leituras favoritas em qualquer dispositivo.";
-              authForm.style.display = "flex";
-              modal.classList.add("aberto");
-            });
+            btn.addEventListener("click", () => abrirModalCadastro(false));
           });
-
-        document.querySelectorAll("[data-preview]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const item = moods[currentMood].cards[Number(btn.dataset.preview)];
-            document.getElementById("modalTag").textContent = item.tag;
-            document.getElementById("modalTitle").textContent = item.title;
-            document.getElementById("modalBody").textContent = item.full;
-            authForm.style.display = "none";
-            modal.classList.add("aberto");
-          });
-        });
 
         document
           .getElementById("closeColoModal")
-          .addEventListener("click", () => modal.classList.remove("aberto"));
-        authForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          modal.classList.remove("aberto");
-          document.getElementById("btnEntrarNav").textContent = "Minha conta ✓";
+          .addEventListener("click", fecharModalCadastro);
+        document
+          .getElementById("dismissAuthModalBtn")
+          .addEventListener("click", fecharModalCadastro);
+        authModal.addEventListener("click", (e) => {
+          if (e.target === authModal) fecharModalCadastro();
         });
+
+        // Fechar qualquer modal com a tecla Esc
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (readingModal.classList.contains("aberto")) fecharModalLeitura();
+            if (diretrizesModal.classList.contains("aberto"))
+              fecharModalDiretrizes();
+            if (authModal.classList.contains("aberto")) fecharModalCadastro();
+          }
+        });
+
+        // Inicializa os cards do check-in e o contador de guias salvos
+        renderCheckinCards();
+        updateSavedCounter();
       })();
     </script>
   </body>
