@@ -1712,7 +1712,6 @@ body {
     padding: 8px 22px 24px 22px;
   }
 }
-
 /* =========================================
    8. comunidade
    ========================================= */
@@ -1876,6 +1875,580 @@ body {
       .post { grid-template-columns: 44px 1fr; }
       .progress { display: none; }
     }
+/* =========================================
+   9. PÁGINA: INÍCIO (reutilizando componentes globais)
+   ========================================= */
+.btn-outline {
+  padding: 10px 20px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(109, 57, 138, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--roxo-principal);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--lilas-suave);
+  border-color: var(--roxo-principal);
+}
+
+.home-main {
+  width: 100%;
+  background: var(--creme-fundo);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--creme-fundo);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-img {
+  width: 76%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 25%;
+  margin-left: auto;
+  display: block;
+}
+
+.hero-grad {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(250, 246, 240, 0) 84%, #faf6f0 100%),
+    linear-gradient(
+      90deg,
+      #faf6f0 0%,
+      #faf6f0 27%,
+      rgba(250, 246, 240, 0.85) 36%,
+      rgba(250, 246, 240, 0.2) 45%,
+      rgba(250, 246, 240, 0) 52%
+    );
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 60px 80px 140px;
+}
+
+.hero-content {
+  max-width: 500px;
+}
+
+.hero-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(44px, 4.8vw, 64px);
+  font-weight: 600;
+  line-height: 1.06;
+  color: var(--roxo-principal);
+  margin-bottom: 18px;
+}
+
+.hero-title span {
+  color: var(--dourado-marca);
+}
+
+.hero-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #453b48;
+  max-width: 430px;
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-actions .btn-primary {
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero-note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #453b48;
+}
+
+/* Container padrão das seções da Home */
+.home-section {
+  width: 100%;
+  padding: 64px 80px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Check-in emocional */
+.checkin-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: -28px;
+  padding-top: 0;
+}
+
+.checkin-card {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 48px;
+  box-shadow: 0 18px 48px rgba(109, 57, 138, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.checkin-head {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkin-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.checkin-empathy {
+  font-size: 15px;
+  color: var(--texto-suave);
+}
+
+.checkin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.checkin-item {
+  background: linear-gradient(180deg, #f3edf7 0%, #faf7fc 100%);
+  border: 1px solid var(--borda-sutil);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkin-item-img {
+  width: 100%;
+  height: 192px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.checkin-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkin-item .card-action-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.bookmark-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--borda-sutil);
+  background: #ffffff;
+  color: var(--roxo-principal);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.bookmark-btn svg path {
+  fill: transparent;
+  stroke: currentColor;
+}
+
+.bookmark-btn.saved svg path {
+  fill: var(--dourado-marca);
+  stroke: var(--dourado-marca);
+}
+
+.trilha-banner {
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--lilas-suave);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: #453b48;
+  font-size: 15px;
+}
+
+/* Fases e Cards */
+.phase-card--row {
+  flex-direction: row;
+  padding: 22px 24px;
+}
+
+.home-card {
+  min-height: 0;
+  cursor: default;
+}
+
+.card-float-save {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}
+
+/* Compromisso */
+.commitment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  padding-bottom: 72px;
+}
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pillar-card {
+  background: var(--lilas-suave);
+  border-radius: 18px;
+  padding: 20px 24px;
+}
+
+.pillar-card h3 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--roxo-principal);
+  margin-bottom: 6px;
+}
+
+.pillar-card p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Banner Roxo + Favoritos + Rodapé */
+.closing-banner {
+  background: linear-gradient(135deg, #6d398a 0%, #582a73 100%);
+  padding: 72px 80px 80px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.closing-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.closing-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 500;
+  line-height: 1.14;
+  max-width: 900px;
+}
+
+.btn-gold {
+  padding: 14px 26px;
+  border-radius: 100px;
+  border: none;
+  background: var(--dourado-marca);
+  color: var(--roxo-principal);
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.saved-bar {
+  width: 100%;
+  margin-top: 16px;
+  padding: 20px 28px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #453b48;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
+.saved-bar p {
+  flex: 1;
+  font-size: 15px;
+}
+
+.site-footer {
+  background: #ffffff;
+  padding: 36px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-logo {
+  height: 54px;
+}
+
+.footer-links {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form input {
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(109, 57, 138, 0.22);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .hero-inner,
+  .home-section,
+  .closing-banner,
+  .site-footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .hero-img {
+    width: 100%;
+    opacity: 0.25;
+  }
+  .checkin-card {
+    padding: 28px 20px;
+  }
+  .checkin-grid,
+  .commitment-grid {
+    grid-template-columns: 1fr;
+  }
+  .saved-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   10. COMPLEMENTOS: CARROSSEL CHECK-IN, BLOQUEIO E DIRETRIZES
+   ========================================= */
+.checkin-card .carousel-wrapper.tem-mais-direita::after {
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.88));
+}
+
+.checkin-card .carousel-side-btn--prev {
+  left: -20px;
+}
+
+.checkin-card .carousel-side-btn--next {
+  right: -20px;
+}
+
+.article-card--locked {
+  position: relative;
+}
+
+.card-lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: rgba(34, 20, 46, 0.58);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: background-color 0.25s ease;
+}
+
+.article-card--locked:hover .card-lock-overlay {
+  background: rgba(34, 20, 46, 0.68);
+}
+
+.lock-icon-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6d398a 0%, #864ca6 100%);
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 26px rgba(24, 12, 34, 0.35);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.article-card--locked:hover .lock-icon-badge {
+  transform: scale(1.07);
+}
+
+.lock-pill-text {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--roxo-principal);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 100px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  letter-spacing: 0.2px;
+}
+
+/* Modal de Diretrizes (sem imagem) */
+.reading-modal-card--no-cover .modal-scroll-area {
+  padding-top: 36px;
+}
+
+.diretrizes-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.diretriz-item {
+  width: 100%;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(109, 57, 138, 0.12);
+  box-shadow: 0 4px 12px rgba(109, 57, 138, 0.04);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.diretriz-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--lilas-suave);
+  color: var(--roxo-principal);
+  font-family: "Fredoka", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.diretriz-content h4 {
+  color: var(--roxo-principal);
+  font-family: "Fredoka", sans-serif;
+  font-size: 16.5px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.diretriz-content p {
+  color: var(--texto-escuro);
+  font-size: 13.5px;
+  line-height: 20px;
+  opacity: 0.88;
+}
+
+/* Modal de Aviso de Cadastro */
+.auth-notice-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--lilas-suave);
+  color: var(--roxo-principal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.auth-notice-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.auth-notice-actions .btn-primary,
+.auth-notice-actions .btn-outline {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .checkin-card .carousel-side-btn {
+    display: none;
+  }
+}
 /* =========================================
    09. Sobre nós
    ========================================= */
