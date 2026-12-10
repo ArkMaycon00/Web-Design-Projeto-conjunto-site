@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Início • Colo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <!-- CABEÇALHO -->
+      <header class="navbar">
+        <a class="logo-group" href="Inicio.html" aria-label="Colo - início">
+          <img src="../LogoHorizontal.png" alt="Logo Colo" class="logo-img" />
+          <span class="logo-subtitle">Cuidado para<br />quem cuida</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="Inicio.html" class="nav-item active" aria-current="page">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Início</span>
+          </a>
+          <a href="../comunidade/comunidade.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              ></path>
+            </svg>
+            <span>Comunidade</span>
+          </a>
+          <a href="#" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Grupos</span>
+          </a>
+          <a href="../Conteudo/conteudo.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Conteúdos</span>
+          </a>
+        </nav>
+
+        <button type="button" class="btn-outline" id="btnEntrarNav">
+          Entrar
+        </button>
+      </header>
+
+      <main class="home-main">
+        <!-- 1. HERO -->
+        <section class="hero">
+          <div class="hero-bg">
+            <img
+              src="imagens/HeroFamilia.jpg"
+              alt="Família acolhendo bebê no sofá"
+              class="hero-img"
+            />
+            <div class="hero-grad"></div>
+          </div>
+
+          <div class="hero-inner">
+            <div class="hero-content">
+              <h1 class="hero-title">
+                Quem cuida<br />também precisa<br />de <span>colo.</span>
+              </h1>
+              <p class="hero-desc">
+                Entre noites maldormidas e novas descobertas, encontre leituras
+                claras e acolhedoras para cuidar sem culpa.
+              </p>
+              <div class="hero-actions">
+                <a href="../Conteudo/conteudo.html" class="btn-primary"
+                  >Ir para os conteúdos &nbsp;→</a
+                >
+                <a href="#compromisso" class="btn-outline">Conhecer a Colo</a>
+              </div>
+              <p class="hero-note">
+                Gratuito para participar. Seguro para compartilhar.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CHECK-IN EMOCIONAL -->
+        <section
+          class="home-section checkin-wrap"
+          aria-labelledby="checkinHeading"
+        >
+          <div class="checkin-card">
+            <div class="checkin-head">
+              <h2 id="checkinHeading" class="section-title">
+                Como você está se sentindo hoje?
+              </h2>
+              <p class="page-subtitle">
+                Um pequeno check-in. Um cuidado possível para agora.
+              </p>
+
+              <div class="checkin-pills" role="tablist">
+                <button type="button" class="pill active" data-mood="exausto">
+                  Exausto(a)
+                </button>
+                <button type="button" class="pill" data-mood="duvidas">
+                  Com dúvidas
+                </button>
+                <button type="button" class="pill" data-mood="organizacao">
+                  Buscando organização
+                </button>
+              </div>
+
+              <p class="checkin-empathy" id="checkinEmpathy">
+                Respire fundo. Separamos leituras leves de 3 minutos para
+                acolher seu momento.
+              </p>
+            </div>
+
+            <div class="checkin-grid">
+              <!-- Card 1 -->
+              <article class="checkin-item">
+                <img
+                  src="imagens/CheckinLeitura.jpg"
+                  alt="Mãe fazendo pausa com livro"
+                  class="checkin-item-img"
+                />
+                <div class="checkin-item-top">
+                  <span class="badge-tag" id="tTag1">LEITURA DE 3 MIN</span>
+                  <button
+                    type="button"
+                    class="bookmark-btn saved"
+                    aria-label="Salvar guia"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <h3 class="card-title" id="tTitle1">
+                  Você não precisa dar conta de tudo
+                </h3>
+                <p class="card-desc" id="tDesc1">
+                  Tem dias em que até o básico parece muito. Reconhecer o
+                  cansaço também é cuidado. Você pode começar por uma pequena
+                  pausa sem culpa.
+                </p>
+                <button type="button" class="card-action-link" data-preview="0">
+                  Ler prévia &nbsp;→
+                </button>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="checkin-item">
+                <img
+                  src="imagens/CheckinPausa.jpg"
+                  alt="Pai tomando chá enquanto bebê dorme"
+                  class="checkin-item-img"
+                />
+                <div class="checkin-item-top">
+                  <span class="badge-tag" id="tTag2">LEITURA DE 3 MIN</span>
+                  <button
+                    type="button"
+                    class="bookmark-btn saved"
+                    aria-label="Salvar guia"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <h3 class="card-title" id="tTitle2">
+                  Uma pausa para quem cuida
+                </h3>
+                <p class="card-desc" id="tDesc2">
+                  Antes da próxima tarefa, volte para você. Solte os ombros e
+                  perceba sua respiração. Alguns minutos de silêncio já abrem um
+                  respiro real.
+                </p>
+                <button type="button" class="card-action-link" data-preview="1">
+                  Ler prévia &nbsp;→
+                </button>
+              </article>
+            </div>
+
+            <div class="trilha-banner">
+              <p>
+                Preparamos uma trilha leve para o seu momento. Cadastre-se
+                gratuitamente para acompanhar seu ritmo sem cobranças.
+              </p>
+              <button type="button" class="btn-primary open-auth-btn">
+                Criar conta gratuita
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. GUIAS E CHECKLISTS POR FASE (reutilizando .phases-grid e .article-card) -->
+        <section class="home-section">
+          <div class="header-text">
+            <span class="eyebrow">NO SEU TEMPO, DO SEU JEITO</span>
+            <h2 class="page-title">Guias e checklists por fase</h2>
+            <p class="page-subtitle">
+              Pequenos apoios para atravessar cada descoberta com mais leveza.
+            </p>
+          </div>
+
+          <div class="phases-grid">
+            <button
+              type="button"
+              class="phase-card phase-card--lilac phase-card--row phase-active"
+            >
+              <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M18 30V15M18 22.5C7.5 22.5 6 15 6 9C13.5 9 18 13.5 18 19.5M18 16.5C18 9 22.5 4.5 30 4.5C30 12 25.5 16.5 18 16.5Z"
+                  stroke="#6D398A"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="phase-title">Gestação</span>
+            </button>
+
+            <button
+              type="button"
+              class="phase-card phase-card--peach phase-card--row"
+            >
+              <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M30 18C30 24.6274 24.6274 30 18 30C11.3726 30 6 24.6274 6 18C6 11.3726 11.3726 6 18 6C24.6274 6 30 11.3726 30 18Z"
+                  stroke="#6D398A"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M13.5 16.5H13.515M22.5 16.5H22.515M13.5 22.5C15.75 24.75 20.25 24.75 22.5 22.5M18 6C15 6 13.5 7.5 15 10.5C16.5 12 19.5 10.5 18 9"
+                  stroke="#6D398A"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="phase-title">0 a 3 meses</span>
+            </button>
+
+            <button
+              type="button"
+              class="phase-card phase-card--mint phase-card--row"
+            >
+              <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M12 6V10.5M24 6V10.5M7.5 16.5H28.5M13.5 22.5L16.5 25.5L22.5 19.5M7.5 10.5H28.5V27H7.5V10.5Z"
+                  stroke="#6D398A"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="phase-title">4 a 12 meses</span>
+            </button>
+
+            <button
+              type="button"
+              class="phase-card phase-card--gold phase-card--row"
+            >
+              <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+                <path
+                  d="M14 5H26C27.1046 5 28 5.89543 28 7V19C28 20.1046 27.1046 21 26 21H14C12.8954 21 12 20.1046 12 19V7C12 5.89543 12.8954 5 14 5Z"
+                  stroke="#6D398A"
+                  stroke-width="2"
+                />
+                <path
+                  d="M17 17L20 9L23 17M18 14.5H22"
+                  stroke="#6D398A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6 21H17C18.1046 21 19 21.8954 19 23V34C19 35.1046 18.1046 36 17 36H6C4.89543 36 4 35.1046 4 34V23C4 21.8954 4.89543 21 6 21Z"
+                  stroke="#6D398A"
+                  stroke-width="2"
+                />
+                <path
+                  d="M9 28.5V32H11.5C15 32 15 28.5 11.5 28.5M9 28.5V25H11.5C14.5 25 14.5 28.5 11.5 28.5M9 28.5H11.5"
+                  stroke="#6D398A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M23 21H34C35.1046 21 36 21.8954 36 23V34C36 35.1046 35.1046 36 34 36H23C21.8954 36 21 35.1046 21 34V23C21 21.8954 21.8954 21 23 21Z"
+                  stroke="#6D398A"
+                  stroke-width="2"
+                />
+                <path
+                  d="M31 25.8C27.5 23.2 25 25.5 25 28.5C25 31.5 27.5 33.8 31 31.2"
+                  stroke="#6D398A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="phase-title">1 a 3 anos</span>
+            </button>
+          </div>
+
+          <div class="home-guides-row">
+            <div class="home-cards-grid">
+              <article class="article-card home-card">
+                <div class="card-media">
+                  <img
+                    src="imagens/FaseGestacao.jpg"
+                    alt="Pai organizando roupinhas do bebê"
+                    class="card-img"
+                  />
+                  <button
+                    type="button"
+                    class="bookmark-btn card-float-save"
+                    aria-label="Salvar checklist"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <span class="badge-tag">GESTAÇÃO · CHECKLIST · 10 ITENS</span>
+                  <h3 class="card-title">Mala e enxoval sem exageros</h3>
+                  <p class="card-desc">
+                    Lista enxuta com o que você realmente precisa ter pronto
+                    para receber o bebê com calma e segurança.
+                  </p>
+                  <a
+                    href="../Conteudo/conteudo.html"
+                    class="btn-outline card-meta"
+                    >Ver checklist &nbsp;→</a
+                  >
+                </div>
+              </article>
+
+              <article class="article-card home-card">
+                <div class="card-media">
+                  <img
+                    src="imagens/FaseRecemNascido.jpg"
+                    alt="Pai embalando recém-nascido no colo"
+                    class="card-img"
+                  />
+                  <button
+                    type="button"
+                    class="bookmark-btn card-float-save"
+                    aria-label="Salvar guia"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <span class="badge-tag"
+                    >0 A 3 MESES · GUIA RÁPIDO · 3 MIN</span
+                  >
+                  <h3 class="card-title">Choro no fim da tarde: como agir</h3>
+                  <p class="card-desc">
+                    Entenda os picos de choro das primeiras semanas e veja
+                    passos simples para acalmar o bebê sem culpa.
+                  </p>
+                  <a
+                    href="../Conteudo/conteudo.html"
+                    class="btn-outline card-meta"
+                    >Ler prévia &nbsp;→</a
+                  >
+                </div>
+              </article>
+
+              <article class="article-card home-card">
+                <div class="card-media">
+                  <img
+                    src="imagens/FaseRotina.jpg"
+                    alt="Mãe sentada no tapete com bebê"
+                    class="card-img"
+                  />
+                  <button
+                    type="button"
+                    class="bookmark-btn card-float-save"
+                    aria-label="Salvar guia"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                      <path
+                        d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <span class="badge-tag"
+                    >4 A 12 MESES · GUIA PRÁTICO · 3 MIN</span
+                  >
+                  <h3 class="card-title">Rotina leve cuidando sozinho</h3>
+                  <p class="card-desc">
+                    Estratégias reais para organizar sono, refeições e pequenas
+                    pausas para você respirar no dia a dia.
+                  </p>
+                  <a
+                    href="../Conteudo/conteudo.html"
+                    class="btn-outline card-meta"
+                    >Ler prévia &nbsp;→</a
+                  >
+                </div>
+              </article>
+            </div>
+
+            <a
+              href="../Conteudo/conteudo.html"
+              class="home-next-btn"
+              aria-label="Ver mais guias"
+              >→</a
+            >
+          </div>
+        </section>
+
+        <!-- 4. COMPROMISSO -->
+        <section class="home-section commitment-grid" id="compromisso">
+          <div class="header-text">
+            <span class="eyebrow">SEU ESPAÇO. NOSSO COMPROMISSO.</span>
+            <h2 class="page-title">Segurança para ser quem você é.</h2>
+            <p class="page-subtitle">
+              Acolher também é proteger. A Colo não abre espaço para
+              julgamentos, discriminação ou desinformação.
+            </p>
+            <div style="margin-top: 8px">
+              <a
+                href="../Conteudo/conteudo.html"
+                class="btn-primary"
+                style="display: inline-block; text-decoration: none"
+                >Conhecer nossas diretrizes &nbsp;→</a
+              >
+            </div>
+          </div>
+
+          <div class="pillar-list">
+            <div class="pillar-card">
+              <h3>Moderação com cuidado</h3>
+              <p>Uma equipe atenta para manter as conversas respeitosas.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>Você no controle</h3>
+              <p>Denuncie publicações e bloqueie perfis quando precisar.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>Clareza sobre a informação</h3>
+              <p>Fontes identificadas e sinalização de conteúdos revisados.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. BANNER ROXO DE FECHAMENTO -->
+        <section class="closing-banner">
+          <div class="closing-inner">
+            <h2 class="closing-title">
+              Seu refúgio de calma e orientação segura, sempre à mão.
+            </h2>
+            <button type="button" class="btn-gold open-auth-btn">
+              Quero encontrar meu colo &nbsp;→
+            </button>
+
+            <div class="saved-bar" role="region" aria-label="Guias salvos">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <path
+                  d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                  fill="#F5A623"
+                  stroke="#F5A623"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <p id="floatingSavedText">
+                Você guardou <strong>2 guias</strong> nesta visita. Crie sua
+                conta gratuita para mantê-los salvos em qualquer dispositivo.
+              </p>
+              <button type="button" class="btn-primary open-auth-btn">
+                Guardar minha lista
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RODAPÉ -->
+      <footer class="site-footer">
+        <img src="../LogoHorizontal.png" alt="Colo" class="footer-logo" />
+        <nav class="footer-links" aria-label="Links institucionais">
+          <a href="#compromisso">Sobre nós</a>
+          <a href="#compromisso">Privacidade</a>
+          <a href="#compromisso">Termos de uso</a>
+          <a href="../comunidade/comunidade.html">Precisa de ajuda?</a>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- MODAL REUTILIZANDO .reading-modal-backdrop / .reading-modal-card DO style.css -->
+    <div class="reading-modal-backdrop" id="coloModal" aria-hidden="true">
+      <div class="reading-modal-card" style="max-width: 480px">
+        <button type="button" class="modal-close-btn" id="closeColoModal">
+          ×
+        </button>
+        <div class="modal-scroll-area" style="padding-top: 32px">
+          <span class="badge-tag" id="modalTag">ACESSO GRATUITO</span>
+          <h3 class="modal-title" id="modalTitle">
+            Entre para guardar sua trilha
+          </h3>
+          <p class="modal-intro" id="modalBody">
+            Salve seus checklists por fase e guarde leituras favoritas em
+            qualquer dispositivo.
+          </p>
+          <form class="auth-form" id="authForm">
+            <input type="text" placeholder="Seu nome ou apelido" required />
+            <input type="email" placeholder="Seu melhor e-mail" required />
+            <button type="submit" class="btn-primary" style="width: 100%">
+              Entrar &nbsp;→
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const moods = {
+          exausto: {
+            empathy:
+              "Respire fundo. Separamos leituras leves de 3 minutos para acolher seu momento.",
+            cards: [
+              {
+                tag: "LEITURA DE 3 MIN",
+                title: "Você não precisa dar conta de tudo",
+                desc: "Tem dias em que até o básico parece muito. Reconhecer o cansaço também é cuidado. Você pode começar por uma pequena pausa sem culpa.",
+                full: "Quando o cansaço acumula, o cérebro entra em modo de alerta. Validar a própria exaustão e reduzir exigências não essenciais protege a saúde emocional de quem cuida.",
+              },
+              {
+                tag: "LEITURA DE 3 MIN",
+                title: "Uma pausa para quem cuida",
+                desc: "Antes da próxima tarefa, volte para você. Solte os ombros e perceba sua respiração. Alguns minutos de silêncio já abrem um respiro real.",
+                full: "Micropausas intencionais ao longo do dia — beber um copo de água devagar, apoiar os pés no chão e fazer 4 respirações profundas — ajudam a baixar a tensão mesmo em rotinas intensas.",
+              },
+            ],
+          },
+          duvidas: {
+            empathy:
+              "Dúvidas fazem parte de cuidar. Reunimos orientações claras e revisadas para trazer segurança.",
+            cards: [
+              {
+                tag: "LEITURA DE 3 MIN",
+                title: "Como filtrar palpites e confiar no seu olhar",
+                desc: "Cada bebê tem um ritmo próprio. Saber distinguir sinais reais de alerta de opiniões externas reduz a ansiedade no dia a dia.",
+                full: "Acompanhar fontes revisadas e anotar suas dúvidas para a consulta traz clareza e autonomia para decidir no seu tempo.",
+              },
+              {
+                tag: "LEITURA DE 4 MIN",
+                title: "Sinais do bebê: fome, sono ou desconforto?",
+                desc: "Aprenda a observar os pequenos gestos antes do choro intenso e responda com mais tranquilidade às necessidades do bebê.",
+                full: "Bocejos, levar as mãos à boca e virar o rosto são sinais precoces. Identificá-los cedo torna o acolhimento mais rápido e calmo.",
+              },
+            ],
+          },
+          organizacao: {
+            empathy:
+              "Um passo de cada vez. Veja como organizar o essencial sem cobrar perfeição.",
+            cards: [
+              {
+                tag: "LEITURA DE 3 MIN",
+                title: "O mínimo viável para um dia tranquilo",
+                desc: "Escolha apenas 3 prioridades reais para hoje. Deixar o restante para depois não é falha — é gestão de energia.",
+                full: "Listas intermináveis geram frustração. Focar no essencial — alimentação, descanso possível e segurança — devolve a sensação de controle.",
+              },
+              {
+                tag: "LEITURA DE 4 MIN",
+                title: "Preparando a noite antes de escurecer",
+                desc: "Deixar fraldas, troca de roupa e água separados antes do anoitecer evita decisões cansativas de madrugada.",
+                full: "Pequenos rituais de preparação no fim da tarde reduzem o desgaste mental das madrugadas, especialmente para quem cuida sozinho.",
+              },
+            ],
+          },
+        };
+
+        let currentMood = "exausto";
+
+        document.querySelectorAll(".checkin-pills .pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            document
+              .querySelectorAll(".checkin-pills .pill")
+              .forEach((p) => p.classList.remove("active"));
+            pill.classList.add("active");
+            currentMood = pill.dataset.mood;
+            const d = moods[currentMood];
+            document.getElementById("checkinEmpathy").textContent = d.empathy;
+            [0, 1].forEach((i) => {
+              document.getElementById(`tTag${i + 1}`).textContent =
+                d.cards[i].tag;
+              document.getElementById(`tTitle${i + 1}`).textContent =
+                d.cards[i].title;
+              document.getElementById(`tDesc${i + 1}`).textContent =
+                d.cards[i].desc;
+            });
+          });
+        });
+
+        document.querySelectorAll(".bookmark-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            btn.classList.toggle("saved");
+            const total = document.querySelectorAll(
+              ".bookmark-btn.saved",
+            ).length;
+            document.getElementById("floatingSavedText").innerHTML =
+              total === 1
+                ? "Você guardou <strong>1 guia</strong> nesta visita. Crie sua conta gratuita para mantê-lo salvo em qualquer dispositivo."
+                : `Você guardou <strong>${total} guias</strong> nesta visita. Crie sua conta gratuita para mantê-los salvos em qualquer dispositivo.`;
+          });
+        });
+
+        const modal = document.getElementById("coloModal");
+        const authForm = document.getElementById("authForm");
+
+        document
+          .querySelectorAll(".open-auth-btn, #btnEntrarNav")
+          .forEach((btn) => {
+            btn.addEventListener("click", () => {
+              document.getElementById("modalTag").textContent =
+                "ACESSO GRATUITO";
+              document.getElementById("modalTitle").textContent =
+                "Entre para guardar sua trilha";
+              document.getElementById("modalBody").textContent =
+                "Salve seus checklists por fase e guarde leituras favoritas em qualquer dispositivo.";
+              authForm.style.display = "flex";
+              modal.classList.add("aberto");
+            });
+          });
+
+        document.querySelectorAll("[data-preview]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = moods[currentMood].cards[Number(btn.dataset.preview)];
+            document.getElementById("modalTag").textContent = item.tag;
+            document.getElementById("modalTitle").textContent = item.title;
+            document.getElementById("modalBody").textContent = item.full;
+            authForm.style.display = "none";
+            modal.classList.add("aberto");
+          });
+        });
+
+        document
+          .getElementById("closeColoModal")
+          .addEventListener("click", () => modal.classList.remove("aberto"));
+        authForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          modal.classList.remove("aberto");
+          document.getElementById("btnEntrarNav").textContent = "Minha conta ✓";
+        });
+      })();
+    </script>
+  </body>
+</html>
