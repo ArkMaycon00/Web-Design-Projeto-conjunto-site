@@ -110,6 +110,11 @@
           />
           <span>Meu perfil</span>
         </a>
+        <script>
+          if (!localStorage.getItem("colo_usuario_logado")) {
+            window.location.replace("../Início/Inicio.html?aviso=conteudos");
+          }
+        </script>
       </header>
 
       <!-- Conteúdo Principal -->
