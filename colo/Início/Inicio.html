@@ -22,7 +22,11 @@
         </a>
 
         <nav class="nav-links" aria-label="Navegação principal">
-          <a href="../Início/Inicio.html" class="nav-item active" aria-current="page">
+          <a
+            href="../Início/Inicio.html"
+            class="nav-item active"
+            aria-current="page"
+          >
             <svg
               width="17"
               height="17"
@@ -91,9 +95,11 @@
           </a>
         </nav>
 
-        <button type="button" class="btn-outline" id="btnEntrarNav">
-          Entrar
-        </button>
+        <div id="navAuthArea">
+          <button type="button" class="btn-outline" id="btnEntrarNav">
+            Entrar
+          </button>
+        </div>
       </header>
 
       <main class="home-main">
@@ -209,7 +215,7 @@
               </button>
             </div>
 
-            <div class="trilha-banner">
+            <div class="trilha-banner" id="trilhaBanner">
               <p>
                 Preparamos uma trajetória leve para o seu momento. Cadastre-se
                 gratuitamente para desbloquear todos os passos sem cobranças.
@@ -337,7 +343,7 @@
             </button>
           </div>
 
-          <!-- Carrossel Horizontal de Guias (3 gratuitos + 3 bloqueados por fase = 24 guias) -->
+          <!-- Carrossel Horizontal de Guias (6 por fase = 24 guias) -->
           <div class="carousel-wrapper" id="guidesCarouselWrapper">
             <button
               type="button"
@@ -360,7 +366,7 @@
             </button>
 
             <div class="cards-carousel" id="guidesCarousel">
-              <!-- ==================== GESTAÇÃO (3 desbloqueados + 3 bloqueados) ==================== -->
+              <!-- ==================== GESTAÇÃO ==================== -->
               <article
                 class="article-card home-card"
                 data-fase="gestacao"
@@ -502,6 +508,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="gestacao"
                 data-locked="true"
+                data-guide-id="fase-plano-parto"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -555,6 +563,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="gestacao"
                 data-locked="true"
+                data-guide-id="fase-preparando-casa"
+                data-unlocked-label="Ver checklist"
               >
                 <div class="card-media">
                   <img
@@ -608,6 +618,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="gestacao"
                 data-locked="true"
+                data-guide-id="fase-sinais-parto"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -657,7 +669,7 @@
                 </div>
               </article>
 
-              <!-- ==================== 0 A 3 MESES (3 desbloqueados + 3 bloqueados) ==================== -->
+              <!-- ==================== 0 A 3 MESES ==================== -->
               <article
                 class="article-card home-card"
                 data-fase="0-3"
@@ -799,6 +811,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="0-3"
                 data-locked="true"
+                data-guide-id="fase-amamentacao"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -852,6 +866,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="0-3"
                 data-locked="true"
+                data-guide-id="fase-puericultura"
+                data-unlocked-label="Ver checklist"
               >
                 <div class="card-media">
                   <img
@@ -905,6 +921,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="0-3"
                 data-locked="true"
+                data-guide-id="fase-colicas"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -954,7 +972,7 @@
                 </div>
               </article>
 
-              <!-- ==================== 4 A 12 MESES (3 desbloqueados + 3 bloqueados) ==================== -->
+              <!-- ==================== 4 A 12 MESES ==================== -->
               <article
                 class="article-card home-card"
                 data-fase="4-12"
@@ -1096,6 +1114,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="4-12"
                 data-locked="true"
+                data-guide-id="fase-dentinhos"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -1149,6 +1169,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="4-12"
                 data-locked="true"
+                data-guide-id="fase-casa-segura"
+                data-unlocked-label="Ver checklist"
               >
                 <div class="card-media">
                   <img
@@ -1202,6 +1224,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="4-12"
                 data-locked="true"
+                data-guide-id="fase-ansiedade-separacao"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -1252,7 +1276,7 @@
                 </div>
               </article>
 
-              <!-- ==================== 1 A 3 ANOS (3 desbloqueados + 3 bloqueados) ==================== -->
+              <!-- ==================== 1 A 3 ANOS ==================== -->
               <article
                 class="article-card home-card"
                 data-fase="1-3"
@@ -1395,6 +1419,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="1-3"
                 data-locked="true"
+                data-guide-id="fase-transicao-berco"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -1448,6 +1474,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="1-3"
                 data-locked="true"
+                data-guide-id="fase-brincadeiras"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -1501,6 +1529,8 @@
                 class="article-card home-card article-card--locked"
                 data-fase="1-3"
                 data-locked="true"
+                data-guide-id="fase-seletividade"
+                data-unlocked-label="Ler prévia"
               >
                 <div class="card-media">
                   <img
@@ -1611,9 +1641,13 @@
             <h2 class="closing-title">
               Seu refúgio de calma e orientação segura, sempre à mão.
             </h2>
-            <button type="button" class="btn-gold open-auth-btn">
+            <a
+              href="../Conteudo/conteudo.html"
+              class="btn-gold"
+              id="closingPrimaryCta"
+            >
               Quero encontrar meu colo &nbsp;→
-            </button>
+            </a>
 
             <div class="saved-bar" role="region" aria-label="Guias salvos">
               <svg width="22" height="22" viewBox="0 0 24 24">
@@ -1629,7 +1663,11 @@
                 Você guardou <strong>2 guias</strong> nesta visita. Crie sua
                 conta gratuita para mantê-los salvos em qualquer dispositivo.
               </p>
-              <button type="button" class="btn-primary open-auth-btn">
+              <button
+                type="button"
+                class="btn-primary open-auth-btn"
+                id="savedBarActionBtn"
+              >
                 Guardar minha lista
               </button>
             </div>
@@ -1643,7 +1681,7 @@
           <img src="../LogoHorizontal.png" alt="Colo" class="footer-logo" />
         </a>
         <nav class="footer-links" aria-label="Links institucionais">
-          <a href="#compromisso">Sobre nós</a>
+          <a href="../sobre nós/sobrenos.html">Sobre nós</a>
           <a href="#compromisso">Privacidade</a>
           <a href="#compromisso">Termos de uso</a>
           <a href="../comunidade/comunidade.html">Precisa de ajuda?</a>
@@ -1840,7 +1878,7 @@
           </p>
 
           <div class="auth-notice-actions">
-            <a href="cadastro.html" class="btn-primary">
+            <a href="../Login/Login.html" class="btn-primary">
               Criar conta gratuita &nbsp;→
             </a>
             <button type="button" class="btn-outline" id="dismissAuthModalBtn">
@@ -1853,11 +1891,61 @@
 
     <script>
       (function () {
+        function isUsuarioLogado() {
+          return Boolean(localStorage.getItem("colo_usuario_logado"));
+        }
+
+        function atualizarInterfaceAutenticacao() {
+          const logado = isUsuarioLogado();
+          const navAuthArea = document.getElementById("navAuthArea");
+          const trilhaBanner = document.getElementById("trilhaBanner");
+          const closingPrimaryCta =
+            document.getElementById("closingPrimaryCta");
+          const savedBarActionBtn =
+            document.getElementById("savedBarActionBtn");
+
+          if (logado) {
+            if (navAuthArea) {
+              navAuthArea.innerHTML = `
+                <a href="../MeuPerfil/Perfil.html" class="btn-profile">
+                  <img
+                    src="../MeuPerfil/Marina40x40.png"
+                    alt="Foto de perfil"
+                    class="nav-avatar"
+                  />
+                  <span>Meu perfil</span>
+                </a>
+              `;
+            }
+
+            if (trilhaBanner) {
+              trilhaBanner.innerHTML = `
+                <p>
+                  Todos os passos e leituras da sua trajetória estão desbloqueados. Explore no seu ritmo.
+                </p>
+                <a href="../Conteudo/conteudo.html" class="btn-primary">
+                  Explorar biblioteca completa &nbsp;→
+                </a>
+              `;
+            }
+
+            if (closingPrimaryCta) {
+              closingPrimaryCta.textContent = "Explorar conteúdos completos →";
+            }
+
+            if (savedBarActionBtn) {
+              const linkBiblioteca = document.createElement("a");
+              linkBiblioteca.href = "../Conteudo/conteudo.html";
+              linkBiblioteca.className = "btn-primary";
+              linkBiblioteca.textContent = "Ver meus conteúdos";
+              savedBarActionBtn.replaceWith(linkBiblioteca);
+            }
+          }
+        }
+
         const DEFAULT_EMPATHY =
           "Escolha como você está se sentindo hoje ou explore abaixo leituras importantes e curiosidades selecionadas para você.";
 
-        // Cada card possui locked explicitamente definido (true/false),
-        // garantindo que cards bloqueados permaneçam bloqueados em TODAS as categorias.
         const moods = {
           exausto: {
             empathy:
@@ -1943,6 +2031,15 @@
                   "REVISADO · SOCIEDADE BRASILEIRA DE PSICOLOGIA · 3 MIN",
                 title: "Microdescansos possíveis em dias de sono picado",
                 desc: "Quando dormir horas seguidas não é realidade, pequenas janelas de recuperação ajudam o corpo a atravessar o dia.",
+                intro:
+                  "Nos primeiros meses, o sono fragmentado impede ciclos profundos contínuos. Aproveitar pequenas janelas de repouso horizontal reduz a fadiga acumulada.",
+                pontosTitulo: "Como aproveitar janelas curtas de descanso",
+                pontos: [
+                  "Deite-se por 15 a 20 minutos durante uma soneca diurna do bebê, mesmo que você não consiga adormecer profundamente.",
+                  "Reduza o brilho das telas à noite para facilitar voltar a dormir após as mamadas ou trocas da madrugada.",
+                  "Combine turnos curtos de cuidado com quem divide a rotina para garantir ao menos um bloco contínuo de sono.",
+                ],
+                checklist: null,
               },
               {
                 id: "exausto-5",
@@ -1954,6 +2051,15 @@
                 fonteModal: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 4 MIN",
                 title: "Como pedir ajuda específica sem sentir que incomoda",
                 desc: "Pedidos diretos como 'pode segurar o bebê por 20 minutos enquanto tomo banho?' facilitam o apoio de quem quer ajudar.",
+                intro:
+                  "Muitas pessoas próximas querem ajudar, mas não sabem exatamente o que fazer. Pedidos claros e objetivos transformam boas intenções em alívio real.",
+                pontosTitulo: "Pedidos práticos que funcionam no dia a dia",
+                pontos: [
+                  "Peça tarefas concretas: lavar a louça do almoço, estender uma máquina de roupas ou trazer uma refeição pronta.",
+                  "Reserve os momentos de visita para que outra pessoa embale o bebê enquanto você toma banho ou descansa.",
+                  "Aceite apoio sem precisar organizar a casa antes de receber quem veio ajudar.",
+                ],
+                checklist: null,
               },
               {
                 id: "exausto-6",
@@ -1966,6 +2072,15 @@
                 title:
                   "Sinais de exaustão emocional no puerpério: quando buscar cuidado",
                 desc: "Saiba diferenciar o cansaço esperado das primeiras semanas dos sinais que pedem escuta acolhedora e suporte profissional.",
+                intro:
+                  "Oscilações de humor nos primeiros dias após o parto são comuns, mas tristeza persistente, angústia intensa ou sensação de desconexão merecem atenção acolhedora.",
+                pontosTitulo: "Sinais que merecem acolhimento profissional",
+                pontos: [
+                  "Choro frequente, desânimo profundo ou irritabilidade intensa que duram mais de duas semanas.",
+                  "Dificuldade de dormir mesmo quando o bebê está dormindo e alguém está cuidando dele.",
+                  "Converse com seu médico, enfermeiro da unidade de saúde ou psicólogo — cuidar de você também protege o bebê.",
+                ],
+                checklist: null,
               },
             ],
           },
@@ -2050,6 +2165,15 @@
                 fonteModal: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 4 MIN",
                 title: "Marcos de desenvolvimento sem comparações",
                 desc: "Entenda por que cada criança conquista habilidades em janelas amplas e como acompanhar com tranquilidade.",
+                intro:
+                  "Sentar, engatinhar e andar acontecem dentro de intervalos amplos de tempo. Comparar crianças da mesma idade costuma gerar ansiedade sem necessidade.",
+                pontosTitulo: "Como acompanhar o desenvolvimento com calma",
+                pontos: [
+                  "Observe a evolução contínua do próprio bebê ao longo das semanas, e não um marco isolado em data fixa.",
+                  "Ofereça estímulos simples no dia a dia: conversa, contato visual, chão seguro e liberdade de movimento.",
+                  "Use a Caderneta da Criança nas consultas de rotina para tirar dúvidas sobre cada fase.",
+                ],
+                checklist: null,
               },
               {
                 id: "duvidas-5",
@@ -2062,6 +2186,15 @@
                   "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 4 MIN",
                 title: "Engasgo ou reflexo de GAG: como reconhecer com calma",
                 desc: "Saiba diferenciar a proteção natural da língua durante a introdução alimentar dos sinais reais de obstrução.",
+                intro:
+                  "No início da introdução alimentar, o reflexo de GAG empurra o alimento de volta para a frente da boca para proteger a via aérea. Ele faz parte do aprendizado.",
+                pontosTitulo: "Diferenças importantes para observar",
+                pontos: [
+                  "No reflexo de GAG, o bebê faz careta, tosse ou empurra o alimento com a língua, mantendo a respiração e a cor normal.",
+                  "No engasgo real, há silêncio súbito, dificuldade para respirar ou mudança na cor dos lábios — situação que exige manobra de desengasgo.",
+                  "Mantenha o bebê sempre sentado ereto, sem distrações, e ofereça alimentos em consistência e cortes seguros.",
+                ],
+                checklist: null,
               },
               {
                 id: "duvidas-6",
@@ -2073,6 +2206,15 @@
                 fonteModal: "REVISADO · CADERNETA DA CRIANÇA · 3 MIN",
                 title: "Despertares noturnos: o que é esperado em cada idade",
                 desc: "Entenda como funciona o ciclo de sono infantil e por que acordar à noite faz parte da maturação neurológica.",
+                intro:
+                  "Os ciclos de sono dos bebês são mais curtos que os dos adultos. Pequenos despertares entre um ciclo e outro são fisiológicos e diminuem gradualmente com o amadurecimento.",
+                pontosTitulo: "O que ajuda nas noites de despertar",
+                pontos: [
+                  "Mantenha o ambiente escuro e silencioso durante os atendimentos noturnos para sinalizar que ainda é hora de dormir.",
+                  "Aguarde alguns segundos antes de intervir imediatamente, pois o bebê pode estar apenas mudando de fase de sono.",
+                  "Estabeleça um ritual noturno curto e previsível com banho morno, luz baixa e acolhimento.",
+                ],
+                checklist: null,
               },
             ],
           },
@@ -2155,6 +2297,15 @@
                 fonteModal: "REVISADO · CADERNETA DA CRIANÇA · 3 MIN",
                 title: "Divisão visível de tarefas na rotina da casa",
                 desc: "Combinar responsabilidades fixas evita que uma única pessoa precise lembrar e gerenciar tudo.",
+                intro:
+                  "Além do esforço físico, gerenciar mentalmente horários, compras e consultas consome muita energia. Tornar as responsabilidades visíveis alivia a carga mental.",
+                pontosTitulo: "Como dividir sem desgaste",
+                pontos: [
+                  "Defina donos claros para rotinas fixas, como banho do bebê, esterilização de itens ou organização da bolsa de passeio.",
+                  "Mantenha uma lista compartilhada na geladeira ou no celular para reposição de fraldas e itens básicos.",
+                  "Reavalie os combinados a cada nova fase do bebê.",
+                ],
+                checklist: null,
               },
               {
                 id: "org-5",
@@ -2166,6 +2317,15 @@
                 fonteModal: "REVISADO · CADERNETA DA CRIANÇA · 4 MIN",
                 title: "Pasta única de consultas, vacinas e receitas",
                 desc: "Centralize todos os documentos médicos do bebê em um único lugar físico e digital para consultas sem pressa.",
+                intro:
+                  "Ter a Caderneta da Criança, cartões e exames reunidos evita correria antes das consultas e facilita qualquer atendimento de urgência.",
+                pontosTitulo: "O que manter sempre junto",
+                pontos: [
+                  "Caderneta da Criança atualizada com registros de peso, estatura e vacinas.",
+                  "Cartão do SUS ou convênio, documento do bebê e receitas médicas recentes.",
+                  "Uma foto atualizada do cartão de vacinas salva em uma pasta favorita no celular.",
+                ],
+                checklist: null,
               },
               {
                 id: "org-6",
@@ -2177,21 +2337,27 @@
                 fonteModal: "REVISADO · MINISTÉRIO DA SAÚDE · 4 MIN",
                 title: "Cardápio base da semana para nutrir quem cuida",
                 desc: "Combinações simples e congeláveis para garantir refeições nutritivas mesmo nos dias mais corridos.",
+                intro:
+                  "Cuidar exige energia física e mental. Ter bases prontas na geladeira ou no congelador garante refeições completas em poucos minutos.",
+                pontosTitulo: "Estratégias simples para a cozinha",
+                pontos: [
+                  "Prepare porções extras de arroz, feijão e proteínas desfiadas para congelar em potes individuais.",
+                  "Deixe frutas lavadas e castanhas ou lanches saudáveis visíveis para comer com uma mão só.",
+                  "Priorize comida de verdade e hidratação constante ao longo do dia.",
+                ],
+                checklist: null,
               },
             ],
           },
         };
 
-        // Seleção exibida quando nenhuma categoria de humor está selecionada:
-        // Usa os mesmos estados locked (3 desbloqueados + 3 bloqueados),
-        // sem nunca inverter o bloqueio ao clicar em uma categoria!
         const curatedDefaultCards = [
-          moods.exausto.cards[0], // unlocked
-          moods.duvidas.cards[0], // unlocked
-          moods.organizacao.cards[0], // unlocked
-          moods.exausto.cards[3], // locked
-          moods.duvidas.cards[3], // locked
-          moods.organizacao.cards[3], // locked
+          moods.exausto.cards[0],
+          moods.duvidas.cards[0],
+          moods.organizacao.cards[0],
+          moods.exausto.cards[3],
+          moods.duvidas.cards[3],
+          moods.organizacao.cards[3],
         ];
 
         const guiasPorFaseConteudos = {
@@ -2253,6 +2419,54 @@
               "Roupas confortáveis com abertura frontal e itens de higiene para quem vai parir",
             ],
           },
+          "fase-plano-parto": {
+            imagem: "imagens/PlanoDeParto.jpeg",
+            fonteModal: "REVISADO · MINISTÉRIO DA SAÚDE · 5 MIN",
+            titulo: "Plano de parto e acolhimento na maternidade",
+            intro:
+              "O plano de parto é um documento simples onde você registra suas preferências para o trabalho de parto, o nascimento e os primeiros cuidados com o bebê, facilitando o diálogo com a equipe de saúde.",
+            pontosTitulo: "Pontos importantes para incluir e conversar",
+            pontos: [
+              "Direito garantido por lei a um acompanhante de sua livre escolha durante todo o trabalho de parto, parto e pós-parto.",
+              "Preferências sobre liberdade de movimento, alívio não farmacológico da dor, contato pele a pele imediato e amamentação na primeira hora.",
+              "Converse sobre seu plano nas consultas finais do pré-natal e visite a maternidade de referência com antecedência.",
+            ],
+            checklist: null,
+          },
+          "fase-preparando-casa": {
+            imagem: "imagens/PreparandoCasaAntesDaChegada.jpeg",
+            fonteModal:
+              "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · CHECKLIST",
+            titulo: "Preparando a casa com calma antes da chegada",
+            intro:
+              "Preparar o lar não exige reformas nem excesso de objetos. O essencial é criar ambientes seguros, ventilados e funcionais para as trocas, o banho e o sono.",
+            pontosTitulo: "O que priorizar na organização dos ambientes",
+            pontos: [
+              "Posicione o berço longe de janelas, cortinas soltas e correntes diretas de vento.",
+              "Deixe os itens de troca organizados na altura confortável para evitar dor lombar.",
+            ],
+            checklistTitulo: "Checklist de organização da casa",
+            checklist: [
+              "Lavar roupinhas, lençóis e mantas do bebê com sabão neutro",
+              "Montar o berço com colchão firme e lençol bem ajustado",
+              "Organizar o cantinho de troca com fraldas, algodão e troca fácil",
+              "Higienizar a banheira e separar toalhas macias",
+            ],
+          },
+          "fase-sinais-parto": {
+            imagem: "imagens/SinaisDeParto.jpeg",
+            fonteModal: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 4 MIN",
+            titulo: "Sinais de trabalho de parto e quando ir ao hospital",
+            intro:
+              "Nas últimas semanas, contrações irregulares de treinamento são esperadas. Saber identificar os sinais de trabalho de parto ativo ajuda a ir para a maternidade no momento certo.",
+            pontosTitulo: "Sinais que indicam hora de ir para avaliação",
+            pontos: [
+              "Contrações rítmicas, dolorosas e progressivas (a cada 5 minutos, durando cerca de 1 minuto, por pelo menos 1 hora).",
+              "Perda de líquido claro ou esverdeado pela vagina (bolsa rota), mesmo sem contrações.",
+              "Sangramento vaginal ativo ou redução perceptível dos movimentos do bebê.",
+            ],
+            checklist: null,
+          },
           "fase-choro": {
             imagem: "imagens/FaseRecemNascido.jpg",
             fonteModal: "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 3 MIN",
@@ -2301,6 +2515,53 @@
             ],
             checklist: null,
           },
+          "fase-amamentacao": {
+            imagem: "imagens/Amamentação.jpeg",
+            fonteModal: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 4 MIN",
+            titulo: "Amamentação e pega confortável nos primeiros dias",
+            intro:
+              "A amamentação é um aprendizado mútuo entre quem amamenta e o bebê. Ajustar o posicionamento e a pega evita fissuras e favorece uma mamada eficiente.",
+            pontosTitulo: "Sinais de uma boa pega",
+            pontos: [
+              "Barriga do bebê encostada na sua barriga, com cabeça e tronco alinhados.",
+              "Boca bem aberta abocanhando grande parte da aréola, com lábio inferior virado para fora e queixo encostado na mama.",
+              "Amamentar não deve doer continuamente; se houver dor persistente ou fissuras, procure um banco de leite humano ou consultoria especializada.",
+            ],
+            checklist: null,
+          },
+          "fase-puericultura": {
+            imagem: "imagens/Puericultura.jpeg",
+            fonteModal: "REVISADO · CADERNETA DA CRIANÇA · CHECKLIST",
+            titulo: "Consultas de puericultura e vacinas iniciais",
+            intro:
+              "As consultas periódicas acompanham o ganho de peso, o crescimento, a amamentação e o calendário vacinal nos primeiros meses de vida.",
+            pontosTitulo: "Como aproveitar melhor cada consulta",
+            pontos: [
+              "Anote dúvidas sobre sono, mamadas, evacuações e comportamento ao longo da semana.",
+              "Mantenha o calendário básico de vacinação em dia pelo SUS ou rede privada.",
+            ],
+            checklistTitulo: "O que levar para a consulta",
+            checklist: [
+              "Caderneta da Criança e documento do bebê",
+              "2 fraldas extras, lenços/algodão e uma troca de roupa",
+              "Manta leve para cobrir o bebê durante o exame físico",
+              "Lista rápida de dúvidas anotadas no celular ou caderno",
+            ],
+          },
+          "fase-colicas": {
+            imagem: "imagens/Cólicas.jpeg",
+            fonteModal: "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 4 MIN",
+            titulo: "Cólicas, gases e saltos das primeiras semanas",
+            intro:
+              "O sistema digestivo do recém-nascido ainda está amadurecendo, o que pode causar desconfortos abdominais transitórios e períodos de maior sensibilidade.",
+            pontosTitulo: "Medidas suaves para aliviar o desconforto",
+            pontos: [
+              "Faça massagens circulares suaves no sentido horário na barriguinha e movimentos de 'bicicletinha' com as pernas.",
+              "Ofereça contato pele a pele ou compressa morna protegida sobre o abdômen.",
+              "Evite medicar por conta própria; converse com o pediatra se houver febre, vômitos persistentes ou sangue nas fezes.",
+            ],
+            checklist: null,
+          },
           "fase-rotina": {
             imagem: "imagens/FaseRotina.jpg",
             fonteModal: "REVISADO · ORGANIZAÇÃO MUNDIAL DA SAÚDE · 3 MIN",
@@ -2339,6 +2600,54 @@
               "Coloque o bebê de bruços por alguns minutos várias vezes ao dia enquanto estiver acordado e supervisionado.",
               "Deixe objetos simples e seguros a uma pequena distância para despertar a curiosidade de alcançar e rolar.",
               "Evite andadores: além de oferecerem risco de quedas, atrasam o equilíbrio natural.",
+            ],
+            checklist: null,
+          },
+          "fase-dentinhos": {
+            imagem: "../Conteudo/imagens/DenteDeLeite.png",
+            fonteModal: "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 3 MIN",
+            titulo: "Primeiros dentinhos: alívio e cuidados",
+            intro:
+              "A erupção dos primeiros dentes costuma começar por volta dos 6 meses, trazendo aumento de salivação e vontade de morder objetos.",
+            pontosTitulo: "Como aliviar com segurança",
+            pontos: [
+              "Ofereça mordedores limpos e resfriados na geladeira (nunca congelados).",
+              "Inicie a escovação assim que apontar o primeiro dente, usando escova macia e pequena quantidade de creme dental com flúor recomendada pelo dentista.",
+              "Evite géis anestésicos tópicos sem prescrição médica.",
+            ],
+            checklist: null,
+          },
+          "fase-casa-segura": {
+            imagem: "../Conteudo/imagens/Engatinhando.png",
+            fonteModal:
+              "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · CHECKLIST",
+            titulo: "Casa segura quando o bebê começa a engatinhar",
+            intro:
+              "Quando o bebê ganha mobilidade pelo chão, olhar os ambientes na altura dos olhos dele ajuda a prevenir acidentes domésticos.",
+            pontosTitulo: "Adaptações essenciais para explorar com liberdade",
+            pontos: [
+              "Mantenha produtos de limpeza, medicamentos e objetos pequenos sempre trancados ou em prateleiras altas.",
+              "Fixe móveis pesados na parede para evitar tombamentos.",
+            ],
+            checklistTitulo: "Checklist de prevenção na casa",
+            checklist: [
+              "Instalar protetores em todas as tomadas baixas",
+              "Colocar travas de segurança em gavetas e armários baixos",
+              "Instalar grades de proteção em escadas e redes em janelas",
+              "Retirar toalhas de mesa pendentes e fios soltos ao alcance",
+            ],
+          },
+          "fase-ansiedade-separacao": {
+            imagem: "imagens/AnsiedadeSeparação.jpeg",
+            fonteModal: "REVISADO · SOCIEDADE BRASILEIRA DE PSICOLOGIA · 4 MIN",
+            titulo: "Ansiedade de separação por volta dos 8 meses",
+            intro:
+              "Nessa fase, o bebê compreende que você continua existindo mesmo quando sai do quarto, o que pode gerar choro intenso nas despedidas.",
+            pontosTitulo: "Como atravessar essa fase com afeto",
+            pontos: [
+              "Sempre se despeça de forma breve e carinhosa — sair escondido aumenta a insegurança do bebê.",
+              "Brinque de 'achou!' cobrindo e descobrindo o rosto para ajudar o bebê a confiar que você sempre volta.",
+              "Mantenha a calma e transmita segurança ao deixá-lo com pessoas de confiança.",
             ],
             checklist: null,
           },
@@ -2384,6 +2693,48 @@
             ],
             checklist: null,
           },
+          "fase-transicao-berco": {
+            imagem: "imagens/TransiçãoDoBerço.jpeg",
+            fonteModal: "REVISADO · SOCIEDADE BRASILEIRA DE PEDIATRIA · 4 MIN",
+            titulo: "Transição do berço e rituais noturnos",
+            intro:
+              "A mudança do berço para a cama baixa costuma acontecer entre 1 ano e meio e 3 anos, especialmente quando a criança começa a tentar escalar as grades.",
+            pontosTitulo: "Como conduzir a transição com tranquilidade",
+            pontos: [
+              "Envolva a criança na escolha do lençol ou de um objeto de apego para a nova cama.",
+              "Garanta que todo o quarto esteja seguro caso ela acorde e levante durante a noite.",
+              "Mantenha exatamente o mesmo ritual noturno antes de dormir para preservar a sensação de previsibilidade.",
+            ],
+            checklist: null,
+          },
+          "fase-brincadeiras": {
+            imagem: "imagens/BrincadeirasSimples.jpeg",
+            fonteModal: "REVISADO · CADERNETA DA CRIANÇA · 5 MIN",
+            titulo: "Brincadeiras simples que fortalecem o vínculo",
+            intro:
+              "Brincar não exige brinquedos sofisticados: potes de plástico, colheres de pau, caixas de papelão e músicas com gestos estimulam criatividade e afeto.",
+            pontosTitulo: "Ideias práticas para o dia a dia",
+            pontos: [
+              "Empilhar potes, encaixar tampas e transferir objetos grandes entre recipientes.",
+              "Brincadeiras de faz de conta: dar comida para um boneco, imitar sons de animais e cantar cantigas.",
+              "Dedique 15 minutos diários de atenção plena, sem celular por perto.",
+            ],
+            checklist: null,
+          },
+          "fase-seletividade": {
+            imagem: "imagens/SeletividadeAlimentar.jpeg",
+            fonteModal: "REVISADO · MINISTÉRIO DA SAÚDE · 4 MIN",
+            titulo: "Seletividade alimentar aos 2 anos: como lidar",
+            intro:
+              "Por volta dos 2 anos, a redução no ritmo de crescimento e a busca por autonomia fazem muitas crianças recusarem alimentos que antes aceitavam bem.",
+            pontosTitulo: "Como manter a relação saudável com a comida",
+            pontos: [
+              "Continue oferecendo pequenas porções dos alimentos da família no prato sem forçar, premiar ou punir.",
+              "Envolva a criança em etapas simples, como lavar frutas ou escolher entre dois legumes.",
+              "Mantenha horários regulares para as refeições e evite substituir o almoço por excesso de leite ou ultraprocessados.",
+            ],
+            checklist: null,
+          },
         };
 
         let currentMood = null;
@@ -2401,13 +2752,23 @@
             "#guidesCarousel .bookmark-btn.saved",
           ).length;
           const total = savedCheckinIds.size + guideSavedCount;
-          document.getElementById("floatingSavedText").innerHTML =
-            total === 1
-              ? "Você guardou <strong>1 guia</strong> nesta visita. Crie sua conta gratuita para mantê-lo salvo em qualquer dispositivo."
-              : `Você guardou <strong>${total} guias</strong> nesta visita. Crie sua conta gratuita para mantê-los salvos em qualquer dispositivo.`;
+          const textEl = document.getElementById("floatingSavedText");
+
+          if (isUsuarioLogado()) {
+            textEl.innerHTML =
+              total === 1
+                ? "Você guardou <strong>1 guia</strong> na sua conta Colo para consultar sempre que precisar."
+                : `Você guardou <strong>${total} guias</strong> na sua conta Colo para consultar sempre que precisar.`;
+          } else {
+            textEl.innerHTML =
+              total === 1
+                ? "Você guardou <strong>1 guia</strong> nesta visita. Crie sua conta gratuita para mantê-lo salvo em qualquer dispositivo."
+                : `Você guardou <strong>${total} guias</strong> nesta visita. Crie sua conta gratuita para mantê-los salvos em qualquer dispositivo.`;
+          }
         }
 
         function renderCheckinCards() {
+          const logado = isUsuarioLogado();
           const empathyText = currentMood
             ? moods[currentMood].empathy
             : DEFAULT_EMPATHY;
@@ -2419,8 +2780,7 @@
           checkinCarousel.innerHTML = "";
 
           cardsList.forEach((item) => {
-            // Usa sempre a propriedade item.locked para manter bloqueio consistente em todas as categorias
-            const isLocked = Boolean(item.locked);
+            const isLocked = logado ? false : Boolean(item.locked);
             const isSaved = savedCheckinIds.has(item.id);
 
             const article = document.createElement("article");
@@ -2479,7 +2839,7 @@
 
               article.addEventListener("click", () => {
                 if (!checkinArrastou) {
-                  abrirModalLeitura(item);
+                  abrirModalLeitura({ ...item, locked: false });
                 }
               });
             } else {
@@ -2495,6 +2855,57 @@
 
           checkinCarousel.scrollLeft = 0;
           requestAnimationFrame(atualizarSetasCheckin);
+        }
+
+        function liberarCardsPorFaseSeLogado() {
+          if (!isUsuarioLogado()) return;
+
+          document
+            .querySelectorAll(
+              '#guidesCarousel .article-card[data-locked="true"]',
+            )
+            .forEach((card) => {
+              card.classList.remove("article-card--locked");
+              card.removeAttribute("data-locked");
+
+              const media = card.querySelector(".card-media");
+              const pill = media
+                ? media.querySelector(".card-exclusive-pill")
+                : null;
+              if (pill) {
+                const bookmarkBtn = document.createElement("button");
+                bookmarkBtn.type = "button";
+                bookmarkBtn.className = "bookmark-btn card-float-save";
+                bookmarkBtn.setAttribute("aria-label", "Salvar guia");
+                bookmarkBtn.innerHTML = `
+                  <svg width="18" height="18" viewBox="0 0 24 24">
+                    <path
+                      d="M6 3.5H18V21L12 17L6 21V3.5Z"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                `;
+                bookmarkBtn.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  bookmarkBtn.classList.toggle("saved");
+                  updateSavedCounter();
+                });
+                pill.replaceWith(bookmarkBtn);
+              }
+
+              const actionBtn = card.querySelector(".card-body .btn-outline");
+              if (actionBtn) {
+                actionBtn.classList.remove("open-library-modal");
+                const guideId = card.getAttribute("data-guide-id");
+                if (guideId) {
+                  actionBtn.setAttribute("data-open-guide", guideId);
+                }
+                const label =
+                  card.getAttribute("data-unlocked-label") || "Ler prévia";
+                actionBtn.innerHTML = `${label} &nbsp;→`;
+              }
+            });
         }
 
         // Controle do Carrossel do Check-in Emocional
@@ -2606,7 +3017,6 @@
           checkinCarousel.scrollLeft = checkinScrollStart - walk;
         });
 
-        // Troca de tópico no Check-in (permite desmarcar e voltar ao padrão)
         document.querySelectorAll(".checkin-pills .pill").forEach((pill) => {
           pill.addEventListener("click", () => {
             const clickedMood = pill.dataset.mood;
@@ -2808,7 +3218,7 @@
         );
 
         function abrirModalLeitura(dados) {
-          if (!dados || dados.locked) return;
+          if (!dados || (dados.locked && !isUsuarioLogado())) return;
 
           const readingModalCard = readingModal.querySelector(
             ".reading-modal-card",
@@ -2903,7 +3313,10 @@
           card.addEventListener("click", (e) => {
             if (e.target.closest(".bookmark-btn") || guidesArrastou) return;
 
-            if (card.getAttribute("data-locked") === "true") {
+            if (
+              card.getAttribute("data-locked") === "true" &&
+              !isUsuarioLogado()
+            ) {
               abrirModalCadastro("biblioteca");
               return;
             }
@@ -2948,7 +3361,7 @@
         });
 
         // =========================================
-        // MODAL 3: AVISO DE CADASTRO (X E CONTINUAR EXPLORANDO)
+        // MODAL 3: AVISO DE CADASTRO / LOGIN
         // =========================================
         const authModal = document.getElementById("coloModal");
 
@@ -2990,6 +3403,7 @@
           )
           .forEach((btn) => {
             btn.addEventListener("click", (e) => {
+              if (isUsuarioLogado()) return;
               e.stopPropagation();
               abrirModalCadastro("biblioteca");
             });
@@ -3036,7 +3450,7 @@
           .querySelectorAll('a[href*="conteudo.html"]')
           .forEach((link) => {
             link.addEventListener("click", (e) => {
-              if (!localStorage.getItem("colo_usuario_logado")) {
+              if (!isUsuarioLogado()) {
                 e.preventDefault();
                 abrirModalCadastro("conteudos");
               }
@@ -3045,10 +3459,7 @@
 
         // Abre automaticamente o aviso se vier redirecionado de conteudo.html (?aviso=conteudos)
         const urlParams = new URLSearchParams(window.location.search);
-        if (
-          urlParams.get("aviso") === "conteudos" &&
-          !localStorage.getItem("colo_usuario_logado")
-        ) {
+        if (urlParams.get("aviso") === "conteudos" && !isUsuarioLogado()) {
           abrirModalCadastro("conteudos");
           if (window.history && window.history.replaceState) {
             const cleanUrl = window.location.pathname + window.location.hash;
@@ -3056,7 +3467,9 @@
           }
         }
 
-        // Inicializa os cards do check-in e o contador de guias salvos
+        // Atualiza estado de login, libera os cards e inicializa os carrosséis
+        atualizarInterfaceAutenticacao();
+        liberarCardsPorFaseSeLogado();
         renderCheckinCards();
         updateSavedCounter();
       })();

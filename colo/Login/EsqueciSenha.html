@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperar senha • Colo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper auth-page-wrapper">
+      <!-- CABEÇALHO -->
+      <header class="navbar">
+        <a
+          class="logo-group"
+          href="../Início/Inicio.html"
+          aria-label="Colo - início"
+        >
+          <img src="../LogoHorizontal.png" alt="Logo Colo" class="logo-img" />
+          <span class="logo-subtitle">Cuidado para<br />quem cuida</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="../Início/Inicio.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Início</span>
+          </a>
+          <a href="../comunidade/comunidade.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              ></path>
+            </svg>
+            <span>Comunidade</span>
+          </a>
+          <a href="../Conteudo/conteudo.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Conteúdos</span>
+          </a>
+          <a href="../sobre nós/sobrenos.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              ></path>
+            </svg>
+            <span>Sobre nós</span>
+          </a>
+        </nav>
+
+        <a href="Login.html" class="btn-outline">Entrar</a>
+      </header>
+
+      <!-- CONTEÚDO PRINCIPAL DE RECUPERAÇÃO DE SENHA -->
+      <main class="auth-main">
+        <div class="auth-container">
+          <!-- CARD DE ACOLHIMENTO (ESQUERDA) -->
+          <section
+            class="auth-welcome-card"
+            aria-label="Boas-vindas à plataforma Colo"
+          >
+            <span class="auth-welcome-eyebrow">UM COLO DIGITAL PARA VOCÊ</span>
+
+            <div class="auth-brand-showcase">
+              <img
+                src="../Início/imagens/a0bcedee-8f17-47d9-bb68-b8d47f937f84.png"
+                alt="Colo — Cuidado para quem cuida"
+                class="auth-brand-logo auth-brand-logo--full"
+              />
+            </div>
+
+            <p class="auth-welcome-desc">
+              Trocas reais. Informação confiável. Uma comunidade sem
+              julgamentos.
+            </p>
+          </section>
+
+          <!-- FORMULÁRIO DE RECUPERAÇÃO (DIREITA) -->
+          <section class="auth-form-panel" aria-labelledby="recoveryHeading">
+            <header class="auth-form-header">
+              <h1 id="recoveryHeading" class="auth-title auth-title--recovery">
+                Esqueceu a senha?
+              </h1>
+              <p class="auth-subtitle">
+                Acontece. Vamos ajudar você a voltar para a sua rede.
+              </p>
+            </header>
+
+            <form
+              id="recoveryForm"
+              class="auth-form auth-form--recovery"
+              novalidate
+            >
+              <div class="auth-field">
+                <label for="recoveryEmail" class="auth-label">E-mail</label>
+                <div class="auth-input-box">
+                  <input
+                    type="email"
+                    id="recoveryEmail"
+                    name="email"
+                    class="auth-input"
+                    placeholder="voce@exemplo.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <p
+                class="auth-feedback"
+                id="recoveryFeedback"
+                role="alert"
+                aria-live="polite"
+              ></p>
+
+              <button type="submit" class="btn-primary auth-submit-btn">
+                Enviar link de recuperação &nbsp;→
+              </button>
+
+              <div
+                class="auth-recovery-box"
+                id="recoveryInfoBox"
+                role="status"
+                aria-live="polite"
+              >
+                <p id="recoveryInfoText">
+                  O link será enviado ao e-mail cadastrado e terá validade de 30
+                  minutos. Confira também a caixa de spam.
+                </p>
+              </div>
+
+              <div class="auth-back-row">
+                <a href="Login.html" class="auth-back-btn">
+                  ← &nbsp;Voltar para entrar
+                </a>
+              </div>
+
+              <div class="auth-bottom-links">
+                <p class="auth-help-prompt">
+                  Precisa de ajuda?
+                  <a href="../sobre nós/sobrenos.html" class="auth-help-link"
+                    >Fale com a Colo</a
+                  >
+                </p>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const form = document.getElementById("recoveryForm");
+        const emailInput = document.getElementById("recoveryEmail");
+        const feedback = document.getElementById("recoveryFeedback");
+        const infoBox = document.getElementById("recoveryInfoBox");
+        const infoText = document.getElementById("recoveryInfoText");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          feedback.textContent = "";
+          feedback.classList.remove("visivel");
+
+          const email = emailInput.value.trim();
+
+          if (!email || !email.includes("@")) {
+            feedback.textContent =
+              "Por favor, informe um endereço de e-mail válido.";
+            feedback.classList.add("visivel");
+            emailInput.focus();
+            return;
+          }
+
+          infoBox.classList.add("enviado");
+          infoText.innerHTML =
+            "<strong>Link enviado!</strong> Enviamos as instruções de redefinição para <strong>" +
+            email.replace(/[<>&"']/g, "") +
+            "</strong>. O link expira em 30 minutos — confira também a caixa de spam.";
+        });
+      })();
+    </script>
+  </body>
+</html>

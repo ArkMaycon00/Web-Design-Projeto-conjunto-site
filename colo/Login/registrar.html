@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar conta • Colo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper auth-page-wrapper">
+      <!-- CABEÇALHO -->
+      <header class="navbar">
+        <a
+          class="logo-group"
+          href="../Início/Inicio.html"
+          aria-label="Colo - início"
+        >
+          <img src="../LogoHorizontal.png" alt="Logo Colo" class="logo-img" />
+          <span class="logo-subtitle">Cuidado para<br />quem cuida</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="../Início/Inicio.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Início</span>
+          </a>
+          <a href="../comunidade/comunidade.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              ></path>
+            </svg>
+            <span>Comunidade</span>
+          </a>
+          <a href="../Conteudo/conteudo.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Conteúdos</span>
+          </a>
+          <a href="../sobre nós/sobrenos.html" class="nav-item">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              ></path>
+            </svg>
+            <span>Sobre nós</span>
+          </a>
+        </nav>
+
+        <a href="Login.html" class="btn-outline">Entrar</a>
+      </header>
+
+      <!-- CONTEÚDO PRINCIPAL DE CADASTRO -->
+      <main class="auth-main">
+        <div class="auth-container">
+          <!-- CARD DE ACOLHIMENTO (ESQUERDA) -->
+          <section
+            class="auth-welcome-card"
+            aria-label="Boas-vindas à plataforma Colo"
+          >
+            <span class="auth-welcome-eyebrow">UM COLO DIGITAL PARA VOCÊ</span>
+
+            <div class="auth-brand-showcase">
+              <img
+                src="../Início/imagens/a0bcedee-8f17-47d9-bb68-b8d47f937f84.png"
+                alt="Colo — Cuidado para quem cuida"
+                class="auth-brand-logo auth-brand-logo--full"
+              />
+            </div>
+
+            <p class="auth-welcome-desc">
+              Trocas reais. Informação confiável. Uma comunidade sem
+              julgamentos.
+            </p>
+          </section>
+
+          <!-- FORMULÁRIO DE CADASTRO (DIREITA) -->
+          <section class="auth-form-panel" aria-labelledby="registerHeading">
+            <header class="auth-form-header">
+              <h1 id="registerHeading" class="auth-title auth-title--register">
+                Vamos cuidar juntos?
+              </h1>
+              <p class="auth-subtitle">
+                Crie sua conta gratuita. A gente se acolhe por aqui.
+              </p>
+            </header>
+
+            <form id="registerForm" class="auth-form" novalidate>
+              <div class="auth-field">
+                <label for="registerNome" class="auth-label"
+                  >Como você quer ser chamado?</label
+                >
+                <div class="auth-input-box">
+                  <input
+                    type="text"
+                    id="registerNome"
+                    name="nome"
+                    class="auth-input"
+                    placeholder="Seu nome"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label for="registerEmail" class="auth-label">E-mail</label>
+                <div class="auth-input-box">
+                  <input
+                    type="email"
+                    id="registerEmail"
+                    name="email"
+                    class="auth-input"
+                    placeholder="voce@exemplo.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label for="registerSenha" class="auth-label">Senha</label>
+                <div class="auth-input-box auth-input-box--password">
+                  <input
+                    type="password"
+                    id="registerSenha"
+                    name="senha"
+                    class="auth-input"
+                    placeholder="Crie uma senha segura"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="auth-toggle-pass"
+                    id="toggleRegisterSenha"
+                    aria-label="Mostrar senha"
+                  >
+                    Mostrar
+                  </button>
+                </div>
+                <p class="auth-field-hint">
+                  Use ao menos 8 caracteres, incluindo letras e números.
+                </p>
+              </div>
+
+              <label class="auth-terms">
+                <input
+                  type="checkbox"
+                  id="aceitoTermos"
+                  name="termos"
+                  required
+                />
+                <span>
+                  Li e aceito os
+                  <a href="../sobre nós/sobrenos.html" class="auth-terms-link"
+                    >Termos de uso</a
+                  >
+                  e a
+                  <a href="../sobre nós/sobrenos.html" class="auth-terms-link"
+                    >Política de privacidade</a
+                  >.
+                </span>
+              </label>
+
+              <p
+                class="auth-feedback"
+                id="registerFeedback"
+                role="alert"
+                aria-live="polite"
+              ></p>
+
+              <button type="submit" class="btn-primary auth-submit-btn">
+                Criar minha conta &nbsp;→
+              </button>
+
+              <div class="auth-divider" aria-hidden="true">
+                <span>ou</span>
+              </div>
+
+              <button
+                type="button"
+                class="auth-google-btn"
+                id="btnGoogleRegister"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="#4285F4"
+                    d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+                  />
+                </svg>
+                <span>Continuar com Google</span>
+              </button>
+
+              <p class="auth-privacy-note">
+                Seus dados são protegidos. Você controla o que compartilha.
+              </p>
+
+              <div class="auth-bottom-links">
+                <p class="auth-register-prompt">
+                  Já faz parte?
+                  <a href="Login.html" class="auth-link-inline">Entrar</a>
+                </p>
+                <p class="auth-help-prompt auth-help-prompt--purple">
+                  Precisa de ajuda?
+                  <a
+                    href="../sobre nós/sobrenos.html"
+                    class="auth-help-link auth-help-link--purple"
+                    >Fale com a Colo.</a
+                  >
+                </p>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const form = document.getElementById("registerForm");
+        const nomeInput = document.getElementById("registerNome");
+        const emailInput = document.getElementById("registerEmail");
+        const senhaInput = document.getElementById("registerSenha");
+        const termosInput = document.getElementById("aceitoTermos");
+        const toggleBtn = document.getElementById("toggleRegisterSenha");
+        const feedback = document.getElementById("registerFeedback");
+        const googleBtn = document.getElementById("btnGoogleRegister");
+
+        // Alternar visibilidade da senha
+        toggleBtn.addEventListener("click", () => {
+          const mostrando = senhaInput.type === "text";
+          senhaInput.type = mostrando ? "password" : "text";
+          toggleBtn.textContent = mostrando ? "Mostrar" : "Ocultar";
+          toggleBtn.setAttribute(
+            "aria-label",
+            mostrando ? "Mostrar senha" : "Ocultar senha",
+          );
+        });
+
+        function mostrarErro(mensagem, campo) {
+          feedback.textContent = mensagem;
+          feedback.classList.add("visivel");
+          if (campo) campo.focus();
+        }
+
+        function concluirCadastro(nome, email) {
+          localStorage.setItem(
+            "colo_usuario_logado",
+            JSON.stringify({
+              nome,
+              email,
+              autenticadoEm: new Date().toISOString(),
+            }),
+          );
+          window.location.href = "../Conteudo/conteudo.html";
+        }
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          feedback.textContent = "";
+          feedback.classList.remove("visivel");
+
+          const nome = nomeInput.value.trim();
+          const email = emailInput.value.trim();
+          const senha = senhaInput.value;
+
+          if (nome.length < 2) {
+            mostrarErro(
+              "Informe como você gostaria de ser chamado(a).",
+              nomeInput,
+            );
+            return;
+          }
+
+          if (!email || !email.includes("@")) {
+            mostrarErro("Por favor, informe um e-mail válido.", emailInput);
+            return;
+          }
+
+          const temLetra = /[A-Za-zÀ-ÿ]/.test(senha);
+          const temNumero = /\d/.test(senha);
+          if (senha.length < 8 || !temLetra || !temNumero) {
+            mostrarErro(
+              "A senha precisa ter ao menos 8 caracteres, incluindo letras e números.",
+              senhaInput,
+            );
+            return;
+          }
+
+          if (!termosInput.checked) {
+            mostrarErro(
+              "Aceite os Termos de uso e a Política de privacidade para continuar.",
+              termosInput,
+            );
+            return;
+          }
+
+          concluirCadastro(nome, email);
+        });
+
+        googleBtn.addEventListener("click", () => {
+          concluirCadastro("Marina Silva", "marina.silva@exemplo.com");
+        });
+      })();
+    </script>
+  </body>
+</html>
