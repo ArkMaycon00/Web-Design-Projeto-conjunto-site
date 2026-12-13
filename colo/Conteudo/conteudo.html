@@ -682,6 +682,32 @@
             <div class="modal-checklist-items" id="modalChecklistItems"></div>
           </div>
 
+          <!-- Caixa de Avaliação de 1 a 5 Estrelas -->
+          <div class="modal-rating-box" id="modalRatingBox">
+            <h4 class="modal-rating-title">Essa leitura te ajudou?</h4>
+            <p class="modal-rating-subtitle">
+              Sua nota ajusta as próximas recomendações no seu perfil
+            </p>
+            <div class="rating-stars" id="ratingStars" role="radiogroup" aria-label="Avaliar leitura de 1 a 5 estrelas">
+              <button type="button" class="star-btn" data-nota="1" aria-label="1 estrela">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-btn" data-nota="2" aria-label="2 estrelas">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-btn" data-nota="3" aria-label="3 estrelas">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-btn" data-nota="4" aria-label="4 estrelas">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-btn" data-nota="5" aria-label="5 estrelas">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
+            <span class="rating-feedback" id="ratingFeedback">Toque em uma estrela para avaliar</span>
+          </div>
+
           <div class="modal-footer">
             <button class="btn-primary" id="modalDoneBtn">
               Concluir leitura
@@ -1267,6 +1293,156 @@
           fecharLeitura();
         }
       });
+      // 7. Sistema de Avaliação (1 a 5) + Algoritmo de Afinidade do Usuário
+      const STORAGE_AVALIACOES = "colo_avaliacoes";
+      const STORAGE_AFINIDADES = "colo_afinidades_usuario";
+
+      const mensagensNota = {
+        1: "1/5 — Pouco relevante para o meu momento",
+        2: "2/5 — Razoável, mas busco outro foco",
+        3: "3/5 — Leitura útil e informativa",
+        4: "4/5 — Gostei bastante! Muito acolhedor",
+        5: "5/5 — Essencial! Quero mais conteúdos assim",
+      };
+
+      const botoesEstrela = document.querySelectorAll("#ratingStars .star-btn");
+      const ratingFeedback = document.getElementById("ratingFeedback");
+      let leituraAtualId = null;
+
+      function obterAvaliacoes() {
+        return JSON.parse(localStorage.getItem(STORAGE_AVALIACOES)) || {};
+      }
+
+      function recalcularPerfilAfinidades() {
+        const avaliacoes = obterAvaliacoes();
+        const somaPorCategoria = {};
+        const contagemPorCategoria = {};
+
+        Object.entries(avaliacoes).forEach(([idLeitura, dadosAvaliacao]) => {
+          const cardEl = document.querySelector(`[data-id="${idLeitura}"]`);
+          const categoriasStr = cardEl
+            ? cardEl.getAttribute("data-categoria") || "guias"
+            : "guias";
+
+          const categorias = categoriasStr.split(" ").filter(Boolean);
+          categorias.forEach((cat) => {
+            somaPorCategoria[cat] =
+              (somaPorCategoria[cat] || 0) + dadosAvaliacao.nota;
+            contagemPorCategoria[cat] = (contagemPorCategoria[cat] || 0) + 1;
+          });
+        });
+
+        const perfilAfinidade = Object.keys(somaPorCategoria)
+          .map((cat) => ({
+            categoria: cat,
+            media: Number(
+              (somaPorCategoria[cat] / contagemPorCategoria[cat]).toFixed(2)
+            ),
+            totalAvaliacoes: contagemPorCategoria[cat],
+          }))
+          .sort((a, b) => b.media - a.media);
+
+        localStorage.setItem(
+          STORAGE_AFINIDADES,
+          JSON.stringify(perfilAfinidade)
+        );
+      }
+
+      function renderizarEstrelas(notaAtiva, notaHover = 0) {
+        botoesEstrela.forEach((btn) => {
+          const valor = Number(btn.getAttribute("data-nota"));
+          btn.classList.toggle("ativa", valor <= notaAtiva);
+          btn.classList.toggle(
+            "preview",
+            notaHover > 0 && valor <= notaHover && valor > notaAtiva
+          );
+        });
+      }
+
+      function atualizarSelosNosCards() {
+        const avaliacoes = obterAvaliacoes();
+
+        document.querySelectorAll("[data-id]").forEach((elemento) => {
+          const id = elemento.getAttribute("data-id");
+          const metaEl =
+            elemento.querySelector(".meta-info") ||
+            elemento.querySelector(".guide-text h4");
+          if (!metaEl) return;
+
+          const seloAntigo = metaEl.querySelector(".card-rating-badge");
+          if (seloAntigo) seloAntigo.remove();
+
+          if (avaliacoes[id]) {
+            const badge = document.createElement("span");
+            badge.className = "card-rating-badge";
+            badge.textContent = `★ ${avaliacoes[id].nota}/5`;
+            metaEl.appendChild(badge);
+          }
+        });
+      }
+
+      botoesEstrela.forEach((btn) => {
+        const nota = Number(btn.getAttribute("data-nota"));
+
+        btn.addEventListener("mouseenter", () => {
+          const avaliacoes = obterAvaliacoes();
+          const notaSalva =
+            leituraAtualId && avaliacoes[leituraAtualId]
+              ? avaliacoes[leituraAtualId].nota
+              : 0;
+          renderizarEstrelas(notaSalva, nota);
+          ratingFeedback.textContent = mensagensNota[nota];
+        });
+
+        btn.addEventListener("mouseleave", () => {
+          const avaliacoes = obterAvaliacoes();
+          const notaSalva =
+            leituraAtualId && avaliacoes[leituraAtualId]
+              ? avaliacoes[leituraAtualId].nota
+              : 0;
+          renderizarEstrelas(notaSalva, 0);
+          ratingFeedback.textContent = notaSalva
+            ? mensagensNota[notaSalva]
+            : "Toque em uma estrela para avaliar";
+        });
+
+        btn.addEventListener("click", () => {
+          if (!leituraAtualId) return;
+          const avaliacoes = obterAvaliacoes();
+          const cardEl = document.querySelector(`[data-id="${leituraAtualId}"]`);
+
+          avaliacoes[leituraAtualId] = {
+            nota: nota,
+            titulo: bibliotecaConteudos[leituraAtualId]?.titulo || "",
+            categorias: cardEl
+              ? cardEl.getAttribute("data-categoria") || "guias"
+              : "guias",
+            data: new Date().toISOString(),
+          };
+
+          localStorage.setItem(STORAGE_AVALIACOES, JSON.stringify(avaliacoes));
+          renderizarEstrelas(nota, 0);
+          ratingFeedback.textContent = mensagensNota[nota];
+
+          recalcularPerfilAfinidades();
+          atualizarSelosNosCards();
+        });
+      });
+
+      const abrirLeituraOriginal = abrirLeituraPorId;
+      abrirLeituraPorId = function (id) {
+        leituraAtualId = id;
+        abrirLeituraOriginal(id);
+
+        const avaliacoes = obterAvaliacoes();
+        const notaSalva = avaliacoes[id] ? avaliacoes[id].nota : 0;
+        renderizarEstrelas(notaSalva, 0);
+        ratingFeedback.textContent = notaSalva
+          ? mensagensNota[notaSalva]
+          : "Toque em uma estrela para avaliar";
+      };
+
+      atualizarSelosNosCards();
     </script>
   </body>
 </html>
