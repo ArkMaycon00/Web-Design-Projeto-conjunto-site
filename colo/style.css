@@ -3719,3 +3719,94 @@ sn-main {
     font-size: 28px;
   }
 }
+/* =========================================================
+   SISTEMA DE AVALIAÇÃO (1 A 5 ESTRELAS) — BIBLIOTECA COLO
+   ========================================================= */
+.modal-rating-box {
+  width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
+  margin-top: 22px;
+  padding: 22px 24px;
+  background: #F3EDF7;
+  border: 1px solid rgba(109, 57, 138, 0.14);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.modal-rating-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #6D398A;
+  margin: 0;
+}
+
+.modal-rating-subtitle {
+  font-size: 0.85rem;
+  color: #5E5468;
+  margin: 0;
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #D4C8DE;
+  transition: transform 0.18s ease, color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.star-btn:hover {
+  transform: scale(1.18);
+}
+
+.star-btn.ativa,
+.star-btn.preview {
+  color: #F5A623;
+}
+
+.star-btn svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+  stroke: #B8862D;
+  stroke-width: 1.2;
+}
+
+.rating-feedback {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6D398A;
+  min-height: 20px;
+}
+
+/* Badge de nota exibida nos cards já avaliados */
+.card-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFF6E5;
+  color: #9A6300;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
